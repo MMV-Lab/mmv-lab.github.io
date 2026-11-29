@@ -1,3 +1,10 @@
+- id: doi:10.1109/CBMS69103.2026.00211
+  image: ../images/sql.png
+  tags:
+    - pathology
+    - Neuro-Symbolic AI
+    - AI agents
+
 - id: doi:10.48550/arXiv.2609.34274
   image: ../images/biabench.png
   tags:

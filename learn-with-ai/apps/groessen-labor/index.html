@@ -1,0 +1,1901 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Größen-Labor Mathe 6</title>
+<style>
+/* Schriften liegen im Ordner fonts/ und werden vom eigenen Server geladen. */
+@font-face { font-family: 'Andika'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/andika-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Andika'; font-style: normal; font-weight: 700; font-display: swap; src: url('fonts/andika-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Azeret Mono'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/azeret-mono-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Azeret Mono'; font-style: normal; font-weight: 500; font-display: swap; src: url('fonts/azeret-mono-latin-500-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Azeret Mono'; font-style: normal; font-weight: 700; font-display: swap; src: url('fonts/azeret-mono-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Bricolage Grotesque'; font-style: normal; font-weight: 200 800; font-display: swap; src: url('fonts/bricolage-grotesque-latin-wght-normal.woff2') format('woff2'); }
+/* Komma-Labor: helles Thema = Karoheft mit königsblauer Tinte und Textmarker, dunkles Thema = Schultafel mit Kreide.
+   Layout: eine Spalte bis 1040px, Modelle links und Fragen rechts, auf dem Handy untereinander. */
+:root {
+  --paper: #f3f5f0; --sheet: #ffffff; --grid: #d3deee; --ink: #1d2f8f; --on-ink: #ffffff; --ink-soft: #e6eafb;
+  --text: #1f232b; --muted: #5a6270; --line: #d5dae2;
+  --marker: #ffe45a; --marker-ink: #1f232b; --marker-soft: #fff4b0;
+  --good: #1a7a44; --good-bg: #e2f4e8; --bad: #c0322b; --bad-bg: #fbe6e4; --warn: #a66f00; --warn-bg: #fff2cc;
+  --f-display: 'Bricolage Grotesque', 'Avenir Next', 'Segoe UI', system-ui, sans-serif;
+  --f-body: 'Andika', 'Segoe UI', system-ui, -apple-system, 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --f-mono: 'Azeret Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #17231e; --sheet: #1f2f29; --grid: #2d4239; --ink: #b7cbff; --on-ink: #12203f; --ink-soft: #263a4a;
+    --text: #ecf0e9; --muted: #a2b0a7; --line: #354a40;
+    --marker: #ecd24a; --marker-ink: #1a1a1a; --marker-soft: #4b4520;
+    --good: #72d69c; --good-bg: #1d3b2c; --bad: #ff9088; --bad-bg: #492421; --warn: #f1c450; --warn-bg: #3d3413;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #17231e; --sheet: #1f2f29; --grid: #2d4239; --ink: #b7cbff; --on-ink: #12203f; --ink-soft: #263a4a;
+  --text: #ecf0e9; --muted: #a2b0a7; --line: #354a40;
+  --marker: #ecd24a; --marker-ink: #1a1a1a; --marker-soft: #4b4520;
+  --good: #72d69c; --good-bg: #1d3b2c; --bad: #ff9088; --bad-bg: #492421; --warn: #f1c450; --warn-bg: #3d3413;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { font-size: 17px; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--text); font-family: var(--f-body); line-height: 1.5; font-variant-numeric: tabular-nums; }
+h1, h2, h3, h4 { font-family: var(--f-display); line-height: 1.12; margin: 0; text-wrap: balance; letter-spacing: -0.01em; }
+h1 { font-size: clamp(1.9rem, 5vw, 3rem); font-weight: 800; }
+h2 { font-size: 1.45rem; font-weight: 700; }
+h3 { font-size: 1.15rem; font-weight: 700; }
+p { margin: 0; }
+a { color: var(--ink); }
+button, input, select { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+main:focus { outline: none; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.muted { color: var(--muted); } .small { font-size: .88rem; }
+.eyebrow { font-family: var(--f-mono); font-size: .76rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.lead { font-size: 1.08rem; max-width: 62ch; }
+.row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.num { display: inline-grid; place-items: center; min-width: 1.6em; height: 1.6em; border-radius: 50%; background: var(--ink); color: var(--on-ink); font-family: var(--f-mono); font-size: .8em; font-weight: 700; margin-right: .35em; }
+.tag { font-family: var(--f-mono); font-size: .7rem; padding: 3px 8px; border-radius: 99px; background: var(--ink-soft); color: var(--ink); white-space: nowrap; font-weight: 500; letter-spacing: 0; }
+
+/* Mathe-Schreibweisen */
+.fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; font-size: .84em; line-height: 1.12; margin: 0 .14em; font-variant-numeric: tabular-nums; }
+.fr > span { padding: 0 .22em; }
+.fr > span:first-child { border-bottom: .09em solid currentColor; }
+.mix, .nb { white-space: nowrap; }
+.per { display: inline-block; line-height: .92; border-top: .085em solid currentColor; padding-top: .04em; }
+
+/* Kopf */
+.top { position: sticky; top: 0; z-index: 20; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; padding: 10px max(16px, calc((100% - 1040px) / 2)); background: var(--paper); border-bottom: 1px solid var(--line); }
+.brand { font-family: var(--f-display); font-weight: 800; font-size: 1.15rem; text-decoration: none; color: var(--text); display: inline-flex; align-items: baseline; gap: 8px; }
+.brand span { font-family: var(--f-mono); font-size: .9rem; font-weight: 500; background: var(--marker); color: var(--marker-ink); padding: 0 6px; border-radius: 4px; }
+.nav { display: flex; gap: 2px; overflow-x: auto; margin-left: auto; max-width: 100%; }
+.nav a { padding: 7px 11px; border-radius: 8px; text-decoration: none; color: var(--muted); font-weight: 700; font-size: .92rem; white-space: nowrap; }
+.nav a:hover { color: var(--text); background: var(--ink-soft); }
+.nav a.on { color: var(--on-ink); background: var(--ink); }
+main { display: block; max-width: 1040px; margin: 0 auto; padding: 0 16px 64px; }
+.foot { max-width: 1040px; margin: 0 auto; padding: 20px 16px 40px; color: var(--muted); font-size: .82rem; border-top: 1px solid var(--line); }
+
+/* Knöpfe */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 9px 18px; border-radius: 10px; border: 2px solid var(--ink); background: var(--ink); color: var(--on-ink); font-weight: 700; text-decoration: none; cursor: pointer; }
+.btn:hover { filter: brightness(1.12); }
+.btn.ghost { background: transparent; color: var(--ink); }
+.btn.ghost:hover { background: var(--ink-soft); filter: none; }
+.btn.big { min-height: 52px; padding: 12px 24px; font-size: 1.05rem; }
+.btn.small { min-height: 40px; padding: 6px 13px; font-size: .92rem; }
+.btn:disabled { opacity: .4; cursor: default; filter: none; }
+
+/* Start */
+.hero { display: grid; grid-template-columns: 1.15fr .85fr; gap: 32px; align-items: center; padding: 44px 0 36px; }
+.hero > * { min-width: 0; }
+.hero-text { display: flex; flex-direction: column; gap: 16px; }
+.hero h1 { font-size: clamp(2.3rem, 6.4vw, 4rem); letter-spacing: -0.025em; }
+.calc { background: #2a3352; border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 12px; max-width: 340px; margin: 0 auto; box-shadow: 0 2px 0 #171d33, 0 14px 30px rgba(20, 28, 60, .22); }
+.lcd { background: #c5d2ba; color: #1b2a20; border-radius: 8px; padding: 8px 12px 6px; display: flex; flex-direction: column; font-family: var(--f-mono); box-shadow: inset 0 2px 6px rgba(0, 0, 0, .25); }
+.lcd-expr { font-size: .85rem; opacity: .7; }
+.lcd-out { font-size: 2rem; font-weight: 700; text-align: right; letter-spacing: .02em; line-height: 1.2; }
+.calc-keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; }
+.calc-keys span { background: #3c4670; color: #dfe5fb; border-radius: 7px; text-align: center; padding: 5px 0; font-family: var(--f-mono); font-size: .9rem; }
+.heroc { max-width: 400px; width: 100%; }
+.tape { background: #fff; color: #1f232b; border-radius: 4px; overflow: hidden; font-family: var(--f-mono); font-size: 1.25rem; font-weight: 500; padding: 8px 0; white-space: nowrap; box-shadow: inset 0 -3px 0 rgba(0, 0, 0, .06); }
+.tape-run { display: inline-block; animation: taperun 9s linear infinite; padding-left: 8px; }
+.tape-run span { display: inline-block; width: 6ch; }
+.tape-run .alt { background: var(--marker); color: var(--marker-ink); }
+@keyframes taperun { to { transform: translateX(-12ch); } }
+.tape-cap { color: #c9d1ee; font-size: .82rem; }
+.trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.way { display: flex; flex-direction: column; gap: 8px; padding: 20px; background: var(--sheet); border: 1px solid var(--line); border-radius: 14px; text-decoration: none; color: var(--text); position: relative; }
+.way:hover { border-color: var(--ink); }
+.way-n { font-family: var(--f-mono); font-weight: 700; color: var(--ink); font-size: .85rem; }
+.way-n::before { content: 'Teil '; }
+.way-stat { margin-top: auto; padding-top: 8px; font-size: .86rem; color: var(--muted); border-top: 1px dashed var(--line); }
+.block { margin-top: 44px; display: flex; flex-direction: column; gap: 14px; }
+.plan { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.plan li { background: var(--sheet); border: 1px solid var(--line); border-top: 4px solid var(--ink); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 6px; font-size: .95rem; }
+.plan strong { font-family: var(--f-display); font-size: 1.05rem; }
+.parents { background: var(--sheet); border: 1px solid var(--line); border-radius: 14px; padding: 4px 20px; }
+.parents summary { cursor: pointer; font-weight: 700; padding: 12px 0; }
+.par-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; padding: 6px 0 16px; }
+.par-grid h3 { font-size: 1rem; margin: 14px 0 4px; }
+.par-grid p { font-size: .95rem; margin-bottom: 6px; }
+.parents > p { padding-bottom: 14px; }
+
+/* Checkliste */
+.tablewrap { overflow-x: auto; background: var(--sheet); border: 1px solid var(--line); border-radius: 14px; }
+table { border-collapse: collapse; width: 100%; }
+th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: middle; }
+tbody tr:last-child td { border-bottom: 0; }
+th { font-family: var(--f-mono); font-size: .76rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); font-weight: 500; }
+th small { display: block; text-transform: none; letter-spacing: 0; font-size: .7rem; }
+.check td:first-child { width: 1%; } .check td:nth-child(n+3), .check th:nth-child(n+3) { text-align: center; white-space: nowrap; }
+.check td:nth-child(2) { min-width: 220px; }
+.lights { display: inline-flex; gap: 5px; vertical-align: middle; }
+.l { width: 15px; height: 15px; border-radius: 50%; border: 1.5px solid var(--muted); display: inline-block; }
+.l.g.on { background: var(--good); border-color: var(--good); }
+.l.y.on { background: var(--marker); border-color: var(--warn); }
+.l.r.on { background: var(--bad); border-color: var(--bad); }
+.selfbtn { background: none; border: 1.5px dashed var(--line); border-radius: 99px; padding: 6px 9px; cursor: pointer; line-height: 0; }
+.selfbtn:hover { border-color: var(--ink); }
+
+/* Seiten */
+.page { padding-top: 28px; display: flex; flex-direction: column; gap: 22px; }
+.page.narrow { max-width: 760px; margin: 0 auto; }
+.page-head { display: flex; flex-direction: column; gap: 10px; }
+.page-head.tight h1 { font-size: clamp(1.6rem, 4vw, 2.2rem); }
+.page-head.tight { gap: 6px; }
+.crumb a { text-decoration: none; font-weight: 700; font-size: .92rem; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.h-sm { font-size: 1.1rem; margin-top: 18px; }
+
+/* Stationen */
+.st-list { display: grid; gap: 12px; }
+.st-card { display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: center; padding: 16px 20px; background: var(--sheet); border: 1px solid var(--line); border-radius: 14px; text-decoration: none; color: var(--text); }
+.st-card:hover { border-color: var(--ink); }
+.st-card div { display: flex; flex-direction: column; gap: 3px; }
+.st-n { font-family: var(--f-display); font-weight: 800; font-size: 2.4rem; color: var(--ink); width: 1.2em; text-align: center; line-height: 1; }
+.okmark { color: var(--good); font-weight: 700; }
+.dots { display: flex; flex-wrap: wrap; gap: 6px; }
+.dots .dot { min-width: 34px; height: 34px; padding: 0 8px; border-radius: 99px; border: 1.5px solid var(--line); background: var(--sheet); font-family: var(--f-mono); font-size: .82rem; cursor: pointer; }
+.dots .dot.done { border-color: var(--ink); color: var(--ink); }
+.dots .dot.cur { background: var(--ink); color: var(--on-ink); border-color: var(--ink); }
+.dots .dot:disabled { opacity: .45; cursor: default; }
+.st-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, .9fr); gap: 20px; align-items: start; }
+.st-grid.noviz { grid-template-columns: minmax(0, 720px); }
+.st-grid.noviz .st-viz { display: none; }
+.st-viz, .st-side { background: var(--sheet); border: 1px solid var(--line); border-radius: 14px; padding: 18px; min-width: 0; }
+.st-side { display: flex; flex-direction: column; gap: 16px; }
+.st-text { display: flex; flex-direction: column; gap: 6px; }
+.step-no { font-family: var(--f-mono); font-size: .74rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+.st-nav:empty { display: none; }
+.summary { display: grid; gap: 16px; max-width: 760px; }
+.merk, .say { background: var(--sheet); border: 1px solid var(--line); border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 10px; }
+.merk { border-left: 6px solid var(--marker); }
+.merk ul { margin: 0; padding-left: 1.2em; display: grid; gap: 8px; }
+.say { border-left: 6px solid var(--ink); }
+.say p { font-size: 1.05rem; }
+
+/* Aufgaben */
+.item { display: flex; flex-direction: column; gap: 12px; }
+.it-q { font-weight: 700; font-size: 1.08rem; }
+.it-body { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+.opts { display: grid; gap: 8px; width: 100%; grid-template-columns: 1fr 1fr; }
+.opts.cols1 { grid-template-columns: 1fr; } .opts.cols3 { grid-template-columns: repeat(3, 1fr); } .opts.cols4 { grid-template-columns: repeat(4, 1fr); }
+.opts.multi, .opts.ord { display: flex; flex-wrap: wrap; }
+.opt { position: relative; min-height: 50px; padding: 8px 12px; border-radius: 10px; border: 2px solid var(--line); background: var(--sheet); cursor: pointer; font-size: 1.05rem; text-align: center; line-height: 1.3; }
+.opts.cols1 .opt { text-align: left; font-size: 1rem; }
+.opts.multi .opt, .opts.ord .opt { min-width: 76px; }
+.opt:hover:not(:disabled) { border-color: var(--ink); }
+.opt.tog[aria-pressed="true"] { border-color: var(--ink); background: var(--ink-soft); box-shadow: inset 0 0 0 1px var(--ink); }
+.opt.right, .numin.right, select.right { border-color: var(--good) !important; background: var(--good-bg) !important; }
+.opt.wrongo, .numin.wrongo, select.wrongo { border-color: var(--bad) !important; background: var(--bad-bg) !important; }
+.opt:disabled { cursor: default; opacity: .75; } .opt.right:disabled { opacity: 1; }
+.opt kbd { position: absolute; top: 3px; left: 5px; font-family: var(--f-mono); font-size: .62rem; color: var(--muted); border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; }
+@media (hover: none) { .opt kbd { display: none; } }
+.numform, .perform { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.numin { width: 9.5em; min-height: 48px; padding: 6px 12px; border-radius: 10px; border: 2px solid var(--line); background: var(--sheet); font-family: var(--f-mono); font-size: 1.15rem; }
+.unit { font-weight: 700; }
+.perform { flex-direction: column; align-items: flex-start; }
+.per-fields { display: flex; flex-wrap: wrap; gap: 12px; }
+.per-fields div { display: flex; flex-direction: column; gap: 4px; }
+.per-fields label, .dset label, .m-set label { font-size: .8rem; color: var(--muted); }
+.perin { border-top: 4px solid var(--ink); }
+.per-prev { font-size: 1.05rem; } .pv { font-family: var(--f-mono); font-size: 1.4rem; font-weight: 700; margin-left: 6px; }
+.barset { display: flex; align-items: flex-end; gap: 3px; font-family: var(--f-mono); font-size: 1.8rem; font-weight: 700; padding-top: 8px; }
+.bs-d { width: 1.5em; height: 1.75em; border: 2px dashed var(--line); border-radius: 8px; background: var(--sheet); cursor: pointer; font: inherit; border-top: 5px solid transparent; }
+.bs-d[aria-pressed="true"] { border-top: 5px solid var(--ink); border-style: solid; border-color: var(--ink); background: var(--marker-soft); }
+.bs-tail, .bs-int { color: var(--muted); padding-bottom: .12em; } .bs-int { color: var(--text); }
+.ord-out { min-height: 46px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 8px 12px; border: 2px dashed var(--line); border-radius: 10px; width: 100%; }
+.ord-chip { background: var(--ink-soft); border-radius: 8px; padding: 4px 10px; font-weight: 700; } .lt { color: var(--muted); font-family: var(--f-mono); }
+.cloze { line-height: 2.5; font-size: 1.05rem; }
+.cloze select { min-height: 40px; padding: 4px 8px; border-radius: 8px; border: 2px solid var(--ink); background: var(--sheet); font-weight: 700; max-width: 100%; }
+.it-fb { display: none; border-radius: 10px; padding: 12px 14px; flex-direction: column; gap: 6px; }
+.it-fb.show { display: flex; }
+.it-fb.ok { background: var(--good-bg); } .it-fb.no { background: var(--bad-bg); } .it-fb.hint { background: var(--warn-bg); }
+.fb-head { font-weight: 700; } .it-fb.ok .fb-head { color: var(--good); } .it-fb.no .fb-head, .it-fb.hint .fb-head { color: var(--bad); }
+.ic { font-family: var(--f-mono); }
+.it-fig svg { width: 100%; max-width: 460px; height: auto; }
+
+/* Karoheft */
+.karo { position: relative; margin: 0 auto; font-family: var(--f-mono); font-weight: 500; color: var(--ink);
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: var(--c) var(--c); box-shadow: inset -1px -1px 0 var(--grid); }
+.kc { position: absolute; width: var(--c); height: var(--c); display: grid; place-items: center; line-height: 1; z-index: 1; }
+.kc.comma::after { content: ','; position: absolute; right: -.16em; bottom: .05em; }
+.kc.op { color: var(--muted); } .kc.q { font-weight: 700; color: var(--text); }
+.kc.over { box-shadow: inset 0 3px 0 var(--ink); }
+.kc.sub { color: var(--muted); }
+.kc.rem.hit { background: var(--marker); color: var(--marker-ink); font-weight: 700; }
+.kc.rem.zero-end { background: var(--good-bg); color: var(--good); font-weight: 700; }
+.kline { position: absolute; height: 2px; background: var(--ink); z-index: 1; }
+.kcur { position: absolute; background: var(--marker-soft); z-index: 0; }
+
+/* Reste-Maschine */
+.machine, .scanner, .zoom, .tapes { display: flex; flex-direction: column; gap: 12px; }
+.m-set { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding-bottom: 12px; border-bottom: 1px dashed var(--line); }
+.m-set input { width: 4.6em; min-height: 40px; padding: 4px 8px; border-radius: 8px; border: 2px solid var(--line); background: var(--sheet); font-family: var(--f-mono); font-size: 1.05rem; }
+.m-colon { font-family: var(--f-mono); font-weight: 700; }
+.m-body { display: grid; grid-template-columns: minmax(0, 176px) minmax(0, 1fr); gap: 12px; align-items: start; }
+.m-wheel svg { width: 100%; height: auto; display: block; }
+.m-heft { min-width: 0; overflow-x: auto; }
+.w-ring { fill: none; stroke: var(--line); stroke-dasharray: 3 5; }
+.w-edge { stroke: var(--ink); stroke-width: 1.6; opacity: .4; fill: none; } .w-edge.latest { opacity: 1; stroke-width: 2.6; }
+.w-arrow { fill: var(--ink); }
+.w-node circle { fill: var(--sheet); stroke: var(--muted); stroke-width: 1.5; } .w-node text { fill: var(--text); font-family: var(--f-mono); font-weight: 500; }
+.w-node.stop circle { stroke-dasharray: 4 3; }
+.w-node.seen circle { fill: var(--ink-soft); stroke: var(--ink); }
+.w-node.cur circle { fill: var(--ink); stroke: var(--ink); } .w-node.cur text { fill: var(--on-ink); font-weight: 700; }
+.w-node.hit circle { fill: var(--marker); stroke: var(--ink); stroke-width: 3; } .w-node.hit text { fill: var(--marker-ink); }
+.w-node.stop.cur circle { fill: var(--good); stroke: var(--good); }
+.w-cap { font-family: var(--f-mono); font-size: 9px; fill: var(--muted); }
+.m-tape { font-family: var(--f-mono); font-size: 1.3rem; display: flex; flex-wrap: wrap; align-items: center; gap: 1px; min-height: 2.2em; }
+.t-lab { margin-right: 8px; font-family: var(--f-body); } .t-dig { padding: 2px 3px; font-weight: 700; } .t-dig.mark { background: var(--marker); color: var(--marker-ink); } .t-dig.muted { font-weight: 400; } .t-eq { margin-left: 10px; font-weight: 700; }
+.m-status { min-height: 3.2em; font-size: .95rem; }
+.m-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* Scanner und kleine Karten */
+.s-big { font-size: 2rem; font-weight: 700; font-family: var(--f-mono); }
+.s-row { display: grid; grid-template-columns: 5.4em 1fr; gap: 8px; align-items: center; padding: 8px 0; border-top: 1px dashed var(--line); }
+.s-lab { font-family: var(--f-mono); font-size: .74rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+.chip { display: inline-grid; place-items: center; min-width: 2em; height: 2em; border-radius: 8px; font-family: var(--f-mono); font-weight: 700; padding: 0 6px; }
+.chip.ok { background: var(--good-bg); color: var(--good); border: 1.5px solid var(--good); }
+.chip.bad { background: var(--bad-bg); color: var(--bad); border: 1.5px solid var(--bad); }
+.chip.plain, .chip.one { background: var(--ink-soft); color: var(--text); border: 1.5px solid var(--line); }
+.cdot { margin: 0 4px; color: var(--muted); }
+.pill { display: inline-block; font-weight: 700; padding: 2px 10px; border-radius: 99px; margin-right: 6px; }
+.pill.ok { background: var(--good-bg); color: var(--good); } .pill.bad { background: var(--bad-bg); color: var(--bad); }
+.eq-card { display: flex; flex-direction: column; gap: 10px; font-size: 1.1rem; }
+.eq-line { font-family: var(--f-mono); font-size: 1.6rem; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.eq-arrow { display: inline-flex; flex-direction: column; align-items: center; font-size: 1.2rem; color: var(--ink); line-height: 1; }
+.eq-op { font-size: .9rem; font-weight: 700; background: var(--marker); color: var(--marker-ink); padding: 1px 8px; border-radius: 6px; }
+.eq-card.stack, .eq-card.two > div { font-family: var(--f-mono); }
+.st-row { display: grid; grid-template-columns: 5.5em 1.2em 1fr; align-items: center; gap: 6px; padding: 5px 0; font-size: 1.15rem; }
+.st-row > span:first-child { text-align: right; }
+.st-row.dots { color: var(--muted); padding: 0; }
+.st-op { font-family: var(--f-body); font-size: .9rem; color: var(--ink); font-weight: 700; padding-left: 7em; }
+.st-rule { border-top: 2px solid var(--ink); }
+.eq-card.two { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.eq-card.two h4 { font-size: .95rem; margin-bottom: 6px; }
+.eq-card.two .st-row { grid-template-columns: 2.6em 1em 1fr; font-size: 1.05rem; }
+.sp-row { display: grid; gap: 2px; padding: 10px 0; border-top: 1px dashed var(--line); } .sp-row:first-child { border-top: 0; }
+.sp-num { font-family: var(--f-mono); font-size: 1.5rem; font-weight: 700; } .sp-say { color: var(--ink); font-weight: 700; }
+.cyc { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 24px; }
+.cyc-ring { position: relative; width: 170px; height: 170px; border: 2px dashed var(--line); border-radius: 50%; flex: none; }
+.cyc-ring span { position: absolute; left: 50%; top: 50%; width: 38px; height: 38px; margin: -19px; display: grid; place-items: center; border-radius: 50%; background: var(--ink-soft); font-family: var(--f-mono); font-weight: 700; font-size: 1.2rem; transform: rotate(calc(var(--i) * 60deg)) translateY(-85px) rotate(calc(var(--i) * -60deg)); }
+.cyc-ring span.on { background: var(--marker); color: var(--marker-ink); }
+.cyc-side { display: flex; flex-direction: column; gap: 10px; } .cyc-out { font-family: var(--f-mono); font-size: 1.1rem; } .cyc-btns { display: flex; flex-wrap: wrap; gap: 6px; }
+.s-wait { padding-top: 8px; }
+
+/* Zoom und Zahlenstrahl */
+.z-stage { overflow: hidden; }
+.zoomsvg, .figline { width: 100%; height: auto; display: block; }
+.zoomsvg.zin { animation: zin .55s ease-out; }
+@keyframes zin { from { transform: scaleX(.12); opacity: .2; } to { transform: none; opacity: 1; } }
+.z-axis, .z-tick { stroke: var(--text); stroke-width: 1.6; } .z-head, .z-arrow { fill: var(--bad); } .z-head { fill: var(--text); }
+.z-hot { fill: var(--marker); opacity: .75; }
+.z-lab { font-family: var(--f-mono); font-size: 14px; fill: var(--text); } .z-lab.hot { font-weight: 700; } .z-lab.sm { font-size: 11px; }
+.z-mark { stroke: var(--bad); stroke-width: 2; } .z-dot { fill: var(--bad); }
+.z-frac text { font-family: var(--f-mono); font-size: 15px; font-weight: 700; fill: var(--bad); } .z-frac line { stroke: var(--bad); stroke-width: 1.6; }
+.z-info { min-height: 3em; }
+.tp-rows { display: grid; gap: 10px; }
+.tp-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-family: var(--f-mono); font-size: 1.3rem; }
+.tp-lab { min-width: 5.2em; font-weight: 700; } .tp-digs { display: inline-flex; flex-wrap: wrap; }
+.tp-d { width: 1.15em; text-align: center; font-weight: 700; } .tp-d.int { width: auto; } .tp-d.mark { background: var(--marker); color: var(--marker-ink); } .tp-d.muted { font-weight: 400; }
+.tp-d.new { animation: pop .3s ease-out; }
+@keyframes pop { from { transform: translateY(-8px); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* Arena */
+.disc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; }
+.disc { background: var(--sheet); border: 1px solid var(--line); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 10px; }
+.disc .row { margin-top: auto; padding-top: 4px; } .disc > .btn { align-self: flex-start; margin-top: auto; }
+.disc.feature { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; border-left: 6px solid var(--marker); }
+.disc.feature > div { display: flex; flex-direction: column; gap: 8px; flex: 1 1 320px; } .disc.feature > .btn { margin-top: 0; }
+.disc-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px; }
+.disc-best { font-size: .92rem; color: var(--muted); } .disc-best strong { color: var(--text); font-family: var(--f-mono); }
+.medal { font-family: var(--f-mono); font-size: .72rem; font-weight: 700; padding: 2px 8px; border-radius: 99px; border: 1.5px solid; white-space: nowrap; }
+.medal.m0 { color: #9a5a1e; background: #f6e3cf; } .medal.m1 { color: #55606e; background: #e8ecf1; } .medal.m2 { color: #8a6500; background: #ffeaa0; } .medal.m3 { color: #0f6b82; background: #d6f3fa; }
+.medal-line { display: flex; flex-wrap: wrap; gap: 6px; }
+.game { background: var(--sheet); border: 1px solid var(--line); border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 16px; }
+.g-ready, .g-end { display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
+.g-end h1 { font-family: var(--f-display); font-size: clamp(2.2rem, 8vw, 3.6rem); }
+.rules { margin: 0; padding-left: 1.2em; display: grid; gap: 5px; }
+.g-hud { display: flex; gap: 14px; align-items: center; }
+.g-time { flex: 1; display: flex; align-items: center; gap: 10px; min-width: 0; }
+.g-bar { flex: 1; height: 12px; border-radius: 99px; background: var(--ink-soft); overflow: hidden; } .g-bar i { display: block; height: 100%; background: var(--ink); border-radius: 99px; transition: width .1s linear; }
+.g-sec { font-family: var(--f-mono); font-weight: 700; min-width: 2.2ch; text-align: right; }
+.g-score { display: flex; flex-direction: column; line-height: 1.1; align-items: flex-end; } .g-score .lab, .r-rems .lab { font-family: var(--f-mono); font-size: .66rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); } .g-score strong { font-family: var(--f-mono); font-size: 1.35rem; }
+.r-hud { justify-content: space-between; } .r-hud .g-score { align-items: flex-start; }
+.g-combo { min-width: 5.2em; } .combo { background: var(--marker); color: var(--marker-ink); font-weight: 700; padding: 3px 9px; border-radius: 99px; font-size: .85rem; white-space: nowrap; }
+.g-q { min-height: 4.2em; display: grid; place-items: center; text-align: center; font-size: 1.45rem; font-weight: 700; font-family: var(--f-mono); padding: 8px; }
+.g-q.big { font-size: 2.3rem; }
+.cmpq { display: inline-flex; align-items: center; gap: 14px; flex-wrap: wrap; justify-content: center; } .cmpq .box { display: inline-grid; place-items: center; width: 1.5em; height: 1.5em; border: 2px dashed var(--ink); border-radius: 8px; color: var(--ink); font-size: .8em; }
+.game .opt { min-height: 60px; font-size: 1.2rem; font-family: var(--f-body); min-width: 0; overflow-wrap: anywhere; }
+.g-q { overflow-wrap: anywhere; min-width: 0; }
+.g-ex { min-height: 3em; padding: 10px 12px; border-radius: 10px; visibility: hidden; } .g-ex.show { visibility: visible; background: var(--warn-bg); }
+.wrong-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; width: 100%; }
+.wrong-list li { display: grid; gap: 4px; padding: 10px 14px; border: 1px solid var(--line); border-left: 4px solid var(--bad); border-radius: 8px; }
+.wq { font-weight: 700; } .wa { font-size: .95rem; }
+.g-end .wrong-list li { border-left-color: var(--warn); }
+.dset { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%; }
+.dset div { display: flex; flex-direction: column; gap: 4px; } .dset .chk { flex-direction: row; align-items: center; gap: 10px; grid-column: 1 / -1; } .dset .chk label { font-size: 1rem; color: var(--text); } .dset .chk input { width: 22px; height: 22px; }
+.dset input[type=text], .dset select { min-height: 44px; padding: 6px 10px; border-radius: 8px; border: 2px solid var(--line); background: var(--sheet); }
+.dset p, .dset button { grid-column: 1 / -1; justify-self: start; }
+.duel { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.d-panel { border: 3px solid var(--line); border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.d-panel.p0 { border-color: var(--ink); } .d-panel.p1 { border-color: var(--warn); }
+.d-panel.won { background: var(--good-bg); } .d-panel.locked { background: var(--bad-bg); }
+.d-head { display: flex; align-items: baseline; gap: 8px; } .d-name { font-family: var(--f-display); font-weight: 800; font-size: 1.1rem; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .d-score { font-family: var(--f-mono); font-weight: 700; font-size: 1.7rem; } .d-of { color: var(--muted); font-size: .8rem; }
+.d-panel .g-q { font-size: 1.15rem; min-height: 3.6em; } .d-panel .opt { font-size: 1.08rem; padding: 8px 6px; } .d-panel .g-q.big { font-size: 1.8rem; }
+.d-msg { min-height: 2.9em; font-size: .9rem; }
+.duel.face { grid-template-columns: 1fr; } .duel.face .p0 { transform: rotate(180deg); }
+.r-prompt { font-size: 1.15rem; min-height: 1.6em; }
+.r-heft { overflow-x: auto; min-height: 120px; }
+.r-rems { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; min-height: 34px; }
+.rchip { font-family: var(--f-mono); font-weight: 700; min-width: 2em; text-align: center; padding: 3px 8px; border-radius: 8px; background: var(--ink-soft); } .rchip.hit { background: var(--marker); color: var(--marker-ink); }
+.r-pad { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.key { min-height: 54px; border-radius: 10px; border: 2px solid var(--line); background: var(--sheet); font-family: var(--f-mono); font-size: 1.3rem; font-weight: 700; cursor: pointer; }
+.key:hover { border-color: var(--ink); } .key:active { background: var(--ink-soft); }
+.key.buzz { grid-column: 1 / -1; background: var(--bad); border-color: var(--bad); color: #fff; font-family: var(--f-display); font-size: 1.15rem; }
+:root[data-theme="dark"] .key.buzz { color: #2a0d0b; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .key.buzz { color: #2a0d0b; } }
+.r-msg { min-height: 1.6em; font-weight: 700; } .r-msg.bad { color: var(--bad); } .r-msg.good { color: var(--good); }
+.game.shake { animation: shake .3s; }
+@keyframes shake { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+
+/* Test */
+.t-head { display: flex; flex-direction: column; gap: 10px; }
+.t-skill { font-size: .95rem; color: var(--muted); }
+.t-head .g-bar { flex: none; width: 100%; height: 8px; }
+.t-item { background: var(--sheet); border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
+#trun { display: flex; flex-direction: column; gap: 16px; }
+.g-end.left { align-items: stretch; }
+.res-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.res-list li { display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: center; padding: 10px 14px; background: var(--sheet); border: 1px solid var(--line); border-radius: 10px; }
+.res-list li.r { border-left: 5px solid var(--bad); } .res-list li.y { border-left: 5px solid var(--marker); } .res-list li.g { border-left: 5px solid var(--good); }
+.res-go { font-size: .9rem; margin-top: 3px; } .res-go::before { content: 'Üben: '; color: var(--muted); }
+
+/* Spickzettel */
+.spick { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+.sp { background: var(--sheet); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; }
+.sp h3 { display: flex; align-items: center; font-size: 1.05rem; }
+.sp ul { margin: 0; padding-left: 1.1em; display: grid; gap: 6px; font-size: .95rem; }
+.famous { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 8px; }
+.fam { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 12px; background: var(--sheet); border: 1px solid var(--line); border-radius: 10px; font-family: var(--f-mono); font-weight: 700; }
+.fam.p { background: var(--marker-soft); }
+.words td:first-child { font-weight: 700; }
+
+@media (max-width: 860px) {
+  .hero { grid-template-columns: 1fr; padding-top: 28px; gap: 24px; }
+  .trio, .plan, .two, .par-grid { grid-template-columns: 1fr; }
+  .plan { grid-template-columns: 1fr 1fr; }
+  .st-grid { grid-template-columns: minmax(0, 1fr); }
+  .duel:not(.face) { grid-template-columns: 1fr; }
+}
+@media (max-width: 520px) {
+  html { font-size: 16px; }
+  .plan { grid-template-columns: 1fr; }
+  .opts.cols4 { grid-template-columns: 1fr 1fr; }
+  .m-body { grid-template-columns: 1fr; } .m-wheel { max-width: 210px; margin: 0 auto; }
+  .st-viz, .st-side, .game, .t-item { padding: 14px; }
+  .nav { margin-left: 0; width: 100%; }
+  .eq-card.two { grid-template-columns: 1fr; }
+  .g-q.big { font-size: 1.9rem; }
+  .dset { grid-template-columns: 1fr; }
+  .g-combo { display: none; }
+  th, td { padding: 8px 6px; } .check td:nth-child(2) { min-width: 150px; font-size: .92rem; }
+  .l { width: 11px; height: 11px; } .lights { gap: 3px; } .selfbtn { padding: 5px 6px; } th small { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* ===== Ergänzungen für Größen-Labor und Basis-Blitz ===== */
+.mute { margin-left: 4px; min-height: 34px; padding: 4px 10px; border-radius: 99px; border: 1.5px solid var(--line); background: var(--sheet); color: var(--muted); font-size: .8rem; font-weight: 700; cursor: pointer; white-space: nowrap; }
+.mute[aria-pressed="true"] { color: var(--ink); border-color: var(--ink); }
+.confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 50; }
+.plan.three { grid-template-columns: repeat(3, 1fr); }
+.disc.feature.col { flex-direction: column; align-items: flex-start; }
+.pips { display: flex; flex-wrap: wrap; gap: 5px; justify-content: center; flex: 1; }
+.pip { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--line); }
+.pip.cur { border-color: var(--ink); background: var(--ink-soft); } .pip.ok { background: var(--good); border-color: var(--good); } .pip.no { background: var(--bad); border-color: var(--bad); }
+.rr-task { display: flex; flex-direction: column; gap: 14px; min-height: 220px; }
+.genq { display: flex; flex-direction: column; gap: 14px; }
+
+/* Stellenwerttafel mit Einheiten */
+.ut { display: flex; flex-direction: column; gap: 12px; }
+.ut-read { font-family: var(--f-mono); font-size: 1.9rem; font-weight: 700; line-height: 1.2; }
+.ut-read .muted { font-size: 1.1rem; font-weight: 500; }
+.ut-unit { color: var(--ink); }
+.ut-grid { display: grid; border: 2px solid var(--ink); border-radius: 10px; overflow: hidden; background: var(--sheet); }
+.ut-h { border: 0; border-right: 2px solid var(--ink); border-bottom: 2px solid var(--ink); background: var(--ink-soft); color: var(--ink); font-family: var(--f-mono); font-weight: 700; font-size: .92rem; padding: 9px 2px; cursor: pointer; min-width: 0; }
+.ut-h small { font-weight: 500; font-size: .72em; }
+.ut-h:last-of-type { border-right: 0; }
+.ut-h.on { background: var(--ink); color: var(--on-ink); }
+.ut-h:hover:not(.on) { background: var(--marker-soft); }
+.ut-c { position: relative; height: 2.5em; display: grid; place-items: center; font-family: var(--f-mono); font-size: 1.25rem; font-weight: 700; border-right: 1px dashed var(--line); min-width: 0; }
+.ut-c.edge { border-right: 2px solid var(--ink); } .ut-c:last-child { border-right: 0; }
+.ut-c.pad { color: var(--bad); }
+.ut-c.comma::after { content: ','; position: absolute; right: -8px; bottom: 5px; width: 14px; height: 1.25em; display: grid; place-items: end center; font-size: 1.5rem; color: var(--marker-ink); background: var(--marker); border-radius: 7px; line-height: 1.1; z-index: 2; animation: pop .2s ease-out; }
+.hero-ut { background: var(--sheet); border: 1px solid var(--line); border-radius: 16px; padding: 18px; box-shadow: 0 14px 30px rgba(20, 28, 60, .12); }
+.ladder, .lad { display: flex; flex-direction: column; gap: 10px; }
+.lad-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.lad-u { display: inline-flex; flex-direction: column; align-items: center; min-width: 2.6em; padding: 6px 8px; border-radius: 8px; background: var(--ink); color: var(--on-ink); font-family: var(--f-mono); font-weight: 700; line-height: 1.1; }
+.lad-u small { font-weight: 400; font-size: .7em; }
+.lad-step { font-family: var(--f-mono); font-size: .78rem; color: var(--muted); white-space: nowrap; }
+.lad-step::after { content: ' →'; }
+.ladders { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+
+/* Quadrat, Würfel, Uhr */
+.sq, .cube, .clock { display: flex; flex-wrap: wrap; gap: 20px; align-items: center; }
+.sq-wrap { display: flex; flex-direction: column; gap: 4px; align-items: center; }
+.sq-side { font-family: var(--f-mono); font-size: .8rem; color: var(--muted); }
+.sq-grid { display: grid; grid-template-columns: repeat(10, 1fr); width: 200px; height: 200px; border: 2px solid var(--ink); background: var(--sheet); }
+.sq-grid i { border-right: 1px solid var(--grid); border-bottom: 1px solid var(--grid); }
+.sq-grid i.on { background: var(--marker); }
+.sq-side2 { display: flex; flex-direction: column; gap: 10px; flex: 1 1 180px; }
+.sq-count { font-size: 1.1rem; min-height: 1.6em; } .sq-count strong { font-family: var(--f-mono); }
+.cube-stack { display: flex; flex-direction: column; gap: 3px; width: 190px; padding: 6px; border: 2px dashed var(--line); border-radius: 8px; }
+.cube-stack i { height: 15px; border-radius: 3px; border: 1px dashed var(--line); }
+.cube-stack i.on { background: var(--marker); border: 1px solid var(--ink); box-shadow: 4px 4px 0 var(--ink-soft); }
+.clock svg { width: 170px; height: 170px; flex: none; }
+.ck-face { fill: var(--sheet); stroke: var(--ink); stroke-width: 3; } .ck-sec { fill: var(--marker); stroke: var(--ink); stroke-width: 1.5; } .ck-tick { stroke: var(--text); stroke-width: 2; } .ck-mid { fill: var(--ink); }
+.ck-cap { flex: 1 1 160px; font-size: 1.05rem; }
+.rg-in { fill: var(--ink); } .rg-out { fill: var(--sheet); stroke: var(--ink); stroke-width: 2.5; }
+.trick .st-row { grid-template-columns: 8.5em 1.2em 1fr; }
+
+/* Komma-Schieber */
+.sh-task { font-family: var(--f-mono); font-size: 1.35rem; text-align: center; }
+.sh-strip { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; gap: 3px; min-height: 76px; padding: 10px; border: 3px solid var(--line); border-radius: 14px; font-family: var(--f-mono); font-size: 2.2rem; font-weight: 700; }
+.sh-strip.right { border-color: var(--good); background: var(--good-bg); } .sh-strip.wrongo { border-color: var(--bad); background: var(--bad-bg); }
+.sh-d { display: inline-grid; place-items: center; width: 1.05em; height: 1.4em; border-radius: 8px; background: var(--ink-soft); }
+.sh-d.pad { color: var(--bad); background: transparent; border: 2px dashed var(--line); }
+.sh-k { display: inline-grid; place-items: end center; width: .5em; height: 1.4em; color: var(--marker-ink); background: var(--marker); border-radius: 8px; animation: pop .15s ease-out; }
+.sh-u { margin-left: 10px; font-size: 1.3rem; color: var(--ink); align-self: center; }
+.sh-info { text-align: center; color: var(--muted); min-height: 1.5em; }
+.sh-btns { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+
+/* Zuordnen */
+.match { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.mcard { min-height: 72px; padding: 8px 6px; border-radius: 12px; border: 2px solid var(--line); background: var(--sheet); font-family: var(--f-mono); font-size: 1.1rem; font-weight: 700; cursor: pointer; min-width: 0; overflow-wrap: anywhere; box-shadow: 0 3px 0 var(--line); transition: transform .12s; }
+.mcard:hover:not(:disabled) { border-color: var(--ink); }
+.mcard[aria-pressed="true"] { border-color: var(--ink); background: var(--marker-soft); transform: translateY(-3px); box-shadow: 0 6px 0 var(--ink); }
+.mcard.bad { border-color: var(--bad); background: var(--bad-bg); animation: shake .3s; }
+.mcard.done { border-color: var(--good); background: var(--good-bg); color: var(--good); box-shadow: none; opacity: .55; cursor: default; }
+@media (max-width: 860px) { .plan.three { grid-template-columns: 1fr; } }
+@media (max-width: 520px) {
+  .match { grid-template-columns: repeat(3, 1fr); gap: 8px; } .mcard { font-size: .95rem; min-height: 64px; }
+  .ut-c { font-size: 1rem; } .ut-h { font-size: .72rem; padding: 8px 0; } .ut-read { font-size: 1.5rem; }
+  .sh-strip { font-size: 1.7rem; } .sh-btns .btn { padding: 10px 6px; font-size: .95rem; }
+  .brand { order: 1; } .mute { order: 2; margin-left: auto; } .nav { order: 3; }
+}
+
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#start">Größen-Labor <span>2,5 m²</span></a>
+  <nav class="nav" aria-label="Bereiche">
+    <a data-tab="start" href="#start">Start</a>
+    <a data-tab="entdecken" href="#entdecken">Entdecken</a>
+    <a data-tab="arena" href="#arena">Arena</a>
+    <a data-tab="test" href="#test">Test-Check</a>
+    <a data-tab="spickzettel" href="#spickzettel">Spickzettel</a>
+  </nav>
+  <button class="mute" id="mute" type="button" aria-pressed="true">Ton an</button>
+</header>
+<main id="main" tabindex="-1"></main>
+<footer class="foot">Größen-Labor · Übungen zu Kapitel II, Lerneinheit 4 »Dezimalschreibweise bei Größen«, Mathematik Klasse 6. Dein Fortschritt wird nur auf diesem Gerät gespeichert.</footer>
+<script>
+/* ===== lib.js: Mathe-Helfer und Markup (ohne DOM) ===== */
+function gcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { const t = a % b; a = b; b = t; } return a; }
+function bgcd(a, b) { if (a < 0n) a = -a; if (b < 0n) b = -b; while (b) { const t = a % b; a = b; b = t; } return a; }
+/* exakte Brüche mit BigInt */
+function FR(n, d) { n = BigInt(n); d = BigInt(d === undefined ? 1 : d); if (d < 0n) { n = -n; d = -d; } const g = bgcd(n, d) || 1n; return { n: n / g, d: d / g }; }
+function frAdd(x, y) { return FR(x.n * y.d + y.n * x.d, x.d * y.d); }
+function frMul(x, y) { return FR(x.n * y.n, x.d * y.d); }
+function frCmp(x, y) { const l = x.n * y.d, r = y.n * x.d; return l < r ? -1 : l > r ? 1 : 0; }
+function frEq(x, y) { return frCmp(x, y) === 0; }
+function pow10(k) { let r = 1n; for (let i = 0; i < k; i++) r *= 10n; return r; }
+
+/* "12,05{34}" -> Bruch ; erlaubt auch "12" und "0,5" */
+function decToFr(s) {
+  const m = /^(\d+)(?:,(\d*)(?:\{(\d+)\})?)?$/.exec(s);
+  if (!m) return null;
+  const pre = m[2] || '', per = m[3] || '';
+  let f = FR(BigInt(m[1]));
+  if (pre) f = frAdd(f, FR(BigInt(pre), pow10(pre.length)));
+  if (per) f = frAdd(f, FR(BigInt(per), pow10(pre.length) * (pow10(per.length) - 1n)));
+  return f;
+}
+/* allgemeiner Wert: "3/8", "1_3/4", "0,5{6}", "20 %", "33,{3} %" */
+function val(s) {
+  s = String(s).trim().replace(/ /g, ' ');
+  let pct = false;
+  if (/%$/.test(s)) { pct = true; s = s.replace(/\s*%$/, ''); }
+  let f = null, m;
+  if ((m = /^(\d+)_(\d+)\/(\d+)$/.exec(s))) f = frAdd(FR(m[1]), FR(m[2], m[3]));
+  else if ((m = /^(\d+)\/(\d+)$/.exec(s))) f = FR(m[1], m[2]);
+  else f = decToFr(s);
+  if (f && pct) f = frMul(f, FR(1, 100));
+  return f;
+}
+
+/* schriftliche Division a : b -> Ziffern, Reste, Periode */
+function expand(a, b, maxDigits) {
+  maxDigits = maxDigits || 600;
+  const int = Math.floor(a / b);
+  let r = a % b;
+  const seen = new Map(), digits = [], rems = [r];
+  while (r !== 0 && !seen.has(r) && digits.length < maxDigits) {
+    seen.set(r, digits.length);
+    r *= 10; digits.push(Math.floor(r / b)); r %= b; rems.push(r);
+  }
+  if (r === 0) return { int, digits, rems, pre: digits.join(''), per: '', start: -1 };
+  const start = seen.has(r) ? seen.get(r) : -1;
+  if (start < 0) return { int, digits, rems, pre: digits.join(''), per: '', start: -1, cut: true };
+  return { int, digits, rems, pre: digits.slice(0, start).join(''), per: digits.slice(start).join(''), start };
+}
+/* Markup-String für a/b als Dezimalzahl: "0,1{6}" */
+function rep(a, b) {
+  const e = expand(a, b);
+  if (!e.pre && !e.per) return String(e.int);
+  return e.int + ',' + e.pre + (e.per ? '{' + e.per + '}' : '');
+}
+function primeFactors(n) { const f = []; let p = 2; while (n > 1 && p * p <= n) { while (n % p === 0) { f.push(p); n /= p; } p++; } if (n > 1) f.push(n); return f; }
+function terminates(a, b) { const g = gcd(a, b); return primeFactors(b / g).every(p => p === 2 || p === 5); }
+
+/* m * 10^e exakt als deutsche Dezimalzahl (m ganzzahlig >= 0) */
+function fmtPow(m, e) {
+  let s = String(m);
+  if (e >= 0) { s = s + '0'.repeat(e); return s; }
+  const k = -e;
+  if (s.length <= k) s = '0'.repeat(k - s.length + 1) + s;
+  let int = s.slice(0, s.length - k), dec = s.slice(s.length - k).replace(/0+$/, '');
+  return dec ? int + ',' + dec : int;
+}
+/* Bruch (BigInt) auf k Nachkommastellen runden, 5 rundet auf */
+function roundFr(f, k) {
+  const sc = f.n * pow10(k);
+  let q = sc / f.d; const r = sc % f.d;
+  if (r * 2n >= f.d) q += 1n;
+  let s = q.toString();
+  if (k === 0) return s;
+  if (s.length <= k) s = '0'.repeat(k - s.length + 1) + s;
+  return s.slice(0, s.length - k) + ',' + s.slice(s.length - k);
+}
+function truncFr(f, k) {
+  const sc = f.n * pow10(k); let s = (sc / f.d).toString();
+  if (k === 0) return s;
+  if (s.length <= k) s = '0'.repeat(k - s.length + 1) + s;
+  return s.slice(0, s.length - k) + ',' + s.slice(s.length - k);
+}
+
+/* Eingabe des Kindes: "0,75" / "0.75" / " 3,50 " -> Bruch oder null */
+function parseInput(s) {
+  s = String(s).trim().replace(/\s+/g, '').replace(/\./g, ',').replace(/%$/, '');
+  if (!/^\d+(,\d*)?$/.test(s)) return null;
+  if (/,$/.test(s)) s = s.slice(0, -1);
+  return decToFr(s);
+}
+
+/* ---------- Markup -> HTML ---------- */
+function T(s) {
+  return String(s)
+    .replace(/(\d+)_(\d+)\/(\d+)/g, '<span class="mix">$1<span class="fr"><span>$2</span><span>$3</span></span></span>')
+    .replace(/(^|[^\d,\/])(\d+)\/(\d+)(?![\d\/])/g, '$1<span class="fr"><span>$2</span><span>$3</span></span>')
+    .replace(/(\d+,\d*)\{(\d+)\}/g, '<span class="nb">$1<span class="per">$2</span></span>')
+    .replace(/\{(\d+)\}/g, '<span class="per">$1</span>')
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+}
+
+const rnd = n => Math.floor(Math.random() * n);
+const pick = a => a[rnd(a.length)];
+function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); const t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+
+let main;
+/* ===== widgets.js: Visualisierungen ===== */
+const $ = (sel, el) => (el || document).querySelector(sel);
+const $$ = (sel, el) => Array.from((el || document).querySelectorAll(sel));
+function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+let UID = 0;
+function tsd(n) { return String(n).replace(/\B(?=(\d{3})+$)/g, '\u202f'); }
+const LEAVE = [];           /* Aufräumen beim Verlassen einer Ansicht (Timer) */
+function onLeave(fn) { LEAVE.push(fn); }
+function runLeave() { while (LEAVE.length) { try { LEAVE.pop()(); } catch (e) { } } }
+
+function figLine(spec) {
+  const W = 400, x0 = 30, x1 = 366, y = 44, step = (x1 - x0) / spec.n;
+  let s = '<svg viewBox="0 0 ' + W + ' 96" class="figline" role="img" aria-label="Zahlenstrahl von ' + spec.lo + ' bis ' + spec.hi + ' mit einer Markierung">';
+  s += '<line x1="' + (x0 - 14) + '" y1="' + y + '" x2="' + (x1 + 18) + '" y2="' + y + '" class="z-axis"/><path d="M' + (x1 + 18) + ' ' + y + 'l-9 -5v10z" class="z-head"/>';
+  for (let i = 0; i <= spec.n; i++) {
+    const x = x0 + i * step, big = i === 0 || i === spec.n;
+    s += '<line x1="' + x + '" y1="' + (y - (big ? 12 : 7)) + '" x2="' + x + '" y2="' + (y + (big ? 12 : 7)) + '" class="z-tick"/>';
+    if (big) s += '<text x="' + x + '" y="' + (y + 34) + '" text-anchor="middle" class="z-lab">' + (i === 0 ? spec.lo : spec.hi) + '</text>';
+  }
+  const mx = x0 + spec.mark * step;
+  s += '<path d="M' + mx + ' ' + (y - 12) + 'l-6 -12h12z" class="z-arrow"/><line x1="' + mx + '" y1="' + (y - 38) + '" x2="' + mx + '" y2="' + (y - 22) + '" class="z-mark"/>';
+  return s + '</svg>';
+}
+/* ===== items.js: Aufgabentypen (mc, multi, num, per, bar, order, cloze) ===== */
+/* opts: { mode: 'learn' | 'test', onDone(firstTryCorrect) } */
+function correctText(item) {
+  if (item.t === 'mc') return T(item.opts[item.c]);
+  if (item.t === 'multi') return item.c.map(i => T(item.opts[i])).join(', ');
+  if (item.t === 'num') return T(item.a) + (item.unit ? ' ' + item.unit : '');
+  if (item.t === 'per') return T(rep(item.fr[0], item.fr[1]));
+  if (item.t === 'bar') return T(item.int + ',' + item.digits.split('').map((d, i) => item.c.indexOf(i) >= 0 ? '{' + d + '}' : d).join('').replace(/\}\{/g, ''));
+  if (item.t === 'order') return sortedOpts(item).map(T).join(' &lt; ');
+  if (item.t === 'cloze') return item.parts.map(p => typeof p === 'string' ? T(p) : '<strong>' + T(p.opts[p.c]) + '</strong>').join('');
+  return '';
+}
+function sortedOpts(item) { const v = o => val(item.vals ? item.vals[item.opts.indexOf(o)] : o); return item.opts.slice().sort((x, y) => frCmp(v(x), v(y))); }
+
+function mountItem(el, item, opts) {
+  const id = ++UID, learn = opts.mode === 'learn';
+  let tries = 0, finished = false;
+  const fig = item.fig ? '<div class="it-fig">' + (item.fig.v === 'line' ? figLine(item.fig) : '') + '</div>' : '';
+  el.innerHTML = '<div class="item" data-type="' + item.t + '">' + fig + '<p class="it-q">' + T(item.q) + '</p><div class="it-body"></div><div class="it-fb" aria-live="polite"></div></div>';
+  const body = $('.it-body', el), fb = $('.it-fb', el);
+
+  function finish(ok, showAnswer) {
+    finished = true;
+    const first = ok && tries === 0;
+    sfx(ok ? 'ok' : 'no');
+    fb.className = 'it-fb show ' + (ok ? 'ok' : 'no');
+    fb.innerHTML = '<p class="fb-head">' + (ok ? '<span class="ic" aria-hidden="true">✓</span> Richtig.' : '<span class="ic" aria-hidden="true">✗</span> ' + (showAnswer ? 'Richtig wäre: ' + correctText(item) : 'Noch nicht.')) + '</p>' + (item.ex ? '<p>' + T(item.ex) + '</p>' : '');
+    $$('button, input, select', body).forEach(x => { x.disabled = true; });
+    opts.onDone && opts.onDone(first, ok);
+  }
+  function wrong(extra) {
+    tries++;
+    if (!learn) { finish(false, true); return true; }
+    if (tries >= 3) { finish(false, true); return true; }
+    sfx('no');
+    fb.className = 'it-fb show hint';
+    fb.innerHTML = '<p class="fb-head"><span class="ic" aria-hidden="true">✗</span> Noch nicht.</p><p>' + T(extra || item.hint || 'Probier es noch einmal.') + '</p>';
+    return false;
+  }
+
+  /* ---- Multiple Choice ---- */
+  if (item.t === 'mc') {
+    const short = item.opts.every(o => o.length <= 2);
+    const order = (item.fixed || short) ? item.opts.map((_, i) => i) : shuffle(item.opts.map((_, i) => i));
+    body.innerHTML = '<div class="opts cols' + (item.cols || 2) + '">' + order.map(i => '<button type="button" class="opt" data-i="' + i + '">' + T(item.opts[i]) + '</button>').join('') + '</div>';
+    body.addEventListener('click', ev => {
+      const bt = ev.target.closest('.opt'); if (!bt || finished || bt.disabled) return;
+      const i = +bt.dataset.i;
+      if (i === item.c) { bt.classList.add('right'); finish(true); }
+      else {
+        bt.classList.add('wrongo'); bt.disabled = true;
+        if (wrong()) { const r = $('.opt[data-i="' + item.c + '"]', body); if (r) r.classList.add('right'); }
+      }
+    });
+  }
+  /* ---- Mehrfachauswahl ---- */
+  else if (item.t === 'multi') {
+    body.innerHTML = '<div class="opts multi">' + item.opts.map((o, i) => '<button type="button" class="opt tog" data-i="' + i + '" aria-pressed="false">' + T(o) + '</button>').join('') + '</div><button type="button" class="btn check">Prüfen</button>';
+    body.addEventListener('click', ev => {
+      if (finished) return;
+      const bt = ev.target.closest('.tog');
+      if (bt) { const on = bt.getAttribute('aria-pressed') !== 'true'; bt.setAttribute('aria-pressed', on); bt.classList.remove('wrongo'); return; }
+      if (!ev.target.closest('.check')) return;
+      const sel = $$('.tog[aria-pressed=true]', body).map(b => +b.dataset.i);
+      const ok = sel.length === item.c.length && sel.every(i => item.c.indexOf(i) >= 0);
+      if (ok) { $$('.tog[aria-pressed=true]', body).forEach(b => b.classList.add('right')); finish(true); }
+      else {
+        const miss = item.c.filter(i => sel.indexOf(i) < 0).length, extra = sel.filter(i => item.c.indexOf(i) < 0).length;
+        const msg = (extra ? extra + (extra === 1 ? ' Karte gehört nicht dazu. ' : ' Karten gehören nicht dazu. ') : '') + (miss ? miss + (miss === 1 ? ' Karte fehlt noch. ' : ' Karten fehlen noch. ') : '') + (item.hint || '');
+        if (wrong(msg)) $$('.tog', body).forEach(b => { const i = +b.dataset.i; b.classList.toggle('right', item.c.indexOf(i) >= 0); b.classList.toggle('wrongo', item.c.indexOf(i) < 0 && b.getAttribute('aria-pressed') === 'true'); });
+      }
+    });
+  }
+  /* ---- Zahl eintippen ---- */
+  else if (item.t === 'num') {
+    body.innerHTML = '<form class="numform"><label class="sr" for="num' + id + '">Deine Antwort</label><input id="num' + id + '" class="numin" type="text" inputmode="decimal" autocomplete="off" placeholder="Antwort">' + (item.unit ? '<span class="unit">' + item.unit + '</span>' : '') + '<button class="btn check" type="submit">Prüfen</button></form>';
+    $('form', body).addEventListener('submit', ev => {
+      ev.preventDefault(); if (finished) return;
+      const inp = $('.numin', body), f = parseInput(inp.value);
+      if (!f) { fb.className = 'it-fb show hint'; fb.innerHTML = '<p>Bitte eine Zahl eingeben, zum Beispiel 0,75.</p>'; return; }
+      let ok;
+      if (item.between) ok = frCmp(f, val(item.between[0])) > 0 && frCmp(f, val(item.between[1])) < 0;
+      else ok = frEq(f, val(item.a));
+      if (ok) { inp.classList.add('right'); finish(true); } else { inp.classList.add('wrongo'); if (!wrong()) { inp.select(); setTimeout(() => inp.classList.remove('wrongo'), 600); } }
+    });
+  }
+  /* ---- Dezimalzahl mit Periode eintippen ---- */
+  else if (item.t === 'per') {
+    body.innerHTML = '<form class="perform"><div class="per-fields"><div><label for="pa' + id + '">Ziffern vor der Periode</label><input id="pa' + id + '" class="numin" type="text" inputmode="decimal" autocomplete="off" placeholder="z. B. 0,4"></div>' +
+      '<div><label for="pb' + id + '">Periode (leer lassen, wenn es keine gibt)</label><input id="pb' + id + '" class="numin perin" type="text" inputmode="numeric" autocomplete="off" placeholder="z. B. 6"></div></div>' +
+      '<p class="per-prev">Deine Zahl: <span class="pv">?</span></p><button class="btn check" type="submit">Prüfen</button></form>';
+    const ia = $('#pa' + id, body), ib = $('#pb' + id, body), pv = $('.pv', body);
+    const read = () => {
+      let a = ia.value.trim().replace(/\s+/g, '').replace(/\./g, ','), b = ib.value.trim().replace(/\D/g, '');
+      if (!/^\d+(,\d*)?$/.test(a)) return null;
+      if (b && a.indexOf(',') < 0) a += ',';
+      if (!b && /,$/.test(a)) a = a.slice(0, -1);
+      return a + (b ? '{' + b + '}' : '');
+    };
+    const upd = () => { const s = read(); pv.innerHTML = s ? T(s) : '?'; };
+    ia.addEventListener('input', upd); ib.addEventListener('input', upd);
+    $('form', body).addEventListener('submit', ev => {
+      ev.preventDefault(); if (finished) return;
+      const s = read();
+      if (!s) { fb.className = 'it-fb show hint'; fb.innerHTML = '<p>Trag links die Zahl bis zur Periode ein (zum Beispiel 0,4) und rechts die Ziffern, die sich wiederholen.</p>'; return; }
+      const ok = frEq(decToFr(s), FR(item.fr[0], item.fr[1]));
+      if (ok) { finish(true); if (s !== rep(item.fr[0], item.fr[1])) fb.innerHTML += '<p>Dein Wert stimmt. Üblich ist die kürzeste Schreibweise: ' + T(rep(item.fr[0], item.fr[1])) + '.</p>'; }
+      else wrong();
+    });
+  }
+  /* ---- Periodenstrich setzen ---- */
+  else if (item.t === 'bar') {
+    body.innerHTML = '<div class="barset"><span class="bs-int">' + item.int + ',</span>' + item.digits.split('').map((d, i) => '<button type="button" class="bs-d" data-i="' + i + '" aria-pressed="false" aria-label="Ziffer ' + d + '">' + d + '</button>').join('') + (item.tail ? '<span class="bs-tail">' + item.tail + '</span>' : '') + '</div><button type="button" class="btn check">Prüfen</button>';
+    body.addEventListener('click', ev => {
+      if (finished) return;
+      const d = ev.target.closest('.bs-d');
+      if (d) { d.setAttribute('aria-pressed', d.getAttribute('aria-pressed') !== 'true'); return; }
+      if (!ev.target.closest('.check')) return;
+      const sel = $$('.bs-d[aria-pressed=true]', body).map(b => +b.dataset.i);
+      const ok = sel.length === item.c.length && sel.every(i => item.c.indexOf(i) >= 0);
+      if (ok) finish(true);
+      else if (wrong()) $$('.bs-d', body).forEach(b => b.setAttribute('aria-pressed', item.c.indexOf(+b.dataset.i) >= 0));
+    });
+  }
+  /* ---- Ordnen ---- */
+  else if (item.t === 'order') {
+    const want = sortedOpts(item);
+    let picked = [];
+    const draw = () => {
+      body.innerHTML = '<div class="ord-out">' + (picked.length ? picked.map((o, i) => (i ? '<span class="lt">&lt;</span>' : '') + '<span class="ord-chip">' + T(o) + '</span>').join('') : '<span class="muted">Tippe zuerst die kleinste Zahl an.</span>') + '</div>' +
+        '<div class="opts ord">' + item.opts.map((o, i) => '<button type="button" class="opt" data-i="' + i + '"' + (picked.indexOf(o) >= 0 ? ' disabled' : '') + '>' + T(o) + '</button>').join('') + '</div>' +
+        '<div class="row"><button type="button" class="btn ghost small reset">Zurücksetzen</button><button type="button" class="btn check"' + (picked.length < item.opts.length ? ' disabled' : '') + '>Prüfen</button></div>';
+    };
+    draw();
+    body.addEventListener('click', ev => {
+      if (finished) return;
+      const bt = ev.target.closest('.opt');
+      if (bt && !bt.disabled) { picked.push(item.opts[+bt.dataset.i]); draw(); return; }
+      if (ev.target.closest('.reset')) { picked = []; draw(); return; }
+      if (ev.target.closest('.check') && picked.length === item.opts.length) {
+        const ok = picked.every((o, i) => o === want[i]);
+        if (ok) finish(true);
+        else if (!wrong()) { picked = []; draw(); }
+      }
+    });
+  }
+  /* ---- Lückentext ---- */
+  else if (item.t === 'cloze') {
+    let n = 0;
+    body.innerHTML = '<p class="cloze">' + item.parts.map(p => {
+      if (typeof p === 'string') return T(p);
+      const k = n++, order = shuffle(p.opts.map((_, i) => i));
+      return '<select id="cz' + id + '_' + k + '" data-k="' + k + '" aria-label="Lücke ' + (k + 1) + '"><option value="">…</option>' + order.map(i => '<option value="' + i + '">' + esc(p.opts[i]) + '</option>').join('') + '</select>';
+    }).join('') + '</p><button type="button" class="btn check">Prüfen</button>';
+    const gaps = item.parts.filter(p => typeof p !== 'string');
+    body.addEventListener('click', ev => {
+      if (finished || !ev.target.closest('.check')) return;
+      const sels = $$('select', body);
+      if (sels.some(s => s.value === '')) { fb.className = 'it-fb show hint'; fb.innerHTML = '<p>Fülle zuerst alle Lücken.</p>'; return; }
+      let bad = 0;
+      sels.forEach((s, k) => { const good = +s.value === gaps[k].c; s.classList.toggle('wrongo', !good); s.classList.toggle('right', good); if (!good) bad++; });
+      if (!bad) finish(true);
+      else if (wrong(bad === 1 ? 'Eine Lücke stimmt noch nicht.' : bad + ' Lücken stimmen noch nicht.')) sels.forEach((s, k) => { s.value = String(gaps[k].c); s.classList.remove('wrongo'); s.classList.add('right'); });
+    });
+  }
+}
+function mkQ(q, correct, dis, ex, o) {
+  o = o || {};
+  const key = s => { const v = o.text ? null : val(s); return v ? v.n + '/' + v.d : 's:' + s; };
+  const seen = new Set([key(correct)]), keep = [];
+  const pool = shuffle(dis);
+  for (let i = 0; i < pool.length; i++) { const k = key(pool[i]); if (seen.has(k)) continue; seen.add(k); keep.push(pool[i]); if (keep.length === (o.n || 3)) break; }
+  if (keep.length < (o.min || 2)) return null;
+  const all = shuffle([correct].concat(keep)), u = o.unit ? ' ' + o.unit : '', f = o.fmt || (x => x);
+  return { q, opts: all.map(x => f(x) + u), c: all.indexOf(correct), ex, cols: o.cols || 2 };
+}
+function grp(s) { const p = String(s).split(','); if (p[0].length >= 5) p[0] = tsd(p[0]); return p.join(','); }
+function preview(str) { /* Dezimal-Vorschau für Erklärungen */
+  const f = val(str), e = expand(Number(f.n), Number(f.d), 40);
+  if (!e.per) return e.pre ? e.int + ',' + e.pre : String(e.int);
+  const d = (e.pre + e.per.repeat(8)).slice(0, 6);
+  return e.int + ',' + d + '…';
+}
+const FAMOUS = [[1, 2], [1, 4], [3, 4], [1, 5], [2, 5], [3, 5], [4, 5], [1, 8], [3, 8], [5, 8], [7, 8], [1, 10], [3, 10], [7, 10], [1, 20], [3, 20], [7, 20], [9, 20], [1, 25], [2, 25], [1, 50], [3, 50], [1, 100],
+  [1, 3], [2, 3], [1, 6], [5, 6], [1, 9], [2, 9], [4, 9], [5, 9], [7, 9], [8, 9], [1, 11], [2, 11], [5, 11], [1, 12], [5, 12], [1, 15], [2, 15]];
+function genBlitz() {
+  const ab = pick(FAMOUS), a = ab[0], b = ab[1], dec = rep(a, b), term = terminates(a, b), mode = rnd(3);
+  const others = shuffle(FAMOUS.filter(x => x !== ab)).slice(0, 4);
+  if (mode === 0) {
+    let dis = [rep(a * 10, b), rep(a, b * 10), '0,' + b, '0,' + a + b, a + ',' + b];
+    if (!term) { const e = expand(a, b); dis = dis.concat([e.int + ',' + e.pre + e.per, roundFr(FR(a, b), 2)]); if (e.pre) dis.push(e.int + ',{' + e.pre + e.per + '}'); }
+    dis = dis.concat(others.slice(0, 2).map(x => rep(x[0], x[1])));
+    return mkQ(a + '/' + b + ' = ?', dec, dis, a + '/' + b + ' = ' + dec + (term ? '' : ' (bei ' + a + ' : ' + b + ' wiederholt sich ein Rest)'));
+  }
+  if (mode === 1) {
+    const e = expand(a, b), digs = e.pre + e.per;
+    let dis = others.map(x => x[0] + '/' + x[1]);
+    dis.push(parseInt(digs, 10) + '/' + Math.pow(10, digs.length));
+    if (b > 2) dis.push(a + '/' + (b + 1)); dis.push((a + 1) + '/' + (b + 2));
+    return mkQ(dec + ' = ?', a + '/' + b, dis, dec + ' = ' + a + '/' + b);
+  }
+  const pc = rep(a * 100, b) + ' %';
+  const dis = [rep(a * 10, b) + ' %', rep(a * 1000, b) + ' %', rep(a, b) + ' %', b + ' %', a + '' + b + ' %'].concat(others.slice(0, 2).map(x => rep(x[0] * 100, x[1]) + ' %'));
+  return mkQ(a + '/' + b + ' = ? %', pc, dis, a + '/' + b + ' = ' + dec + ' = ' + pc);
+}
+const PAIRS = [
+  ['0,56', '0,508'], ['0,09', '0,1'], ['0,400', '0,40'], ['3,567', '3,56'], ['0,034', '0,043'], ['10,99', '11,00'], ['0,007', '0,070'], ['1,306', '1,36'], ['10,05', '10,051'], ['2,005', '2,088'],
+  ['0,87', '0,087'], ['4,72', '4,709'], ['0,5', '0,50'], ['0,101', '0,11'], ['7,089', '7,09'], ['0,25', '0,205'], ['6,10', '6,1'], ['0,909', '0,99'], ['5,85', '5,901'], ['9,95', '10,05'],
+  ['0,{3}', '0,33'], ['0,{6}', '0,67'], ['0,1{6}', '0,17'], ['0,{38}', '0,3{8}'], ['0,{25}', '0,{252}'], ['0,{09}', '0,09'], ['0,{4}', '0,45'], ['0,8{3}', '0,83'], ['0,{72}', '0,7{2}'], ['1,{2}', '1,22'],
+  ['0,{5}', '0,{50}'], ['0,{12}', '0,1{2}'], ['0,{6}', '0,{66}'], ['0,{45}', '0,45'], ['2,{03}', '2,03'], ['0,5{6}', '0,{56}'], ['0,{1}', '0,11'], ['0,{142857}', '0,143'], ['0,{7}', '0,7{7}'], ['3,{14}', '3,14{1}'],
+  ['1/3', '0,33'], ['2/3', '0,{6}'], ['3/8', '0,38'], ['1/4', '0,24'], ['5/6', '0,8{3}'], ['7/20', '0,35'], ['1/8', '0,13'], ['2/5', '0,4'], ['1/6', '0,16'], ['4/9', '0,{4}'], ['3/4', '0,7{5}'], ['1/9', '0,{1}'],
+  ['5/8', '0,58'], ['1/7', '0,14'], ['2/11', '0,{18}'], ['11/9', '1,{2}'], ['1/50', '0,05'], ['9/8', '1,125'], ['7/9', '0,78'], ['1_2/5', '1,25'], ['2_5/6', '2,83'], ['19/4', '4,75'], ['1/12', '0,08'],
+  ['20 %', '0,25'], ['7 %', '0,7'], ['0,5 %', '0,005'], ['1/3', '33 %'], ['12,5 %', '1/8'], ['3 %', '0,03'], ['1/3', '33,{3} %'], ['2/3', '66,7 %'], ['120 %', '1,2'], ['2/5', '45 %'], ['0,06', '6 %'], ['1/20', '5 %'], ['33 %', '0,{3}'], ['11 %', '0,{1}']
+];
+const BETWEEN = [
+  ['0,3', '0,31', '0,305', ['0,32', '0,29', '0,35']], ['0,09', '0,1', '0,095', ['0,91', '0,11', '0,089']], ['1,1', '1,2', '1,15', ['1,25', '1,05', '1,21']],
+  ['0,25', '0,3', '0,28', ['0,31', '0,205', '0,035']], ['2,4', '2,41', '2,407', ['2,42', '2,047', '2,399']], ['0,3', '0,{3}', '0,33', ['0,34', '0,29', '0,{34}']],
+  ['0,6', '0,{6}', '0,66', ['0,67', '0,7', '0,59']], ['1/4', '0,26', '0,255', ['0,24', '0,265', '0,3']], ['0,5', '0,51', '0,505', ['0,55', '0,49', '0,515']],
+  ['3,99', '4', '3,995', ['4,01', '3,9', '3,989']], ['0,{1}', '0,12', '0,115', ['0,11', '0,121', '0,2']], ['1/3', '0,34', '0,335', ['0,33', '0,345', '0,3']],
+  ['7,2', '7,21', '7,201', ['7,22', '7,12', '7,199']], ['0,01', '0,012', '0,011', ['0,013', '0,009', '0,11']], ['0,8', '5/6', '0,82', ['0,84', '0,79', '0,{84}']], ['0,4', '0,{4}', '0,44', ['0,45', '0,39', '0,{45}']]
+];
+function genCompare() {
+  if (rnd(4) === 0) {
+    const b = pick(BETWEEN);
+    return mkQ('Welche Zahl liegt zwischen ' + b[0] + ' und ' + b[1] + '?', b[2], b[3], preview(b[0]) + ' < ' + b[2] + ' < ' + preview(b[1]), { cols: 2 });
+  }
+  let p = pick(PAIRS); if (rnd(2)) p = [p[1], p[0]];
+  const cmp = frCmp(val(p[0]), val(p[1])), sign = cmp < 0 ? '<' : cmp > 0 ? '>' : '=';
+  const side = s => { const pv = preview(s); return pv === s ? s : s + ' = ' + pv; };
+  return { q: '<span class="cmpq"><span>' + T(p[0]) + '</span><span class="box">?</span><span>' + T(p[1]) + '</span></span>', raw: true, opts: ['<', '=', '>'], c: cmp < 0 ? 0 : cmp > 0 ? 2 : 1, cols: 3, big: true,
+    ex: side(p[0]) + ' und ' + side(p[1]) + ', also ' + p[0] + ' ' + sign + ' ' + p[1] };
+}
+const ROUND_SPECIAL = [['3,49905', 2], ['9,996', 2], ['2,098', 2], ['19,96', 1], ['0,996', 2], ['7,995', 2], ['12,96', 1], ['0,0951', 2], ['4,5', 0], ['99,5', 0]];
+const ROUND_FR = [[1, 3], [2, 3], [1, 6], [5, 6], [1, 7], [2, 7], [5, 7], [4, 9], [7, 9], [8, 9], [2, 11], [5, 11], [7, 11], [1, 12], [5, 12], [7, 12], [11, 12], [4, 3], [5, 3], [7, 6], [13, 6], [16, 9], [25, 11]];
+const PLACE = ['Einer', 'Zehntel', 'Hundertstel', 'Tausendstel'];
+function genRound() { for (let i = 0; i < 50; i++) { const q = genRound1(); if (q) return q; } return null; }
+function genRound1() {
+  let src, k;
+  const r = rnd(100);
+  if (r < 14) { const s = pick(ROUND_SPECIAL); src = s[0]; k = s[1]; }
+  else if (r < 55) { const ab = pick(ROUND_FR); src = rep(ab[0], ab[1]); k = 1 + rnd(3); }
+  else {
+    const dec = 3 + rnd(3); let d = '';
+    for (let i = 0; i < dec; i++) d += (i === dec - 1) ? String(1 + rnd(9)) : String(rnd(10));
+    src = rnd(30) + ',' + d; k = rnd(Math.min(dec, 4));
+  }
+  const f = val(src), correct = roundFr(f, k), tr = truncFr(f, k);
+  const other = correct === tr ? roundFr(frAdd(val(tr), FR(1, pow10(k))), k) : tr;
+  const dis = [other, roundFr(f, k + 1), k > 0 ? roundFr(f, k - 1) : truncFr(f, 1), truncFr(f, k + 1), roundFr(frAdd(val(correct), FR(1, pow10(k))), k)];
+  const next = Number((f.n * pow10(k + 1) / f.d) % 10n);
+  const pv = preview(src);
+  return mkQ('Runde ' + src + ' auf ' + PLACE[k] + '.', correct, dis, (pv !== src ? 'Ausgerollt: ' + pv + ' ' : '') + 'Rechts von der Rundungsstelle steht eine ' + next + ', also ' + (next >= 5 ? 'aufrunden' : 'abrunden') + ': ' + correct);
+}
+const UNITS = {
+  L: [['mm', -3], ['cm', -2], ['dm', -1], ['m', 0], ['km', 3]],
+  M: [['mg', -6], ['g', -3], ['kg', 0], ['t', 3]],
+  A: [['mm²', -6], ['cm²', -4], ['dm²', -2], ['m²', 0], ['a', 2], ['ha', 4], ['km²', 6]],
+  V: [['mm³', -9], ['cm³', -6], ['dm³', -3], ['m³', 0], ['ml', -6], ['l', -3]]
+};
+const TIMES = [['0,5', 'h', 'min', 30], ['1,5', 'h', 'min', 90], ['0,25', 'h', 'min', 15], ['0,75', 'h', 'min', 45], ['0,1', 'h', 'min', 6], ['0,2', 'h', 'min', 12], ['2,5', 'h', 'min', 150], ['0,1', 'min', 's', 6], ['1,5', 'min', 's', 90], ['0,5', 'min', 's', 30], ['0,25', 'min', 's', 15]];
+function genKomma() {
+  if (rnd(11) === 0) {
+    const t = pick(TIMES), x = val(t[0]), hund = Number(x.n * 100n / x.d);
+    return mkQ(t[0] + ' ' + t[1] + ' = ? ' + t[2], String(t[3]), [String(hund), String(hund / 10), String(t[3] * 10), String(hund * 10)].filter(s => /^\d+$/.test(s)),
+      '1 ' + t[1] + ' = 60 ' + t[2] + ', also ' + t[0] + ' · 60 = ' + t[3] + '. Bei Zeiten hilft Kommaverschieben nicht.', { unit: t[2] });
+  }
+  for (let tries = 0; tries < 300; tries++) {
+    const list = UNITS[pick(['L', 'L', 'M', 'M', 'A', 'A', 'V', 'V'])], u1 = pick(list), u2 = pick(list), D = u1[1] - u2[1];
+    if (D === 0 || Math.abs(D) > 6) continue;
+    let m = 1 + rnd(pick([9, 99, 999, 9999])); if (m % 10 === 0) continue;
+    const e = -rnd(4), len = String(m).length;
+    if (e + D < -5 || e + D + len > 7 || (e + D + len < -2)) continue;
+    const src = fmtPow(m, e), correct = fmtPow(m, e + D);
+    const cand = [e - D, e + D + 1, e + D - 1, e + D + 2, e + D - 2].concat(D % 2 === 0 ? [e + D / 2] : []).concat(D % 3 === 0 ? [e + D / 3] : []);
+    const dis = cand.filter(x => x >= -8 && x + len <= 9).map(x => fmtPow(m, x));
+    const n = Math.abs(D), st = n === 1 ? 'eine Stelle' : (['', '', 'zwei', 'drei', 'vier', 'fünf', 'sechs'][n]) + ' Stellen';
+    const ex = D > 0 ? '1 ' + u1[0] + ' = ' + grp(Math.pow(10, n)) + ' ' + u2[0] + '. Kleinere Einheit, größere Maßzahl: Komma ' + st + ' nach rechts. ' + src + ' ' + u1[0] + ' = ' + correct + ' ' + u2[0]
+      : '1 ' + u2[0] + ' = ' + grp(Math.pow(10, n)) + ' ' + u1[0] + '. Größere Einheit, kleinere Maßzahl: Komma ' + st + ' nach links. ' + src + ' ' + u1[0] + ' = ' + correct + ' ' + u2[0];
+    const q = mkQ(grp(src) + ' ' + u1[0] + ' = ? ' + u2[0], correct, dis, ex.replace(src + ' ' + u1[0] + ' = ' + correct, grp(src) + ' ' + u1[0] + ' = ' + grp(correct)), { unit: u2[0], fmt: grp });
+    if (q) return q;
+  }
+  return null;
+}
+const NUMW = ['null', 'eins', 'zwei', 'drei', 'vier', 'fünf', 'sechs', 'sieben', 'acht', 'neun', 'zehn', 'elf', 'zwölf'];
+const PLACES_ALL = ['Zehner', 'Einer', 'Zehntel', 'Hundertstel', 'Tausendstel', 'Zehntausendstel'];
+function genZehner() {
+  const type = rnd(6);
+  if (type === 0 || type === 1) {
+    const k = 1 + rnd(3), ten = Math.pow(10, k);
+    let n; do { n = 1 + rnd(ten * (rnd(3) === 0 ? 4 : 1)); } while (n % 10 === 0);
+    const dec = fmtPow(n, -k);
+    if (type === 0) return mkQ(n + '/' + ten + ' = ?', dec, [fmtPow(n, -k - 1), fmtPow(n, -k + 1), fmtPow(n, -k - 2), n + ',' + ten], n + '/' + ten + ': ' + (k === 1 ? 'eine Null im Nenner, eine Nachkommastelle' : k + ' Nullen im Nenner, ' + k + ' Nachkommastellen') + '. ' + n + '/' + ten + ' = ' + dec);
+    return mkQ(dec + ' = ?', n + '/' + ten, [n + '/' + (ten * 10), n + '/' + (ten * 100), k > 1 ? n + '/' + (ten / 10) : (n * 100) + '/' + ten, (n * 10) + '/' + ten], dec + ' hat ' + (k === 1 ? 'eine Nachkommastelle' : k + ' Nachkommastellen') + ', also Nenner ' + ten + ': ' + dec + ' = ' + n + '/' + ten);
+  }
+  if (type === 2) {
+    const k = 1 + rnd(4); let n; do { n = 1 + rnd(999); } while (n % 10 === 0 || n > 2 * Math.pow(10, k));
+    const dec = fmtPow(n, -k), pc = fmtPow(n, -k + 2);
+    if (rnd(2)) return mkQ(dec + ' = ? %', pc + ' %', [fmtPow(n, -k + 1) + ' %', fmtPow(n, -k + 3) + ' %', dec + ' %', fmtPow(n, -k + 4) + ' %'], 'In Prozent: Komma zwei Stellen nach rechts. ' + dec + ' = ' + pc + ' %');
+    return mkQ(pc + ' % = ?', dec, [fmtPow(n, -k + 1), fmtPow(n, -k - 1), pc, fmtPow(n, -k + 3)], 'Prozent heißt Hundertstel: Komma zwei Stellen nach links. ' + pc + ' % = ' + dec);
+  }
+  if (type === 3) {
+    const ds = shuffle([1, 2, 3, 4, 5, 6, 7, 8, 9]), nd = 3 + rnd(2), two = rnd(2) === 0;
+    const intp = two ? '' + ds[0] + ds[1] : '' + ds[1], decs = ds.slice(2, 2 + nd).join('');
+    const num = intp + ',' + decs, names = (two ? ['Zehner', 'Einer'] : ['Einer']).concat(PLACES_ALL.slice(2, 2 + nd));
+    const all = intp + decs, i = rnd(all.length);
+    return mkQ('Für welchen Stellenwert steht die Ziffer ' + all[i] + ' in ' + num + '?', names[i], PLACES_ALL.filter(x => x !== names[i]), 'Nach dem Komma kommen Zehntel, Hundertstel, Tausendstel, Zehntausendstel. In ' + num + ' steht die ' + all[i] + ' für ' + names[i] + '.', { text: true });
+  }
+  if (type === 4) {
+    const intp = rnd(13), nd = 2 + rnd(2); let d = [];
+    for (let i = 0; i < nd; i++) d.push(i === nd - 1 ? 1 + rnd(9) : rnd(10));
+    if (rnd(2)) d[rnd(nd - 1)] = 0;
+    const num = intp + ',' + d.join(''), words = NUMW[intp] + ' Komma ' + d.map(x => NUMW[x]).join(' ');
+    const noZero = d.filter(x => x !== 0).join(''), rev = d.slice().reverse().join('');
+    const dis = [intp + ',' + noZero, intp + ',' + rev, intp + d[0] + ',' + d.slice(1).join(''), intp + ',0' + d.join(''), intp + ',' + d.join('') + '0' + (1 + rnd(9))];
+    return mkQ('Welche Zahl ist »' + words + '«?', num, dis.filter(s => /^\d+,\d+$/.test(s)), 'Hinter dem Komma wird jede Ziffer einzeln gelesen, auch die Null: ' + num);
+  }
+  const e = rnd(10), parts = shuffle([0, 1, 2]).slice(0, 2).sort(), names = ['Zehntel', 'Hundertstel', 'Tausendstel'], dg = [0, 0, 0];
+  parts.forEach(p => { dg[p] = 1 + rnd(9); });
+  const lastIdx = Math.max.apply(null, parts), decs = dg.slice(0, lastIdx + 1).join('');
+  const num = e + ',' + decs, compact = e + ',' + parts.map(p => dg[p]).join('');
+  const text = (e ? e + ' Einer, ' : '') + parts.map(p => dg[p] + ' ' + names[p]).join(' und ');
+  return mkQ(text + ' = ?', num, [compact, e + ',0' + decs, e + decs[0] + ',' + (decs.slice(1) || '0'), e + ',' + decs.split('').reverse().join('')].filter(s => /^\d+,\d+$/.test(s)), 'In die Stellenwerttafel eintragen, leere Stellen bekommen eine 0: ' + num);
+}
+function discById(id) { return DISC.filter(d => d.id === id)[0]; }
+function nextQ(disc, last) {
+  for (let i = 0; i < 60; i++) {
+    const g = disc.gen || pick(DISC.filter(d => d.gen)).gen, q = g();
+    if (q && (!last || q.q !== last.q)) return q;
+  }
+  return DISC.filter(d => d.gen)[0].gen();
+}
+const MEDALS = ['Bronze', 'Silber', 'Gold', 'Diamant'];
+function medalFor(disc, score) { let m = -1; disc.medals.forEach((t, i) => { if (score >= t) m = i; }); return m; }
+function fmtTime(sec) { const s = Math.round(sec * 10) / 10; return (s >= 60 ? Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0') + ' min' : String(s.toFixed(1)).replace('.', ',') + ' s'); }
+function qHTML(q) { return '<span>' + (q.raw ? q.q : T(q.q)) + '</span>'; }
+function viewSprint(id) {
+  const disc = discById(id); if (!disc) { location.hash = '#arena'; return; }
+  const best = (S.best || {})[id] || 0;
+  show('<section class="page narrow"><p class="crumb"><a href="#arena">← Arena</a></p><div class="game" id="game"><div class="g-ready"><p class="eyebrow">Sprint · 60 Sekunden</p><h1>' + disc.name + '</h1><p class="lead">' + disc.sub + '</p>' +
+    '<ul class="rules"><li>Richtig: 10 Punkte. Ab drei richtigen in Folge 15, ab sechs 20.</li><li>Falsch: Die Serie reißt und du verlierst 3 Sekunden.</li><li>Mit Tastatur: Tasten 1 bis 4.</li></ul>' +
+    '<p class="disc-best">' + (best ? 'Dein Rekord: <strong>' + best + '</strong> Punkte' : 'Noch kein Rekord') + '</p><p class="medal-line">' + disc.medals.map((t, i) => '<span class="medal m' + i + '">' + MEDALS[i] + ' ab ' + t + '</span>').join(' ') + '</p>' +
+    '<button class="btn big" type="button" id="go">Los</button></div></div></section>');
+  $('#go').addEventListener('click', () => runSprint(disc));
+}
+function runSprint(disc) {
+  const game = $('#game'), TOTAL = 60;
+  let left = TOTAL, score = 0, combo = 0, right = 0, wrongs = [], q = null, locked = false, timer = null, lastTick = performance.now(), paused = false, over = false;
+  game.innerHTML = '<div class="g-hud"><div class="g-time"><div class="g-bar"><i></i></div><span class="g-sec">60</span></div><div class="g-score"><span class="lab">Punkte</span><strong id="gsc">0</strong></div><div class="g-combo" id="gco"></div></div><div class="g-q" id="gq"></div><div class="opts" id="gopts"></div><p class="g-ex" id="gex" aria-live="polite"></p>';
+  const bar = $('.g-bar i', game), sec = $('.g-sec', game), gq = $('#gq'), go = $('#gopts'), gex = $('#gex');
+  function ask() {
+    q = nextQ(disc, q); locked = false; gex.textContent = ''; gex.className = 'g-ex';
+    gq.className = 'g-q' + (q.big ? ' big' : ''); gq.innerHTML = qHTML(q);
+    go.className = 'opts cols' + (q.cols || 2);
+    go.innerHTML = q.opts.map((o, i) => '<button type="button" class="opt" data-i="' + i + '"><kbd>' + (i + 1) + '</kbd>' + T(o) + '</button>').join('');
+  }
+  function hud() {
+    bar.style.width = Math.max(0, left / TOTAL * 100) + '%'; sec.textContent = Math.max(0, Math.ceil(left));
+    $('#gsc').textContent = score; $('#gco').innerHTML = combo >= 3 ? '<span class="combo">Serie ' + combo + '</span>' : '';
+  }
+  function answer(i) {
+    if (locked || over || !q) return; locked = true;
+    const bt = $$('.opt', go);
+    if (i === q.c) {
+      combo++; right++; sfx('ok'); score += combo >= 6 ? 20 : combo >= 3 ? 15 : 10;
+      bt[i].classList.add('right'); hud(); setTimeout(() => { if (!over) ask(); }, 220);
+    } else {
+      combo = 0; left -= 3; wrongs.push(q); sfx('no');
+      bt[i].classList.add('wrongo'); bt[q.c].classList.add('right');
+      gex.className = 'g-ex show'; gex.innerHTML = T(q.ex);
+      paused = true; hud();
+      setTimeout(() => { paused = false; lastTick = performance.now(); if (!over) { if (left <= 0) end(); else ask(); } }, 2300);
+    }
+  }
+  function end() {
+    over = true; clearInterval(timer); document.removeEventListener('keydown', key);
+    const prev = (S.best || {})[disc.id] || 0, rec = score > prev;
+    if (rec) { S.best = S.best || {}; S.best[disc.id] = score; save(); }
+    const m = medalFor(disc, score); sfx('win'); if (m >= 0) confetti();
+    game.innerHTML = '<div class="g-end"><p class="eyebrow">' + disc.name + '</p><h1>' + score + ' Punkte</h1>' +
+      '<p class="lead">' + right + ' richtig, ' + wrongs.length + ' falsch.' + (rec ? ' <strong>Neuer Rekord!</strong>' : prev ? ' Dein Rekord: ' + prev + '.' : '') + (m >= 0 ? ' <span class="medal m' + m + '">' + MEDALS[m] + '</span>' : '') + '</p>' +
+      (m < 3 ? '<p class="muted">Bis ' + MEDALS[m + 1] + ' fehlen ' + (disc.medals[m + 1] - score) + ' Punkte.</p>' : '') +
+      '<div class="row"><button class="btn" type="button" id="again">Nochmal</button><a class="btn ghost" href="#arena">Andere Disziplin</a></div>' +
+      (wrongs.length ? '<h2 class="h-sm">Das schaust du dir noch einmal an</h2><ul class="wrong-list">' + wrongs.map(w => '<li><span class="wq">' + qHTML(w) + '</span><span class="wa">' + T(w.ex) + '</span></li>').join('') + '</ul>' : '<p>Kein einziger Fehler. Stark.</p>') + '</div>';
+    $('#again').addEventListener('click', () => { game.innerHTML = ''; runSprint(disc); });
+  }
+  function key(ev) { const n = parseInt(ev.key, 10); if (n >= 1 && n <= 4 && q && n <= q.opts.length) { ev.preventDefault(); answer(n - 1); } }
+  go.addEventListener('click', ev => { const bt = ev.target.closest('.opt'); if (bt) answer(+bt.dataset.i); });
+  document.addEventListener('keydown', key);
+  timer = setInterval(() => { const now = performance.now(); if (!paused) left -= (now - lastTick) / 1000; lastTick = now; hud(); if (left <= 0 && !paused && !over) end(); }, 100);
+  onLeave(() => { over = true; clearInterval(timer); document.removeEventListener('keydown', key); });
+  ask(); hud();
+}
+function viewDuel(id) {
+  const disc = discById(id) || DISC[DISC.length - 1];
+  const d = S.duel || { a: 'Spieler A', b: 'Spieler B', to: 8, face: window.matchMedia('(max-width: 760px)').matches };
+  show('<section class="page narrow"><p class="crumb"><a href="#arena">← Arena</a></p><div class="game" id="game"><div class="g-ready"><p class="eyebrow">Duell zu zweit</p><h1>' + disc.name + '</h1><p class="lead">Beide sehen dieselbe Aufgabe. Wer zuerst richtig tippt, bekommt den Punkt. Wer falsch tippt, ist für diese Aufgabe gesperrt.</p>' +
+    '<form id="dset" class="dset"><div><label for="dna">Name links oder oben</label><input id="dna" type="text" maxlength="14" value="' + esc(d.a) + '"></div><div><label for="dnb">Name rechts oder unten</label><input id="dnb" type="text" maxlength="14" value="' + esc(d.b) + '"></div>' +
+    '<div><label for="dto">Gespielt wird bis</label><select id="dto"><option value="5">5 Punkte</option><option value="8">8 Punkte</option><option value="12">12 Punkte</option></select></div>' +
+    '<div class="chk"><input id="dface" type="checkbox"' + (d.face ? ' checked' : '') + '><label for="dface">Wir sitzen uns gegenüber (Tablet liegt auf dem Tisch)</label></div>' +
+    '<p class="muted">Mit Tastatur: links die Tasten 1 2 3 4, rechts die Tasten 7 8 9 0.</p><button class="btn big" type="submit">Duell starten</button></form></div></div></section>');
+  $('#dto').value = String(d.to);
+  $('#dset').addEventListener('submit', ev => {
+    ev.preventDefault();
+    S.duel = { a: $('#dna').value.trim() || 'Spieler A', b: $('#dnb').value.trim() || 'Spieler B', to: +$('#dto').value, face: $('#dface').checked }; save();
+    runDuel(disc, S.duel);
+  });
+}
+function runDuel(disc, cfg) {
+  const game = $('#game'), names = [cfg.a, cfg.b], KEYS = [['1', '2', '3', '4'], ['7', '8', '9', '0']];
+  let sc = [0, 0], q = null, lock = [false, false], busy = false, over = false;
+  game.innerHTML = '<div class="duel' + (cfg.face ? ' face' : '') + '">' + [0, 1].map(p => '<div class="d-panel p' + p + '" data-p="' + p + '"><div class="d-head"><span class="d-name">' + esc(names[p]) + '</span><span class="d-score" id="dsc' + p + '">0</span><span class="d-of">von ' + cfg.to + '</span></div><div class="g-q"></div><div class="opts"></div><p class="d-msg" aria-live="polite"></p></div>').join('') + '</div>';
+  const panels = $$('.d-panel', game);
+  function ask() {
+    q = nextQ(disc, q); lock = [false, false]; busy = false;
+    panels.forEach((pn, p) => {
+      pn.classList.remove('won', 'locked');
+      $('.g-q', pn).className = 'g-q' + (q.big ? ' big' : ''); $('.g-q', pn).innerHTML = qHTML(q);
+      $('.opts', pn).className = 'opts cols' + (q.cols || 2);
+      $('.opts', pn).innerHTML = q.opts.map((o, i) => '<button type="button" class="opt" data-i="' + i + '"><kbd>' + KEYS[p][i] + '</kbd>' + T(o) + '</button>').join('');
+      $('.d-msg', pn).textContent = '';
+    });
+  }
+  function reveal(msgFor) {
+    busy = true;
+    panels.forEach((pn, p) => { $$('.opt', pn)[q.c].classList.add('right'); $('.d-msg', pn).innerHTML = msgFor(p); });
+  }
+  function answer(p, i) {
+    if (over || busy || lock[p] || !q || i >= q.opts.length) return;
+    const pn = panels[p];
+    if (i === q.c) {
+      sc[p]++; sfx('ok'); $('#dsc' + p).textContent = sc[p]; pn.classList.add('won');
+      reveal(x => x === p ? '<strong>Punkt für dich!</strong>' : 'Zu langsam. ' + T(q.ex));
+      if (sc[p] >= cfg.to) { setTimeout(() => end(p), 1300); } else setTimeout(() => { if (!over) ask(); }, 1900);
+    } else {
+      lock[p] = true; sfx('no'); pn.classList.add('locked'); $$('.opt', pn)[i].classList.add('wrongo');
+      $('.d-msg', pn).textContent = 'Falsch. Du bist für diese Aufgabe gesperrt.';
+      if (lock[0] && lock[1]) { reveal(() => 'Kein Punkt. ' + T(q.ex)); setTimeout(() => { if (!over) ask(); }, 3000); }
+    }
+  }
+  function end(w) {
+    over = true; document.removeEventListener('keydown', key); sfx('win'); confetti();
+    game.innerHTML = '<div class="g-end"><p class="eyebrow">Duell · ' + disc.name + '</p><h1>' + esc(names[w]) + ' gewinnt</h1><p class="lead">' + esc(names[0]) + ' ' + sc[0] + ' : ' + sc[1] + ' ' + esc(names[1]) + '</p><div class="row"><button class="btn" type="button" id="again">Revanche</button><a class="btn ghost" href="#arena">Andere Disziplin</a></div></div>';
+    $('#again').addEventListener('click', () => runDuel(disc, cfg));
+  }
+  function key(ev) { for (let p = 0; p < 2; p++) { const i = KEYS[p].indexOf(ev.key); if (i >= 0) { ev.preventDefault(); answer(p, i); } } }
+  game.addEventListener('click', ev => { const bt = ev.target.closest('.opt'); if (!bt) return; answer(+bt.closest('.d-panel').dataset.p, +bt.dataset.i); });
+  document.addEventListener('keydown', key);
+  onLeave(() => { over = true; document.removeEventListener('keydown', key); });
+  ask();
+}
+function show(html) { runLeave(); main.innerHTML = html; window.scrollTo(0, 0); main.focus({ preventScroll: true }); }
+function stById(id) { return STATIONS.filter(s => s.id === id)[0]; }
+function doneCount() { return STATIONS.filter(s => S.st[s.id] && S.st[s.id].done).length; }
+function lights(v, cls) { return '<span class="lights ' + (cls || '') + '">' + ['g', 'y', 'r'].map(c => '<i class="l ' + c + (v === c ? ' on' : '') + '"></i>').join('') + '</span>'; }
+function viewStation(id) {
+  const st = stById(id); if (!st) { location.hash = '#entdecken'; return; }
+  const prog = S.st[id] = S.st[id] || { step: 0 };
+  let i = Math.min(prog.done ? 0 : prog.step || 0, st.steps.length - 1), maxSeen = prog.done ? st.steps.length : (prog.step || 0);
+  show('<section class="page"><p class="crumb"><a href="#entdecken">← Alle Stationen</a></p><header class="page-head tight"><p class="eyebrow">Station ' + st.n + ' von ' + STATIONS.length + (st.bonus ? ' · Bonus' : '') + '</p><h1>' + st.title + '</h1><p class="lead">' + st.ask + '</p></header>' +
+    '<nav class="dots" id="dots" aria-label="Schritte"></nav><div class="st-grid" id="stgrid"><div class="st-viz" id="stviz"></div><div class="st-side"><div class="st-text" id="sttext"></div><div id="stitem"></div><div class="st-nav" id="stnav"></div></div></div><div id="stsum"></div></section>');
+  const dots = $('#dots'), grid = $('#stgrid'), sum = $('#stsum');
+  function drawDots() {
+    dots.innerHTML = st.steps.map((_, k) => '<button type="button" class="dot' + (k === i ? ' cur' : '') + (k < maxSeen ? ' done' : '') + '" data-k="' + k + '"' + (k > maxSeen ? ' disabled' : '') + ' aria-label="Schritt ' + (k + 1) + '">' + (k + 1) + '</button>').join('') +
+      '<button type="button" class="dot fin' + (i === st.steps.length ? ' cur' : '') + '" data-k="' + st.steps.length + '"' + (maxSeen < st.steps.length ? ' disabled' : '') + ' aria-label="Merkzettel">Merkzettel</button>';
+  }
+  function step() {
+    runLeave(); sum.innerHTML = ''; grid.style.display = '';
+    const sp = st.steps[i];
+    grid.classList.toggle('noviz', !sp.viz);
+    const viz = mountViz($('#stviz'), sp.viz);
+    $('#sttext').innerHTML = '<p class="step-no">Schritt ' + (i + 1) + ' von ' + st.steps.length + '</p><p>' + T(sp.text) + '</p>';
+    const nav = $('#stnav'); nav.innerHTML = '';
+    mountItem($('#stitem'), sp.item, {
+      mode: 'learn', onDone: () => {
+        if (viz.reveal) viz.reveal();
+        maxSeen = Math.max(maxSeen, i + 1); prog.step = Math.max(prog.step || 0, i + 1); save(); drawDots();
+        nav.innerHTML = '<button type="button" class="btn big" id="stnext">' + (i + 1 < st.steps.length ? 'Weiter' : 'Zum Merkzettel') + '</button>';
+        $('#stnext').addEventListener('click', () => { i++; if (i < st.steps.length) step(); else summary(); });
+        $('#stnext').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      }
+    });
+    drawDots();
+  }
+  function summary() {
+    runLeave(); i = st.steps.length; prog.done = true; prog.step = st.steps.length; save();
+    grid.style.display = 'none'; drawDots();
+    const nx = STATIONS[st.n] /* nächste Station */;
+    sum.innerHTML = '<div class="summary"><div class="merk"><h2>Merkzettel</h2><ul>' + st.merk.map(m => '<li>' + T(m) + '</li>').join('') + '</ul></div>' +
+      '<div class="say"><h2>So erklärst du es im Test</h2><p>' + T(st.say) + '</p></div>' +
+      '<div class="row"><a class="btn big" href="#' + st.next[0] + '">' + st.next[1] + '</a>' + (nx ? '<a class="btn ghost big" href="#station-' + nx.id + '">Weiter zu Station ' + nx.n + '</a>' : '<a class="btn ghost big" href="#test">Zum Test-Check</a>') + '</div></div>';
+    window.scrollTo(0, 0);
+  }
+  dots.addEventListener('click', ev => {
+    const b = ev.target.closest('.dot'); if (!b || b.disabled) return;
+    i = +b.dataset.k; if (i >= st.steps.length) summary(); else step();
+  });
+  step();
+}
+function viewDiscover() {
+  show('<section class="page"><header class="page-head"><p class="eyebrow">Entdecken</p><h1>' + DISCOVER.h + '</h1><p class="lead">' + DISCOVER.lead + '</p></header><div class="st-list">' +
+    STATIONS.map(s => {
+      const st = S.st[s.id] || {};
+      return '<a class="st-card" href="#station-' + s.id + '"><span class="st-n">' + s.n + '</span><div><h3>' + s.title + (s.bonus ? ' <span class="tag">Bonus</span>' : '') + '</h3><p>' + s.ask + '</p><p class="muted small">' + s.steps.length + ' Schritte · etwa ' + s.min + ' Minuten' + (st.done ? ' · <span class="okmark">✓ geschafft</span>' : st.step ? ' · angefangen' : '') + '</p></div></a>';
+    }).join('') + '</div></section>');
+}
+function viewTestRun(kind) {
+  const items = buildTest(kind), res = [], name = kind === 'schnell' ? 'Schnell-Check' : 'Generalprobe';
+  let i = 0;
+  show('<section class="page narrow"><p class="crumb"><a href="#test">← Test-Check</a></p><div id="trun"></div></section>');
+  const run = $('#trun');
+  function ask() {
+    const it = items[i], sk = SKILLS[it.k - 1];
+    run.innerHTML = '<div class="t-head"><p class="eyebrow">' + name + ' · Aufgabe ' + (i + 1) + ' von ' + items.length + '</p><div class="g-bar"><i style="width:' + (i / items.length * 100) + '%"></i></div><p class="t-skill"><span class="num">' + (sk.nr || sk.id) + '</span> ' + (sk.ich || 'Ich kann ' + sk.s) + '.</p></div><div class="t-item" id="titem"></div><div class="st-nav" id="tnav"></div>';
+    mountItem($('#titem'), it, {
+      mode: 'test', onDone: (first, ok) => {
+        res.push({ it, ok });
+        $('#tnav').innerHTML = '<button type="button" class="btn big" id="tnext">' + (i + 1 < items.length ? 'Weiter' : 'Zur Auswertung') + '</button>';
+        $('#tnext').addEventListener('click', () => { i++; if (i < items.length) { ask(); window.scrollTo(0, 0); } else finish(); });
+        $('#tnext').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      }
+    });
+  }
+  function finish() {
+    const col = {}, right = res.filter(r => r.ok).length;
+    SKILLS.forEach(k => {
+      const mine = res.filter(r => r.it.k === k.id), ok = mine.filter(r => r.ok).length;
+      col[k.id] = ok === mine.length ? 'g' : ok === 0 ? 'r' : (mine.length >= 3 && ok / mine.length < 0.5) ? 'r' : 'y';
+    });
+    if (kind === 'schnell') S.mid = col; else S.end = col;
+    save();
+    sfx('win'); if (right === items.length) confetti();
+    const weak = SKILLS.filter(k => col[k.id] !== 'g'), wrongs = res.filter(r => !r.ok);
+    run.innerHTML = '<div class="g-end left"><p class="eyebrow">' + name + ' · Auswertung</p><h1>' + right + ' von ' + items.length + ' richtig</h1>' +
+      '<p class="lead">' + (weak.length === 0 ? 'Alle Ampeln stehen auf Grün. Du bist bereit.' : weak.length <= 2 ? 'Fast alles sitzt. Diese Punkte übst du noch gezielt:' : 'Du weißt jetzt genau, woran du noch arbeiten kannst:') + '</p>' +
+      '<ul class="res-list">' + SKILLS.map(k => '<li class="' + col[k.id] + '">' + lights(col[k.id]) + '<div><p><span class="num">' + (k.nr || k.id) + '</span> ' + k.s + '</p>' + (col[k.id] !== 'g' ? '<p class="res-go">' + k.go.map(g => '<a href="#' + g[0] + '">' + g[1] + '</a>').join(' · ') + '</p>' : '') + '</div></li>').join('') + '</ul>' +
+      (wrongs.length ? '<h2 class="h-sm">Deine Fehler noch einmal</h2><ul class="wrong-list">' + wrongs.map(w => '<li><span class="wq">' + T(w.it.q) + '</span><span class="wa"><strong>Richtig:</strong> ' + correctText(w.it) + '</span><span class="wa">' + T(w.it.ex) + '</span></li>').join('') + '</ul>' : '') +
+      '<div class="row"><a class="btn" href="#test">Zur Checkliste</a><a class="btn ghost" href="#spickzettel">Spickzettel ansehen</a></div></div>';
+    window.scrollTo(0, 0);
+  }
+  ask();
+}
+
+/* ===== extra.js: Speicher, Ton, Konfetti, Runden, Zuordnen ===== */
+let S = {};
+function load() { try { S = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { S = {}; } S.st = S.st || {}; S.best = S.best || {}; S.self = S.self || Object.assign({}, START_SELF); }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } }
+
+/* ---------- Ton (kurze Piepser, ohne Dateien) ---------- */
+let AC = null;
+const TONES = { ok: [[660, 0, .07], [880, .07, .11]], no: [[185, 0, .17, 'sawtooth']], move: [[440, 0, .03]], win: [[523, 0, .1], [659, .1, .1], [784, .2, .1], [1047, .3, .24]], pop: [[720, 0, .05]] };
+function sfx(kind) {
+  if (S.mute) return;
+  try {
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    if (AC.state === 'suspended') AC.resume();
+    (TONES[kind] || []).forEach(n => {
+      const o = AC.createOscillator(), g = AC.createGain(), t = AC.currentTime + n[1];
+      o.type = n[3] || 'triangle'; o.frequency.value = n[0];
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(n[3] ? 0.05 : 0.11, t + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t + n[2]);
+      o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t + n[2] + 0.03);
+    });
+  } catch (e) { }
+}
+function bindMute() {
+  const b = document.getElementById('mute'); if (!b) return;
+  const draw = () => { b.textContent = S.mute ? 'Ton aus' : 'Ton an'; b.setAttribute('aria-pressed', !S.mute); };
+  b.addEventListener('click', () => { S.mute = !S.mute; save(); draw(); if (!S.mute) sfx('ok'); });
+  draw();
+}
+function confetti() {
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const c = document.createElement('canvas'); c.className = 'confetti'; document.body.appendChild(c);
+  const W = c.width = window.innerWidth, H = c.height = window.innerHeight, x = c.getContext('2d');
+  const cols = ['#ffe45a', '#1d2f8f', '#1a7a44', '#c0322b', '#7fb2ff'];
+  const P = []; for (let i = 0; i < 90; i++) P.push({ x: W / 2 + (Math.random() - .5) * W * .5, y: H * .38, vx: (Math.random() - .5) * 12, vy: -Math.random() * 11 - 3, s: 6 + Math.random() * 6, r: Math.random() * 6, c: pick(cols) });
+  let t = 0;
+  (function f() {
+    t++; x.clearRect(0, 0, W, H);
+    P.forEach(p => { p.vy += .35; p.x += p.vx; p.y += p.vy; p.r += .2; x.save(); x.translate(p.x, p.y); x.rotate(p.r); x.fillStyle = p.c; x.fillRect(-p.s / 2, -p.s / 2, p.s, p.s * .6); x.restore(); });
+    if (t < 110) requestAnimationFrame(f); else c.remove();
+  })();
+}
+
+/* ---------- Modelle für Stationen ---------- */
+const VIZ = {};
+function mountViz(el, spec) { el.innerHTML = '<div class="viz-in"></div>'; if (!spec) return {}; return (VIZ[spec.v] ? VIZ[spec.v](el.firstChild, spec) : {}) || {}; }
+
+/* ---------- eine Auswahl-Aufgabe aus einem Generator ---------- */
+function mountGenQ(el, q, done) {
+  let fin = false;
+  el.innerHTML = '<div class="genq"><div class="g-q' + (q.big ? ' big' : '') + '">' + qHTML(q) + '</div><div class="opts cols' + (q.cols || 2) + '">' + q.opts.map((o, i) => '<button type="button" class="opt" data-i="' + i + '"><kbd>' + (i + 1) + '</kbd>' + T(o) + '</button>').join('') + '</div><p class="g-ex" aria-live="polite"></p></div>';
+  const bt = $$('.opt', el), ex = $('.g-ex', el);
+  function ans(i) {
+    if (fin || i >= bt.length) return; fin = true; document.removeEventListener('keydown', key);
+    const ok = i === q.c; bt[q.c].classList.add('right'); if (!ok) bt[i].classList.add('wrongo'); bt.forEach(b => { b.disabled = true; });
+    sfx(ok ? 'ok' : 'no'); if (!ok) { ex.className = 'g-ex show'; ex.innerHTML = T(q.ex); }
+    done(ok ? 1 : 0, 1, ok ? 450 : 0);
+  }
+  function key(ev) { const n = parseInt(ev.key, 10); if (n >= 1 && n <= bt.length) { ev.preventDefault(); ans(n - 1); } }
+  el.querySelector('.opts').addEventListener('click', ev => { const b = ev.target.closest('.opt'); if (b) ans(+b.dataset.i); });
+  document.addEventListener('keydown', key); onLeave(() => document.removeEventListener('keydown', key));
+}
+function genTask(gen) { return (el, done) => { let q = null; for (let i = 0; i < 40 && !q; i++) q = gen(); mountGenQ(el, q, done); }; }
+function itemTask(item) { return (el, done) => mountItem(el, item, { mode: 'test', onDone: (first, ok) => done(ok ? 1 : 0, 1, 0) }); }
+
+/* ---------- Runde aus mehreren Aufgaben ---------- */
+/* task(el, done): done(richtig, gesamt, autoMs) ; autoMs > 0 = automatisch weiter */
+function runRound(el, cfg) {
+  let i = 0, ok = 0, total = 0, over = false, timer = null; const t0 = performance.now(), res = [];
+  el.innerHTML = '<div class="g-hud r-hud"><div class="g-score"><span class="lab">Aufgabe</span><strong class="rr-no"></strong></div><div class="pips" aria-hidden="true"></div><div class="g-score"><span class="lab">Zeit</span><strong class="rr-time">0 s</strong></div></div><div class="rr-task"></div><div class="st-nav rr-nav"></div>';
+  const pips = $('.pips', el), nav = $('.rr-nav', el), n = cfg.tasks.length;
+  function draw() { pips.innerHTML = cfg.tasks.map((_, k) => '<i class="pip' + (k < res.length ? (res[k] ? ' ok' : ' no') : k === i ? ' cur' : '') + '"></i>').join(''); $('.rr-no', el).textContent = Math.min(i + 1, n) + ' / ' + n; }
+  function end() { over = true; clearInterval(timer); cfg.onEnd({ ok, total, sec: (performance.now() - t0) / 1000 }); }
+  function next() {
+    if (over) return; nav.innerHTML = '';
+    if (i >= n) return end();
+    draw();
+    cfg.tasks[i]($('.rr-task', el), (o, t, auto) => {
+      if (over) return;
+      ok += o; total += t; res.push(o === t); i++; draw();
+      if (auto) setTimeout(next, auto);
+      else { nav.innerHTML = '<button type="button" class="btn big rr-next">' + (i < n ? 'Weiter' : 'Fertig') + '</button>'; const b = $('.rr-next', el); b.addEventListener('click', next); b.focus({ preventScroll: true }); b.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+    });
+  }
+  timer = setInterval(() => { const tm = $('.rr-time', el); if (tm) tm.textContent = Math.floor((performance.now() - t0) / 1000) + ' s'; }, 250);
+  onLeave(() => { over = true; clearInterval(timer); });
+  next();
+}
+
+/* ---------- Zuordnen: Paare oder Drillinge ---------- */
+function mountMatch(el, cfg, done) {
+  const cards = shuffle(cfg.cards), groups = cards.length / cfg.size; let sel = [], solved = 0, errors = 0, busy = false;
+  el.innerHTML = '<p class="r-prompt">' + cfg.prompt + '</p><div class="match">' + cards.map((c, i) => '<button type="button" class="mcard" data-i="' + i + '" aria-pressed="false">' + c.h + '</button>').join('') + '</div><p class="r-msg" aria-live="polite"></p>';
+  const btn = $$('.mcard', el), msg = $('.r-msg', el);
+  el.querySelector('.match').addEventListener('click', ev => {
+    const b = ev.target.closest('.mcard'); if (!b || busy || b.disabled) return;
+    const i = +b.dataset.i, at = sel.indexOf(i);
+    if (at >= 0) { sel.splice(at, 1); b.setAttribute('aria-pressed', 'false'); return; }
+    sel.push(i); b.setAttribute('aria-pressed', 'true'); sfx('pop');
+    if (sel.length < cfg.size) return;
+    const same = sel.every(k => cards[k].g === cards[sel[0]].g);
+    if (same) {
+      sel.forEach(k => { btn[k].disabled = true; btn[k].classList.add('done'); btn[k].setAttribute('aria-pressed', 'false'); });
+      sel = []; solved++; sfx('ok'); msg.className = 'r-msg good'; msg.textContent = solved < groups ? 'Passt. Noch ' + (groups - solved) + '.' : 'Alle gefunden.';
+      if (solved === groups) done(Math.max(0, groups - Math.max(0, errors - 1)), groups, 900, errors);
+    } else {
+      errors++; busy = true; sfx('no'); msg.className = 'r-msg bad'; msg.textContent = 'Das passt nicht zusammen.';
+      sel.forEach(k => btn[k].classList.add('bad'));
+      setTimeout(() => { sel.forEach(k => { btn[k].classList.remove('bad'); btn[k].setAttribute('aria-pressed', 'false'); }); sel = []; busy = false; }, 650);
+    }
+  });
+}
+
+/* ===== Größen-Labor: Inhalte (Lerneinheit 4, Dezimalschreibweise bei Größen) ===== */
+const KEY = 'groessen-labor-m6-k2-v1';
+const START_SELF = { 1: 'y', 2: 'y', 3: 'y', 4: 'y', 5: 'y', 6: 'y', 7: 'y', 8: 'y' };
+const DISCOVER = { h: 'Vier Stationen, ein Schieber', lead: 'Jede Station dauert etwa fünf Minuten. Du bedienst ein Modell, beantwortest Fragen und nimmst am Ende einen Merkzettel und einen fertigen Erklärsatz für den Test mit.' };
+
+/* nr = Nummer auf der Checkliste der Lehrerin */
+const SKILLS = [
+  { id: 1, nr: 6, s: 'Längen mit Komma umwandeln (km, m, dm, cm, mm)', go: [['station-stellen', 'Station 1'], ['arena-schieber', 'Komma-Schieber']] },
+  { id: 2, nr: 6, s: 'Gewichte mit Komma umwandeln (t, kg, g, mg)', go: [['station-stellen', 'Station 1'], ['arena-schieber', 'Komma-Schieber']] },
+  { id: 3, nr: 6, s: 'Flächeninhalte mit Komma umwandeln (km², ha, a, m², dm², cm², mm²)', go: [['station-hundert', 'Station 2'], ['arena-schieber', 'Komma-Schieber'], ['arena-paare', 'Paar-Jagd']] },
+  { id: 4, nr: 6, s: 'Rauminhalte mit Komma umwandeln (m³, dm³, cm³, l, ml)', go: [['station-hundert', 'Station 2'], ['arena-regeln', 'Regel-Blitz']] },
+  { id: 5, nr: 6, s: 'Größen in verschiedenen Einheiten vergleichen und ordnen', go: [['station-gleich', 'Station 3'], ['arena-mehr', 'Was ist mehr?'], ['arena-paare', 'Paar-Jagd']] },
+  { id: 6, nr: 6, s: 'Brüche, Prozente und Zeiten bei Größen umrechnen', go: [['station-gleich', 'Station 3'], ['station-genau', 'Station 4']] },
+  { id: 7, nr: 7, s: 'Größen sinnvoll runden und begründen, wie genau es sein muss', go: [['station-genau', 'Station 4']] },
+  { id: 8, nr: 9, s: 'Fehler beim Umwandeln finden und erklären', go: [['station-hundert', 'Station 2'], ['arena-einheiten', 'Einheiten-Blitz']] }
+];
+
+const STATIONS = [
+  {
+    id: 'stellen', n: 1, title: 'Einheiten sind Stellenwerte', ask: 'Was hat das Komma mit Dezimetern zu tun?', min: 5,
+    steps: [
+      { viz: { v: 'units', fam: 'L', m: 7321, e: -3, unit: 'm' },
+        text: 'Dezi heißt Zehntel, Zenti heißt Hundertstel, Milli heißt Tausendstel. Ein Zentimeter ist also ein Hundertstel Meter. Deshalb passt jede Länge in eine Stellenwerttafel: Die Stellen hinter dem Komma **sind** die kleineren Einheiten.',
+        item: { t: 'mc', q: 'Wofür steht die Ziffer 2 in 7,321 m?', opts: ['2 Zentimeter', '2 Dezimeter', '2 Millimeter', '2 Meter'], c: 0, cols: 2,
+          hint: 'Lies in der Tafel ab, unter welcher Einheit die 2 steht.',
+          ex: '7,321 m sind 7 m, 3 dm, 2 cm und 1 mm. Die zweite Stelle nach dem Komma sind die Hundertstel Meter, also die Zentimeter.' } },
+      { viz: { v: 'units', fam: 'L', m: 7321, e: -3, unit: 'm' },
+        text: 'Tippe in der Tafel auf **dm**. Die Ziffern bleiben stehen. Nur das Komma wandert hinter die Einheit, in der du misst.',
+        item: { t: 'num', q: '7,321 m = ? dm', a: '73,21', unit: 'dm',
+          hint: 'Tippe in der Tafel auf dm und lies die Zahl ab.',
+          ex: 'Das Komma steht jetzt hinter der Dezimeter-Stelle: 73,21 dm. Eine Einheit kleiner bedeutet: Komma eine Stelle nach rechts.' } },
+      { viz: { v: 'units', fam: 'L', m: 985, e: -1, unit: 'dm' },
+        text: 'Jetzt in die andere Richtung, von der kleineren zur größeren Einheit.',
+        item: { t: 'num', q: '985 dm = ? m', a: '98,5', unit: 'm',
+          hint: 'Tippe in der Tafel auf m.',
+          ex: '985 dm = 98,5 m. Bei einer ganzen Zahl denkst du dir das Komma am Ende (985,0) und schiebst es dann eine Stelle nach links.' } },
+      { viz: { v: 'ladder', fam: 'L' },
+        text: 'Es ist immer dieselbe Länge. Du zählst sie nur in anderen Stücken.',
+        item: { t: 'mc', q: 'Du wandelst in eine kleinere Einheit um. Was passiert mit der Maßzahl?', opts: ['Sie wird größer, das Komma wandert nach rechts.', 'Sie wird kleiner, das Komma wandert nach links.', 'Sie bleibt gleich, nur die Einheit ändert sich.'], c: 0, cols: 1,
+          hint: 'Brauchst du von kleinen Stücken mehr oder weniger?',
+          ex: 'Von kleinen Stücken braucht man mehr: 1 m = 10 dm = 100 cm = 1000 mm. Kleinere Einheit, größere Maßzahl. Größere Einheit, kleinere Maßzahl.' } },
+      { viz: { v: 'units', fam: 'L', m: 61, e: 0, unit: 'km' },
+        text: 'Zwischen Kilometer und Meter gibt es keine eigenen Einheiten. Die Tafel hat dort trotzdem zwei Spalten.',
+        item: { t: 'num', q: '0,061 km = ? m', a: '61', unit: 'm',
+          hint: 'Kilo heißt Tausend. Wie viele Stellen sind das?',
+          ex: '1 km = 1000 m, also wandert das Komma drei Stellen nach rechts: 0,061 km = 61 m.' } },
+      { viz: { v: 'units', fam: 'M', m: 35, e: -2, unit: 'g' },
+        text: 'Bei Gewichten liegen zwischen zwei Einheiten immer drei Stellen: 1 t = 1000 kg, 1 kg = 1000 g, 1 g = 1000 mg.',
+        item: { t: 'num', q: '350 g = ? kg', a: '0,35', unit: 'kg',
+          hint: 'Tippe in der Tafel auf kg.',
+          ex: '350 g = 0,350 kg = 0,35 kg. Drei Stellen nach links. Vor dem Komma fehlt eine Ziffer, dort wird eine 0 ergänzt.' } },
+      { viz: { v: 'units', fam: 'M', m: 35, e: 2, unit: 't' },
+        text: 'Und zum Abschluss ein schwerer Brocken.',
+        item: { t: 'num', q: '3,5 t = ? kg', a: '3500', unit: 'kg',
+          hint: 'Drei Stellen nach rechts. Fehlende Stellen füllst du mit Nullen.',
+          ex: '3,5 t = 3500 kg. Das Komma wandert drei Stellen nach rechts, dabei werden zwei Nullen ergänzt.' } }
+    ],
+    merk: ['Die Stellen hinter dem Komma sind die kleineren Einheiten: 7,321 m = 7 m 3 dm 2 cm 1 mm.', 'Kleinere Einheit: Komma nach rechts. Größere Einheit: Komma nach links.', 'Längen: eine Stelle pro Einheit (von km zu m drei). Gewichte: drei Stellen pro Einheit.'],
+    say: '2,68 m = 26,8 dm, denn 1 m = 10 dm. Dezimeter ist die kleinere Einheit, also wandert das Komma eine Stelle nach rechts.',
+    next: ['arena-schieber', 'Komma-Schieber spielen']
+  },
+  {
+    id: 'hundert', n: 2, title: 'Warum 100? Warum 1000?', ask: 'Warum springt das Komma bei Flächen doppelt so weit?', min: 6,
+    steps: [
+      { viz: { v: 'square' },
+        text: 'Ein Quadrat mit 1 dm Seitenlänge ist 1 dm² groß. In eine Reihe passen 10 Zentimeter-Quadrate, und es gibt 10 Reihen. Füll das Quadrat Reihe für Reihe.',
+        item: { t: 'num', q: '1 dm² = ? cm²', a: '100', unit: 'cm²',
+          hint: 'Füll das Quadrat und zähl mit.',
+          ex: '10 Reihen mit je 10 Quadraten: 10 · 10 = 100. Bei Flächen ist die Umrechnungszahl deshalb 100 und nicht 10.' } },
+      { viz: { v: 'units', fam: 'A', m: 32, e: -1, unit: 'm²' },
+        text: 'In der Stellenwerttafel bekommt deshalb jede Flächeneinheit **zwei** Spalten.',
+        item: { t: 'num', q: '3,2 m² = ? dm²', a: '320', unit: 'dm²',
+          hint: 'Tippe in der Tafel auf dm².',
+          ex: '3,2 m² = 3,20 m² = 320 dm². Das Komma wandert zwei Stellen nach rechts. Weil 3,2 nur eine Nachkommastelle hat, wird eine 0 ergänzt.' } },
+      { viz: { v: 'units', fam: 'A', m: 74, e: 3, unit: 'a' },
+        text: 'Zwischen m² und km² liegen Ar (a) und Hektar (ha): 1 a = 100 m², 1 ha = 100 a, 1 km² = 100 ha.',
+        item: { t: 'num', q: '740 a = ? ha', a: '7,4', unit: 'ha',
+          hint: 'Tippe in der Tafel auf ha.',
+          ex: '740 a = 7,40 ha = 7,4 ha. Zwei Stellen nach links.' } },
+      { viz: { v: 'ladder', fam: 'A' },
+        text: 'Ein Fußballfeld ist etwa 7000 m² groß.',
+        item: { t: 'mc', q: 'Wie viel Hektar sind 7000 m²?', opts: ['0,7 ha', '7 ha', '70 ha', '0,07 ha'], c: 0, cols: 4,
+          hint: 'Geh in zwei Schritten: erst in Ar, dann in Hektar.',
+          ex: '7000 m² = 70 a = 0,7 ha. Von m² zu ha sind es zwei Einheiten, also vier Stellen nach links.' } },
+      { viz: { v: 'cube' },
+        text: 'Ein Würfel mit 1 dm Kantenlänge: In eine Schicht passen 10 · 10 = 100 Zentimeter-Würfel, und es gibt 10 Schichten. Stapel die Schichten.',
+        item: { t: 'num', q: '1 dm³ = ? cm³', a: '1000', unit: 'cm³',
+          hint: 'Stapel alle zehn Schichten und zähl mit.',
+          ex: '10 Schichten mit je 100 Würfeln: 10 · 10 · 10 = 1000. Bei Rauminhalten ist die Umrechnungszahl 1000.' } },
+      { viz: { v: 'units', fam: 'V', m: 12345, e: -7, unit: 'dm³' },
+        text: 'Rauminhalte bekommen **drei** Spalten. Zwei Namen musst du dazu kennen: 1 l = 1 dm³ und 1 ml = 1 cm³.',
+        item: { t: 'num', q: '1,2345 l = ? ml', a: '1234,5', unit: 'ml',
+          hint: 'Liter sind dm³, Milliliter sind cm³. Tippe in der Tafel auf cm³.',
+          ex: '1,2345 dm³ = 1234,5 cm³, also 1,2345 l = 1234,5 ml. Drei Stellen nach rechts.' } },
+      { viz: { v: 'units', fam: 'V', m: 5, e: -1, unit: 'm³' },
+        text: 'Ein halber Kubikmeter Wasser klingt nach wenig.',
+        item: { t: 'num', q: '0,5 m³ = ? l', a: '500', unit: 'l',
+          hint: '1 m³ = 1000 dm³ = 1000 l.',
+          ex: '0,5 m³ = 500 dm³ = 500 l. Das sind etwa drei volle Badewannen.' } },
+      { viz: { v: 'ladder', fam: 'A' },
+        text: 'Zum Schluss ein Sprung über zwei Einheiten.',
+        item: { t: 'mc', q: 'Wie wandert das Komma von cm² zu m²?', opts: ['vier Stellen nach links', 'zwei Stellen nach links', 'vier Stellen nach rechts', 'sechs Stellen nach links'], c: 0, cols: 2,
+          hint: 'Von cm² zu dm² und dann von dm² zu m². Wie viele Stellen sind es jedes Mal?',
+          ex: 'cm² → dm² sind zwei Stellen, dm² → m² noch einmal zwei. m² ist die größere Einheit, also vier Stellen nach links: 25 000 cm² = 2,5 m².' } }
+    ],
+    merk: ['Flächen: zwei Stellen pro Einheit, denn 10 · 10 = 100.', 'Rauminhalte: drei Stellen pro Einheit, denn 10 · 10 · 10 = 1000.', '1 l = 1 dm³ und 1 ml = 1 cm³. Zwischen m² und km² liegen a und ha.'],
+    say: '0,8 m² = 80 dm², denn 1 m² = 100 dm². Bei Flächen wandert das Komma pro Einheit zwei Stellen.',
+    next: ['arena-regeln', 'Regel-Blitz spielen']
+  },
+  {
+    id: 'gleich', n: 3, title: 'Gleiche Größe, anderes Kleid', ask: 'Wie vergleicht man 5,86 dm mit 578 mm?', min: 6,
+    steps: [
+      { viz: { v: 'units', fam: 'L', m: 586, e: -3, unit: 'dm' },
+        text: 'Größen kann man nur vergleichen, wenn sie in derselben Einheit stehen. Am einfachsten geht es in der kleineren der beiden Einheiten.',
+        item: { t: 'mc', q: 'Was ist länger?', opts: ['5,86 dm', '578 mm', 'Beide sind gleich lang.'], c: 0, cols: 3, fixed: true,
+          hint: 'Tippe in der Tafel auf mm und vergleiche dann.',
+          ex: '5,86 dm = 586 mm, und 586 mm > 578 mm. Also ist 5,86 dm länger.' } },
+      { viz: { v: 'units', fam: 'V', m: 35, e: -1, unit: 'm³' },
+        text: 'Ein Regenfass fasst 3500 l, ein Wassertank 3,5 m³.',
+        item: { t: 'mc', q: 'Welches Zeichen gehört zwischen 3500 l und 3,5 m³?', opts: ['<', '=', '>'], c: 1, cols: 3, fixed: true,
+          hint: 'Liter sind dm³. Tippe in der Tafel auf dm³.',
+          ex: '3,5 m³ = 3500 dm³ = 3500 l. Beide fassen genau gleich viel.' } },
+      { viz: null,
+        text: 'Vier Gewichte, vier verschiedene Einheiten. Wandle im Kopf alles in Gramm um.',
+        item: { t: 'order', q: 'Ordne vom leichtesten zum schwersten. Tippe die Gewichte in der richtigen Reihenfolge an.', opts: ['0,25 kg', '205 g', '0,0002 t', '252 000 mg'], vals: ['250', '205', '200', '252'],
+          hint: 'In Gramm: 0,25 kg = 250 g, 0,0002 t = 200 g, 252 000 mg = 252 g.',
+          ex: 'In Gramm sind das 200 g, 205 g, 250 g und 252 g. Also 0,0002 t, dann 205 g, dann 0,25 kg, dann 252 000 mg.' } },
+      { viz: { v: 'units', fam: 'A', m: 25, e: -1, unit: 'm²' },
+        text: 'Dieselbe Fläche kann ganz verschieden aussehen. Mit der Tafel kannst du jede Karte prüfen.',
+        item: { t: 'multi', q: 'Tippe alle Karten an, die genau 2,5 m² bedeuten.', opts: ['250 dm²', '25 000 cm²', '0,025 a', '25 dm²', '2 m² 50 dm²', '2 m² 5 dm²'], c: [0, 1, 2, 4],
+          hint: 'Tippe in der Tafel nacheinander auf dm², cm² und a.',
+          ex: '2,5 m² = 250 dm² = 25 000 cm² = 0,025 a. Und 0,5 m² sind 50 dm², also 2 m² 50 dm². Dagegen wären 2 m² 5 dm² nur 2,05 m².' } },
+      { viz: null,
+        text: 'Auch Brüche kommen bei Größen vor. Rechne den Bruch zuerst in eine Dezimalzahl um.',
+        item: { t: 'num', q: '3/8 kg = ? g', a: '375', unit: 'g',
+          hint: '3/8 = 0,375.',
+          ex: '3/8 kg = 0,375 kg = 375 g.' } },
+      { viz: { v: 'trick' },
+        text: 'Ein Zimmer ist 4,3 m breit und 3,8 m lang. Kommazahlen malnehmen hast du noch nicht gelernt. Das brauchst du auch nicht: Wechsle in eine kleinere Einheit, dann verschwindet das Komma.',
+        item: { t: 'num', q: '43 dm · 38 dm = 1634 dm². Wie viel m² sind das?', a: '16,34', unit: 'm²',
+          hint: 'Von dm² zu m²: zwei Stellen nach links.',
+          ex: '1634 dm² = 16,34 m². Der Trick: erst in die kleinere Einheit wechseln, mit ganzen Zahlen rechnen, am Ende zurückwandeln.' } },
+      { viz: null,
+        text: 'Auch für einen Anteil müssen beide Größen in derselben Einheit stehen.',
+        item: { t: 'mc', q: 'Welcher Anteil sind 300 g von 0,8 kg?', opts: ['37,5 %', '375 %', '3,75 %', '26,7 %'], c: 0, cols: 4,
+          hint: '0,8 kg = 800 g. Kürze 300/800.',
+          ex: '300 g von 800 g sind 300/800 = 3/8 = 0,375 = 37,5 %.' } }
+    ],
+    merk: ['Vor dem Vergleichen alles in dieselbe Einheit umwandeln, am besten in die kleinere.', 'Dieselbe Größe hat viele Schreibweisen: 2,5 m² = 250 dm² = 0,025 a = 2 m² 50 dm².', 'Komma im Weg? In die kleinere Einheit wechseln, rechnen, zurückwandeln.'],
+    say: '5,86 dm > 578 mm, denn 5,86 dm = 586 mm und 586 mm > 578 mm.',
+    next: ['arena-mehr', '»Was ist mehr?« spielen']
+  },
+  {
+    id: 'genau', n: 4, title: 'Wie genau? Und die Zeit-Falle', ask: 'Warum ist 0,480 kg nicht dasselbe wie 0,48 kg?', min: 6,
+    steps: [
+      { viz: { v: 'range' },
+        text: 'Eine Küchenwaage zeigt 480 g. Sie misst auf Gramm genau. Das echte Gewicht kann also ein kleines bisschen daneben liegen.',
+        item: { t: 'multi', q: 'Welche Gewichte zeigt diese Waage als 480 g an? Tippe alle an.', opts: ['479,5 g', '480,4 g', '479,4 g', '480,5 g', '480,49 g'], c: [0, 1, 4],
+          hint: 'Runde jede Zahl auf ganze Gramm.',
+          ex: 'Alles von 479,5 g bis knapp unter 480,5 g wird auf 480 g gerundet. 479,4 g wird zu 479 g, und 480,5 g wird schon zu 481 g.' } },
+      { viz: { v: 'range' },
+        text: 'Jetzt schreibst du die 480 g in Kilogramm auf.',
+        item: { t: 'mc', q: 'Welche Schreibweise verrät, dass auf Gramm genau gemessen wurde?', opts: ['0,480 kg', '0,48 kg', '0,5 kg', '0,4800 kg'], c: 0, cols: 4,
+          hint: 'Die letzte Ziffer soll für Gramm stehen. Welche Nachkommastelle ist das bei Kilogramm?',
+          ex: '0,480 kg hat drei Nachkommastellen, die letzte steht für Gramm. Bei 0,48 kg könnte man denken, es sei nur auf 10 g genau gemessen. Die Null am Ende trägt hier eine Information.' } },
+      { viz: null,
+        text: 'In einer Anzeige steht: »Das Grundstück ist 20 m breit.« Die Breite wurde auf ganze Meter gerundet.',
+        item: { t: 'mc', q: 'Wie breit ist das Grundstück mindestens?', opts: ['19,5 m', '19 m', '19,9 m', '20 m'], c: 0, cols: 4,
+          hint: 'Ab welcher Zahl wird auf 20 aufgerundet?',
+          ex: 'Ab 19,5 m wird auf 20 m aufgerundet. Das Grundstück ist also mindestens 19,5 m breit und höchstens knapp unter 20,5 m.' } },
+      { viz: null,
+        text: 'Eine 1-Euro-Münze ist 2,33 mm dick. Du stapelst 100 Münzen zu einem Turm.',
+        item: { t: 'num', q: 'Wie hoch ist der Turm in cm?', a: '23,3', unit: 'cm',
+          hint: '100 · 2,33 mm = 233 mm. Jetzt in cm.',
+          ex: '100 · 2,33 mm = 233 mm = 23,3 cm. Weil die Dicke gerundet ist, kann der echte Turm ein paar Zehntel Millimeter höher oder niedriger sein.' } },
+      { viz: { v: 'clock', min: 30 },
+        text: 'Jetzt die Falle. Bei Zeiten hat die größere Einheit 60 kleine und nicht 10, 100 oder 1000. Kommaverschieben hilft hier nicht.',
+        item: { t: 'mc', q: '0,5 h = ? min', opts: ['30 min', '50 min', '5 min', '300 min'], c: 0, cols: 4,
+          hint: '0,5 ist die Hälfte. Wie viele Minuten hat eine halbe Stunde?',
+          ex: '0,5 h ist eine halbe Stunde: die Hälfte von 60 min, also 30 min.' } },
+      { viz: { v: 'clock', min: 15 },
+        text: '0,25 ist ein Viertel.',
+        item: { t: 'num', q: '0,25 h = ? min', a: '15', unit: 'min',
+          hint: 'Eine Viertelstunde.',
+          ex: '0,25 h = 1/4 h = 15 min, denn 60 : 4 = 15.' } },
+      { viz: { v: 'clock', min: 6 },
+        text: 'Auch ein Zehntel einer Stunde lässt sich ausrechnen.',
+        item: { t: 'num', q: '0,1 h = ? min', a: '6', unit: 'min',
+          hint: 'Ein Zehntel von 60.',
+          ex: '0,1 h = 1/10 von 60 min = 6 min. Also sind zum Beispiel 0,2 h = 12 min und 1,5 h = 90 min.' } },
+      { viz: null,
+        text: 'Dasselbe gilt für Minuten und Sekunden.',
+        item: { t: 'mc', q: '1,5 min = ? s', opts: ['90 s', '150 s', '15 s', '105 s'], c: 0, cols: 4,
+          hint: '1 min = 60 s, dazu eine halbe Minute.',
+          ex: '1,5 min = 60 s + 30 s = 90 s.' } }
+    ],
+    merk: ['Gemessene Größen sind gerundet: 480 g bedeutet 479,5 g bis knapp unter 480,5 g.', 'Die Null am Ende zeigt die Genauigkeit: 480 g = 0,480 kg.', 'Zeit ist die Ausnahme: 1 h = 60 min, 1 min = 60 s. Mit 60 malnehmen, kein Komma verschieben.'],
+    say: '0,5 h = 30 min, denn 1 h = 60 min und die Hälfte von 60 ist 30. »0,5 h = 50 min« ist falsch.',
+    next: ['arena-einheiten', 'Einheiten-Blitz spielen']
+  }
+];
+
+/* ---------- Test-Check ---------- */
+const CHECK = [
+  /* 1 Längen */
+  { k: 1, quick: true, t: 'num', q: '27,4 cm = ? m', a: '0,274', unit: 'm', ex: '1 m = 100 cm. Größere Einheit, also Komma zwei Stellen nach links: 0,274 m.' },
+  { k: 1, t: 'num', q: '0,083 km = ? m', a: '83', unit: 'm', ex: '1 km = 1000 m. Komma drei Stellen nach rechts: 83 m.' },
+  { k: 1, t: 'num', q: '48,3 mm = ? cm', a: '4,83', unit: 'cm', ex: '1 cm = 10 mm. Komma eine Stelle nach links: 4,83 cm.' },
+  { k: 1, t: 'mc', q: '0,025 m = ? mm', opts: ['25 mm', '2,5 mm', '250 mm', '0,25 mm'], c: 0, cols: 4, ex: '1 m = 1000 mm. Komma drei Stellen nach rechts: 25 mm.' },
+  /* 2 Gewichte */
+  { k: 2, quick: true, t: 'num', q: '62,5 g = ? kg', a: '0,0625', unit: 'kg', ex: '1 kg = 1000 g. Komma drei Stellen nach links, eine Null wird ergänzt: 0,0625 kg.' },
+  { k: 2, t: 'num', q: '0,35 t = ? kg', a: '350', unit: 'kg', ex: '1 t = 1000 kg. Komma drei Stellen nach rechts: 350 kg.' },
+  { k: 2, t: 'num', q: '1840 kg = ? t', a: '1,84', unit: 't', ex: '1 t = 1000 kg. Komma drei Stellen nach links: 1,840 t = 1,84 t.' },
+  { k: 2, t: 'mc', q: '0,070 kg = ? g', opts: ['70 g', '7 g', '700 g', '0,7 g'], c: 0, cols: 4, ex: '0,070 kg: Komma drei Stellen nach rechts, also 70 g.' },
+  /* 3 Flächen */
+  { k: 3, quick: true, t: 'num', q: '51,2 cm² = ? dm²', a: '0,512', unit: 'dm²', ex: '1 dm² = 100 cm². Komma zwei Stellen nach links: 0,512 dm².' },
+  { k: 3, t: 'num', q: '0,06 ha = ? m²', a: '600', unit: 'm²', ex: '0,06 ha = 6 a = 600 m². Zwei Einheiten, also vier Stellen nach rechts.' },
+  { k: 3, t: 'num', q: '4500 m² = ? ha', a: '0,45', unit: 'ha', ex: '4500 m² = 45 a = 0,45 ha. Vier Stellen nach links.' },
+  { k: 3, t: 'mc', q: '0,7 dm² = ? mm²', opts: ['7000 mm²', '700 mm²', '70 mm²', '70 000 mm²'], c: 0, cols: 4, ex: '0,7 dm² = 70 cm² = 7000 mm². Zwei Einheiten, vier Stellen nach rechts.' },
+  /* 4 Rauminhalte */
+  { k: 4, quick: true, t: 'num', q: '0,0425 m³ = ? l', a: '42,5', unit: 'l', ex: '1 m³ = 1000 dm³ = 1000 l. Komma drei Stellen nach rechts: 42,5 l.' },
+  { k: 4, t: 'num', q: '62,4 ml = ? l', a: '0,0624', unit: 'l', ex: '1 l = 1000 ml. Komma drei Stellen nach links: 0,0624 l.' },
+  { k: 4, t: 'num', q: '3500 cm³ = ? l', a: '3,5', unit: 'l', ex: '3500 cm³ = 3,5 dm³, und 1 dm³ = 1 l. Also 3,5 l.' },
+  { k: 4, t: 'mc', q: '4,2 l = ? cm³', opts: ['4200 cm³', '420 cm³', '42 000 cm³', '0,0042 cm³'], c: 0, cols: 4, ex: '4,2 l = 4,2 dm³ = 4200 cm³.' },
+  /* 5 vergleichen und ordnen */
+  { k: 5, quick: true, t: 'mc', q: 'Welches Zeichen gehört zwischen 3,7 a und 365 m²?', opts: ['<', '=', '>'], c: 2, cols: 3, fixed: true, ex: '3,7 a = 370 m², und 370 m² > 365 m².' },
+  { k: 5, t: 'order', q: 'Ordne von kurz nach lang.', opts: ['0,12 km', '1150 dm', '11 800 cm', '121 m'], vals: ['120', '115', '118', '121'], ex: 'In Metern: 1150 dm = 115 m, 11 800 cm = 118 m, 0,12 km = 120 m und 121 m.' },
+  { k: 5, t: 'mc', q: 'In welchen Behälter passt mehr?', opts: ['0,18 m³', '175 l', 'In beide passt gleich viel.'], c: 0, cols: 3, fixed: true, ex: '0,18 m³ = 180 dm³ = 180 l, und 180 l > 175 l.' },
+  { k: 5, t: 'multi', q: 'Tippe alle Karten an, die genau 3 m² bedeuten.', opts: ['300 dm²', '0,03 a', '30 000 cm²', '0,003 ha', '3000 dm²', '0,0003 ha'], c: [0, 1, 2, 5], ex: '3 m² = 300 dm² = 30 000 cm² = 0,03 a = 0,0003 ha. Dagegen sind 0,003 ha und 3000 dm² jeweils 30 m².' },
+  /* 6 Brüche, Prozente, Zeit */
+  { k: 6, quick: true, t: 'num', q: '3/4 m = ? cm', a: '75', unit: 'cm', ex: '3/4 m = 0,75 m = 75 cm.' },
+  { k: 6, t: 'mc', q: '0,2 h = ? min', opts: ['12 min', '20 min', '2 min', '120 min'], c: 0, cols: 4, ex: '0,2 · 60 min = 12 min. Bei Zeiten wird mit 60 gerechnet.' },
+  { k: 6, t: 'num', q: '1,25 h = ? min', a: '75', unit: 'min', ex: '1 h = 60 min und 0,25 h = 15 min, zusammen 75 min.' },
+  { k: 6, t: 'mc', q: 'Welcher Anteil sind 200 m² von 0,5 ha?', opts: ['4 %', '40 %', '0,4 %', '25 %'], c: 0, cols: 4, ex: '0,5 ha = 5000 m². 200/5000 = 4/100 = 4 %.' },
+  /* 7 Genauigkeit */
+  { k: 7, quick: true, t: 'mc', q: 'Ein Tisch ist, auf Zentimeter genau gemessen, 150 cm lang. Welche Angabe in Metern zeigt dieselbe Genauigkeit?', opts: ['1,50 m', '1,5 m', '2 m', '1,500 m'], c: 0, cols: 4, ex: '1,50 m hat zwei Nachkommastellen, die letzte steht für Zentimeter. 1,5 m sähe nach einer Messung auf 10 cm genau aus, 1,500 m nach einer Messung auf Millimeter.' },
+  { k: 7, t: 'mc', q: 'Ein Hund wiegt, auf Kilogramm gerundet, 35 kg. Wie schwer ist er mindestens?', opts: ['34,5 kg', '34 kg', '34,9 kg', '35 kg'], c: 0, cols: 4, ex: 'Ab 34,5 kg wird auf 35 kg aufgerundet. Höchstens wiegt er knapp unter 35,5 kg.' },
+  { k: 7, t: 'mc', q: 'Welche Menge wird auf Zehntel gerundet nicht zu 7,3 l?', opts: ['7,35 l', '7,25 l', '7,34 l', '7,29 l'], c: 0, cols: 4, ex: '7,35 l wird zu 7,4 l aufgerundet. Die anderen drei ergeben gerundet 7,3 l.' },
+  { k: 7, t: 'num', q: 'Runde 2,3456 kg auf Gramm genau. Gib das Ergebnis in kg an.', a: '2,346', unit: 'kg', ex: 'Gramm sind die dritte Nachkommastelle bei kg. Die vierte Stelle ist eine 6, also aufrunden: 2,346 kg.' },
+  /* 8 Fehler finden */
+  { k: 8, quick: true, t: 'mc', q: 'Finde den Fehler: 3,2 m² = 32 dm²', opts: ['Bei Flächen wandert das Komma zwei Stellen: 3,2 m² = 320 dm².', 'Das Komma muss nach links: 3,2 m² = 0,32 dm².', 'Kein Fehler.', 'Bei Flächen sind es drei Stellen: 3,2 m² = 3200 dm².'], c: 0, cols: 1, ex: '1 m² = 100 dm². Hier wurde wie bei Längen nur eine Stelle verschoben.' },
+  { k: 8, t: 'mc', q: 'Finde den Fehler: 0,5 h = 50 min', opts: ['Eine Stunde hat 60 Minuten: 0,5 h = 30 min.', 'Das Komma muss zwei Stellen wandern: 0,5 h = 5 min.', 'Kein Fehler.', '0,5 h = 5 min, weil 0,5 ein Zehntel ist.'], c: 0, cols: 1, ex: 'Bei Zeiten hilft Kommaverschieben nicht. 0,5 h ist die Hälfte von 60 min, also 30 min.' },
+  { k: 8, t: 'mc', q: 'Finde den Fehler: 250 g = 2,5 kg', opts: ['Zur größeren Einheit gehört die kleinere Maßzahl, und es sind drei Stellen: 250 g = 0,25 kg.', 'Es fehlt nur eine Null: 250 g = 2,50 kg.', 'Kein Fehler.', 'Das Komma wandert nach rechts: 250 g = 250 000 kg.'], c: 0, cols: 1, ex: '1 kg = 1000 g. Das Komma wandert drei Stellen nach links: 250 g = 0,250 kg = 0,25 kg.' },
+  { k: 8, t: 'mc', q: 'Finde den Fehler: 1,5 m³ = 150 l', opts: ['Bei Rauminhalten sind es drei Stellen: 1,5 m³ = 1500 l.', 'Liter und m³ kann man nicht ineinander umwandeln.', 'Kein Fehler.', '1,5 m³ = 15 l, weil 1 m³ = 10 l ist.'], c: 0, cols: 1, ex: '1 m³ = 1000 dm³ = 1000 l. Also 1,5 m³ = 1500 l.' }
+];
+
+/* ---------- Welche Angabe passt? (Größenvorstellung; Werte sind Richtwerte) ---------- */
+const REAL = [
+  ['Ein Tennisball wiegt etwa …', '58 g', ['5,8 g', '580 g', '5,8 kg']],
+  ['Ein Tischtennisball wiegt …', '2,7 g', ['27 g', '0,27 g', '0,27 kg']],
+  ['Eine 1-Euro-Münze wiegt …', '7,5 g', ['75 g', '0,75 g', '0,75 kg']],
+  ['Eine 1-Euro-Münze ist … dick.', '2,33 mm', ['2,33 cm', '0,233 mm', '2,33 dm']],
+  ['Ein Blatt DIN A4 ist … lang.', '29,7 cm', ['2,97 cm', '29,7 dm', '29,7 m']],
+  ['Ein Fußballtor ist … breit.', '7,32 m', ['73,2 m', '7,32 dm', '7,32 cm']],
+  ['Ein Marathonlauf ist … lang.', '42,195 km', ['4,2195 km', '421,95 km', '42 195 cm']],
+  ['In eine Badewanne passen etwa …', '150 l', ['15 l', '1500 l', '150 ml']],
+  ['Ein Liter Wasser wiegt etwa …', '1 kg', ['1 g', '100 g', '10 kg']],
+  ['Auf einen Teelöffel passen etwa …', '5 ml', ['5 l', '50 ml', '0,5 l']],
+  ['Eine Zimmertür ist etwa … hoch.', '2 m', ['20 m', '2 dm', '2 cm']],
+  ['Ein Fußballfeld ist etwa … groß.', '0,7 ha', ['7 ha', '70 ha', '70 m²']],
+  ['Ein Klassenzimmer ist etwa … groß.', '60 m²', ['6 m²', '600 m²', '0,6 km²']],
+  ['Ein Daumennagel ist etwa … groß.', '1 cm²', ['1 mm²', '1 dm²', '10 dm²']],
+  ['Eine Tafel Schokolade wiegt …', '100 g', ['10 g', '1 kg', '100 mg']],
+  ['Ein Stück Würfelzucker wiegt etwa …', '3 g', ['30 g', '0,3 g', '3 kg']],
+  ['Ein Auto wiegt etwa …', '1,5 t', ['15 t', '150 kg', '1500 g']],
+  ['Ein Schulbuch ist etwa … dick.', '1,5 cm', ['15 cm', '1,5 mm', '0,15 mm']],
+  ['In eine Getränkedose passen …', '330 ml', ['33 ml', '3,3 l', '330 l']],
+  ['In einen Putzeimer passen etwa …', '10 l', ['1 l', '100 l', '10 ml']],
+  ['Ein Blatt Papier (DIN A4) wiegt etwa …', '5 g', ['50 g', '0,5 g', '500 g']],
+  ['Ein neuer Bleistift ist etwa … lang.', '17,5 cm', ['1,75 cm', '1,75 m', '17,5 m']],
+  ['Ein Elefant wiegt etwa …', '5 t', ['50 t', '500 kg', '50 kg']],
+  ['Ein Schritt ist etwa … lang.', '0,7 m', ['7 m', '0,7 dm', '7 mm']],
+  ['In einen Würfel mit 1 dm Kantenlänge passt genau …', '1 l', ['1 ml', '10 l', '100 ml']],
+  ['Eine Packung Milch enthält …', '1000 cm³', ['100 cm³', '1000 dm³', '10 cm³']]
+];
+
+/* ---------- Regel-Blitz: feste Umrechnungszahlen ---------- */
+const FACTS = [
+  ['1 m = ? dm', '10 dm', ['100 dm', '1000 dm', '0,1 dm']], ['1 m = ? cm', '100 cm', ['10 cm', '1000 cm', '60 cm']], ['1 km = ? m', '1000 m', ['100 m', '10 m', '10 000 m']], ['1 cm = ? mm', '10 mm', ['100 mm', '1000 mm', '0,1 mm']],
+  ['1 dm = ? mm', '100 mm', ['10 mm', '1000 mm', '20 mm']], ['1 t = ? kg', '1000 kg', ['100 kg', '10 kg', '10 000 kg']], ['1 kg = ? g', '1000 g', ['100 g', '10 g', '500 g']], ['1 g = ? mg', '1000 mg', ['100 mg', '10 mg', '60 mg']],
+  ['1 m² = ? dm²', '100 dm²', ['10 dm²', '1000 dm²', '20 dm²']], ['1 dm² = ? cm²', '100 cm²', ['10 cm²', '1000 cm²', '40 cm²']], ['1 cm² = ? mm²', '100 mm²', ['10 mm²', '1000 mm²', '20 mm²']], ['1 a = ? m²', '100 m²', ['10 m²', '1000 m²', '10 000 m²']],
+  ['1 ha = ? a', '100 a', ['10 a', '1000 a', '10 000 a']], ['1 km² = ? ha', '100 ha', ['10 ha', '1000 ha', '1 000 000 ha']], ['1 ha = ? m²', '10 000 m²', ['100 m²', '1000 m²', '1 000 000 m²']], ['1 m² = ? cm²', '10 000 cm²', ['100 cm²', '1000 cm²', '400 cm²']],
+  ['1 m³ = ? dm³', '1000 dm³', ['100 dm³', '10 dm³', '30 dm³']], ['1 dm³ = ? cm³', '1000 cm³', ['100 cm³', '10 cm³', '300 cm³']], ['1 cm³ = ? mm³', '1000 mm³', ['100 mm³', '10 mm³', '30 mm³']], ['1 m³ = ? l', '1000 l', ['100 l', '10 l', '1 l']],
+  ['1 l = ? ml', '1000 ml', ['100 ml', '10 ml', '60 ml']], ['1 l = ?', '1 dm³', ['1 cm³', '1 m³', '10 dm³']], ['1 ml = ?', '1 cm³', ['1 dm³', '1 mm³', '10 cm³']], ['1 h = ? min', '60 min', ['100 min', '10 min', '1000 min']], ['1 min = ? s', '60 s', ['100 s', '10 s', '1000 s']]
+];
+
+const WORDS = [
+  ['die Größe (Maßzahl und Maßeinheit)', '量（数值和单位）', 'quantity (number and unit)'],
+  ['die Maßeinheit umwandeln', '单位换算', 'convert units'],
+  ['die Kommaverschiebung', '小数点移动', 'shifting the decimal comma'],
+  ['die Länge', '长度', 'length'],
+  ['das Gewicht (die Masse)', '重量（质量）', 'weight (mass)'],
+  ['der Flächeninhalt', '面积', 'area'],
+  ['der Rauminhalt (das Volumen)', '体积（容积）', 'volume'],
+  ['Ar (a), Hektar (ha)', '公亩、公顷', 'are, hectare'],
+  ['Liter (l), Milliliter (ml)', '升、毫升', 'litre, millilitre'],
+  ['die Stellenwerttafel', '数位表', 'place value chart'],
+  ['runden, die Genauigkeit', '四舍五入、精确度', 'rounding, accuracy'],
+  ['mindestens / höchstens', '至少 / 至多', 'at least / at most']
+];
+
+const SPICK = [
+  { k: 6, h: 'Die zwei Regeln', p: ['Kleinere Einheit → größere Maßzahl → Komma nach **rechts**.', 'Größere Einheit → kleinere Maßzahl → Komma nach **links**.', 'Fehlende Stellen füllst du mit Nullen: 3,5 t = 3500 kg und 350 g = 0,35 kg.'] },
+  { k: 6, h: 'Wie viele Stellen?', p: ['Längen: eine Stelle pro Einheit (km → m: drei).', 'Flächen: zwei Stellen pro Einheit, denn 10 · 10 = 100.', 'Rauminhalte: drei Stellen pro Einheit, denn 10 · 10 · 10 = 1000.', 'Gewichte: drei Stellen pro Einheit.'] },
+  { k: 6, h: 'Namen, die du kennen musst', p: ['1 l = 1 dm³ und 1 ml = 1 cm³.', '1 a = 100 m², 1 ha = 100 a, 1 km² = 100 ha.', '1 t = 1000 kg.'] },
+  { k: 6, h: 'Vergleichen', p: ['Erst in dieselbe Einheit umwandeln, am besten in die kleinere: 5,86 dm = 586 mm > 578 mm.', 'Brüche erst als Dezimalzahl schreiben: 3/4 m = 0,75 m = 75 cm.'] },
+  { k: 6, h: 'Die Zeit-Falle', p: ['1 h = 60 min und 1 min = 60 s. Kein Kommaverschieben.', '0,5 h = 30 min · 0,25 h = 15 min · 0,1 h = 6 min · 1,5 h = 90 min.'] },
+  { k: 7, h: 'Wie genau?', p: ['Gemessen heißt gerundet: 480 g bedeutet 479,5 g bis knapp unter 480,5 g.', 'Die Null am Ende zeigt die Genauigkeit: 480 g = 0,480 kg.', 'Runden wie immer: 0 bis 4 abrunden, 5 bis 9 aufrunden.'] },
+  { k: 9, h: 'Typische Fehler', p: ['3,2 m² = 32 dm² ist falsch. Flächen: zwei Stellen, also 320 dm².', '250 g = 2,5 kg ist falsch. Größere Einheit, kleinere Maßzahl: 0,25 kg.', '0,5 h = 50 min ist falsch. Richtig: 30 min.'] }
+];
+
+/* ===== Größen-Labor: Modelle, Spiele, Ansichten ===== */
+const FAM = {
+  L: { name: 'Längen', hi: 3, lo: -3, units: [['km', 3], ['m', 0], ['dm', -1], ['cm', -2], ['mm', -3]] },
+  M: { name: 'Gewichte', hi: 5, lo: -6, units: [['t', 3], ['kg', 0], ['g', -3], ['mg', -6]] },
+  A: { name: 'Flächen', hi: 7, lo: -6, units: [['km²', 6], ['ha', 4], ['a', 2], ['m²', 0], ['dm²', -2], ['cm²', -4], ['mm²', -6]] },
+  V: { name: 'Rauminhalte', hi: 2, lo: -9, units: [['m³', 0], ['dm³', -3], ['cm³', -6], ['mm³', -9]], alias: { 'dm³': 'l', 'cm³': 'ml' } }
+};
+const STW = ['', 'eine Stelle', 'zwei Stellen', 'drei Stellen', 'vier Stellen', 'fünf Stellen', 'sechs Stellen'];
+function p10(k) { return k >= 0 ? FR(pow10(k)) : FR(1, pow10(-k)); }
+
+/* ---------- Stellenwerttafel mit Einheiten ---------- */
+VIZ.units = function (el, spec) {
+  const F = FAM[spec.fam], m = String(spec.m), e = spec.e, top = e + m.length - 1;
+  let unit = spec.unit;
+  function draw() {
+    const ux = F.units.filter(u => u[0] === unit)[0][1], n = F.hi - F.lo + 1;
+    let head = '', cells = '', prev = F.hi + 1;
+    F.units.forEach(u => { const span = prev - u[1]; prev = u[1]; const al = F.alias && F.alias[u[0]]; head += '<button type="button" class="ut-h' + (u[0] === unit ? ' on' : '') + '" style="grid-column:span ' + span + '" data-u="' + u[0] + '">' + u[0] + (al ? '<small> = ' + al + '</small>' : '') + '</button>'; });
+    for (let x = F.hi; x >= F.lo; x--) {
+      let d = '', cls = 'ut-c';
+      if (x >= e && x <= top) d = m[top - x];
+      else if ((x > top && x <= ux) || (x < e && x >= ux)) { d = '0'; cls += ' pad'; }
+      if (x === ux && e < ux) cls += ' comma';
+      if (F.units.some(u => u[1] === x)) cls += ' edge';
+      cells += '<span class="' + cls + '">' + d + '</span>';
+    }
+    const al = F.alias && F.alias[unit], v = grp(fmtPow(spec.m, e - ux));
+    el.innerHTML = '<div class="ut"><p class="ut-read"><span class="ut-val">' + v + '</span> <span class="ut-unit">' + unit + '</span>' + (al ? ' <span class="muted">= ' + v + ' ' + al + '</span>' : '') + '</p>' +
+      '<div class="ut-grid" style="grid-template-columns:repeat(' + n + ',minmax(0,1fr))">' + head + cells + '</div><p class="muted small">Tippe auf eine Einheit. Die Ziffern bleiben stehen, das Komma wandert hinter diese Einheit. Rote Nullen werden ergänzt.</p></div>';
+  }
+  el.addEventListener('click', ev => { const b = ev.target.closest('.ut-h'); if (!b || b.dataset.u === unit) return; unit = b.dataset.u; sfx('move'); draw(); });
+  draw();
+  return {};
+};
+VIZ.ladder = function (el, spec) {
+  const F = FAM[spec.fam];
+  el.innerHTML = '<div class="ladder"><h4>' + F.name + '</h4><div class="lad-row">' + F.units.map((u, i) => (i ? '<span class="lad-step">· ' + grp(Math.pow(10, F.units[i - 1][1] - u[1])) + '</span>' : '') + '<span class="lad-u">' + u[0] + (F.alias && F.alias[u[0]] ? '<small>' + F.alias[u[0]] + '</small>' : '') + '</span>').join('') + '</div>' +
+    '<p class="muted small">Nach rechts werden die Einheiten kleiner und die Maßzahlen größer. Die Zahl zwischen zwei Einheiten sagt, wie viele kleine in eine große passen.</p></div>';
+  return {};
+};
+VIZ.square = function (el) {
+  let rows = 0;
+  el.innerHTML = '<div class="sq"><div class="sq-wrap"><span class="sq-side top">1 dm = 10 cm</span><div class="sq-grid">' + new Array(100).fill('<i></i>').join('') + '</div></div><div class="sq-side2"><p class="sq-count" aria-live="polite"></p><div class="m-btns"><button type="button" class="btn" data-a="row">Reihe füllen</button><button type="button" class="btn ghost" data-a="clr">Leeren</button></div></div></div>';
+  const cells = $$('.sq-grid i', el);
+  const draw = () => { cells.forEach((c, i) => c.classList.toggle('on', i < rows * 10)); $('.sq-count', el).innerHTML = rows ? rows + (rows === 1 ? ' Reihe' : ' Reihen') + ' · <strong>' + rows * 10 + ' cm²</strong>' : 'Noch leer. Jedes kleine Quadrat ist 1 cm² groß.'; $('[data-a=row]', el).disabled = rows >= 10; };
+  el.addEventListener('click', ev => { const b = ev.target.closest('[data-a]'); if (!b) return; if (b.dataset.a === 'row' && rows < 10) { rows++; sfx('pop'); } else if (b.dataset.a === 'clr') rows = 0; draw(); });
+  draw(); return {};
+};
+VIZ.cube = function (el) {
+  let n = 0;
+  el.innerHTML = '<div class="cube"><div class="cube-stack" aria-hidden="true">' + new Array(10).fill('<i></i>').join('') + '</div><div class="sq-side2"><p class="muted small">Jede Schicht ist 1 cm hoch und enthält 10 · 10 = 100 Zentimeter-Würfel.</p><p class="sq-count" aria-live="polite"></p><div class="m-btns"><button type="button" class="btn" data-a="add">Schicht stapeln</button><button type="button" class="btn ghost" data-a="clr">Abbauen</button></div></div></div>';
+  const slabs = $$('.cube-stack i', el);
+  const draw = () => { slabs.forEach((s, i) => s.classList.toggle('on', 9 - i < n)); $('.sq-count', el).innerHTML = n ? n + (n === 1 ? ' Schicht' : ' Schichten') + ' · <strong>' + grp(n * 100) + ' cm³</strong>' : 'Noch keine Schicht gestapelt.'; $('[data-a=add]', el).disabled = n >= 10; };
+  el.addEventListener('click', ev => { const b = ev.target.closest('[data-a]'); if (!b) return; if (b.dataset.a === 'add' && n < 10) { n++; sfx('pop'); } else if (b.dataset.a === 'clr') n = 0; draw(); });
+  draw(); return {};
+};
+VIZ.clock = function (el, spec) {
+  const a = spec.min / 60 * 2 * Math.PI, x = 100 + 80 * Math.sin(a), y = 100 - 80 * Math.cos(a), dec = fmtPow(Math.round(spec.min / 60 * 1000), -3);
+  let ticks = ''; for (let i = 0; i < 12; i++) { const t = i / 12 * 2 * Math.PI; ticks += '<line x1="' + (100 + 80 * Math.sin(t)) + '" y1="' + (100 - 80 * Math.cos(t)) + '" x2="' + (100 + 70 * Math.sin(t)) + '" y2="' + (100 - 70 * Math.cos(t)) + '" class="ck-tick"/>'; }
+  const draw = open => { el.innerHTML = '<div class="clock"><svg viewBox="0 0 200 200" role="img" aria-label="Uhr, markiert sind ' + dec + ' Stunden"><circle cx="100" cy="100" r="80" class="ck-face"/><path d="M100 100L100 20A80 80 0 ' + (a > Math.PI ? 1 : 0) + ' 1 ' + x + ' ' + y + 'Z" class="ck-sec"/>' + ticks + '<circle cx="100" cy="100" r="4" class="ck-mid"/></svg><p class="ck-cap">Der gelbe Teil ist <strong>' + dec + ' h</strong>.<br>Die ganze Uhr hat 60 Minuten.' + (open ? '<br><strong>' + dec + ' · 60 min = ' + spec.min + ' min</strong>' : '') + '</p></div>'; };
+  draw(false); return { reveal: () => draw(true) };
+};
+VIZ.range = function (el) {
+  const X = v => 30 + (v - 478.5) / 3 * 340;
+  let s = '<svg viewBox="0 0 400 120" class="figline" role="img" aria-label="Zahlenstrahl von 479 bis 481 Gramm, markiert ist der Bereich von 479,5 bis 480,5">';
+  s += '<rect x="' + X(479.5) + '" y="34" width="' + (X(480.5) - X(479.5)) + '" height="32" class="z-hot"/><line x1="20" y1="50" x2="380" y2="50" class="z-axis"/>';
+  [479, 479.5, 480, 480.5, 481].forEach(v => { const big = v % 1 === 0; s += '<line x1="' + X(v) + '" y1="' + (big ? 38 : 43) + '" x2="' + X(v) + '" y2="' + (big ? 62 : 57) + '" class="z-tick"/><text x="' + X(v) + '" y="84" text-anchor="middle" class="z-lab' + (big ? '' : ' sm') + '">' + String(v).replace('.', ',') + '</text>'; });
+  s += '<circle cx="' + X(479.5) + '" cy="50" r="6" class="rg-in"/><circle cx="' + X(480.5) + '" cy="50" r="6" class="rg-out"/><text x="' + X(480) + '" y="24" text-anchor="middle" class="z-lab hot">wird zu 480 g</text><text x="200" y="110" text-anchor="middle" class="z-lab sm">Gewicht in Gramm</text></svg>';
+  el.innerHTML = '<div class="eq-card">' + s + '<p class="muted small">Der volle Punkt gehört dazu, der leere nicht mehr: 479,5 g wird aufgerundet zu 480 g, aber 480,5 g wird schon zu 481 g.</p></div>';
+  return {};
+};
+VIZ.trick = function (el) {
+  const draw = open => { el.innerHTML = '<div class="eq-card stack trick"><div class="st-row"><span>4,3 m</span><span>=</span><span>43 dm</span></div><div class="st-row"><span>3,8 m</span><span>=</span><span>38 dm</span></div><div class="st-rule"></div><div class="st-row"><span>43 dm · 38 dm</span><span>=</span><span>1634 dm²</span></div><div class="st-row"><span>1634 dm²</span><span>=</span><span>' + (open ? '<strong>16,34 m²</strong>' : '? m²') + '</span></div></div>'; };
+  draw(false); return { reveal: () => draw(true) };
+};
+
+/* ---------- Generatoren ---------- */
+function genShift() {
+  for (;;) {
+    const list = UNITS[pick(['L', 'L', 'M', 'M', 'A', 'A', 'V', 'V'])], u1 = pick(list), u2 = pick(list), D = u1[1] - u2[1];
+    if (D === 0 || Math.abs(D) > 4) continue;
+    const m = 1 + rnd(pick([9, 99, 999])); if (m % 10 === 0) continue;
+    const e = -rnd(3), len = String(m).length;
+    if (e + D < -3 || e + D + len > 6 || e + D + len < -1) continue;
+    const n = Math.abs(D), big = D > 0 ? u1[0] : u2[0], small = D > 0 ? u2[0] : u1[0], src = fmtPow(m, e), correct = fmtPow(m, e + D);
+    return { u1: u1[0], u2: u2[0], m, e, D, src, correct, ex: '1 ' + big + ' = ' + grp(Math.pow(10, n)) + ' ' + small + '. ' + (D > 0 ? 'Kleinere Einheit: Komma ' + STW[n] + ' nach rechts.' : 'Größere Einheit: Komma ' + STW[n] + ' nach links.') + ' ' + grp(src) + ' ' + u1[0] + ' = ' + grp(correct) + ' ' + u2[0] };
+  }
+}
+function shiftHTML(m, exp) { /* Ziffern mit Komma; ergänzte Nullen sind markiert */
+  const s = String(m), pos = s.length + exp, d = c => '<span class="sh-d">' + c + '</span>', z = '<span class="sh-d pad">0</span>', k = '<span class="sh-k">,</span>';
+  if (pos <= 0) return z + k + new Array(-pos + 1).join(z) + s.split('').map(d).join('');
+  if (pos >= s.length) return s.split('').map(d).join('') + new Array(pos - s.length + 1).join(z);
+  return s.slice(0, pos).split('').map(d).join('') + k + s.slice(pos).split('').map(d).join('');
+}
+function genSizeCmp() {
+  for (let t = 0; t < 400; t++) {
+    const list = UNITS[pick(['L', 'M', 'A', 'V'])]; let u1 = pick(list), u2 = pick(list);
+    const D = u1[1] - u2[1]; if (D === 0 || Math.abs(D) > 4) continue;
+    const m1 = 10 + rnd(990); if (m1 % 10 === 0) continue;
+    const e1 = -rnd(3), r = rnd(5); let m2 = m1, e2 = e1 + D;
+    if (r === 1 || r === 2) { m2 = m1 + pick([-12, -9, -3, -2, -1, 1, 2, 3, 8, 11]); if (m2 <= 0 || m2 % 10 === 0) continue; }
+    if (r === 3) e2 += pick([-1, 1]);
+    if (e2 < -4 || e2 + 3 > 6 || e1 + D < -4 || e1 + D + 3 > 6) continue;
+    let A = { v: fmtPow(m1, e1), u: u1, m: m1, e: e1 }, B = { v: fmtPow(m2, e2), u: u2, m: m2, e: e2 };
+    if (rnd(2)) { const x = A; A = B; B = x; }
+    const fa = frMul(FR(A.m), p10(A.e + A.u[1])), fb = frMul(FR(B.m), p10(B.e + B.u[1])), cmp = frCmp(fa, fb), sign = cmp < 0 ? '<' : cmp > 0 ? '>' : '=';
+    const big = A.u[1] > B.u[1] ? A : B, sm = big === A ? B : A, conv = fmtPow(big.m, big.e + big.u[1] - sm.u[1]);
+    const sa = grp(A.v) + ' ' + A.u[0], sb = grp(B.v) + ' ' + B.u[0];
+    return { q: '<span class="cmpq"><span>' + sa + '</span><span class="box">?</span><span>' + sb + '</span></span>', raw: true, opts: ['<', '=', '>'], c: cmp < 0 ? 0 : cmp > 0 ? 2 : 1, cols: 3,
+      ex: grp(big.v) + ' ' + big.u[0] + ' = ' + grp(conv) + ' ' + sm.u[0] + ', also ' + sa + ' ' + sign + ' ' + sb, chk: [A.v, A.u[0], B.v, B.u[0]] };
+  }
+  return null;
+}
+function genFacts() {
+  if (rnd(10) < 4) {
+    const F = FAM[pick(['L', 'M', 'A', 'V'])], i = rnd(F.units.length); let j = i + pick([-1, 1, 1, -1, 2, -2]);
+    if (j < 0 || j >= F.units.length) j = i === 0 ? 1 : i - 1;
+    const u1 = F.units[i], u2 = F.units[j], D = u1[1] - u2[1], n = Math.abs(D); if (n > 6) return null;
+    const cor = STW[n] + (D > 0 ? ' nach rechts' : ' nach links'), dis = [STW[n] + (D > 0 ? ' nach links' : ' nach rechts')];
+    [n - 1, n + 1, n * 2, n - 2, n + 2].forEach(x => { if (x >= 1 && x <= 6 && x !== n) dis.push(STW[x] + (D > 0 ? ' nach rechts' : ' nach links')); });
+    return mkQ('Von ' + u1[0] + ' zu ' + u2[0] + ': Wie wandert das Komma?', cor, dis, '1 ' + (D > 0 ? u1[0] : u2[0]) + ' = ' + grp(Math.pow(10, n)) + ' ' + (D > 0 ? u2[0] : u1[0]) + '. ' + (D > 0 ? 'Kleinere Einheit, also ' : 'Größere Einheit, also ') + cor + '.', { text: true, cols: 2 });
+  }
+  const f = pick(FACTS);
+  return mkQ(f[0], f[1], f[2], f[0].replace(/\?.*$/, f[1]), { text: true, cols: 2 });
+}
+function genReal() { const f = pick(REAL); return mkQ(f[0], f[1], f[2], f[0].replace('…', f[1]), { text: true, cols: 2 }); }
+function genPairs() {
+  for (let t = 0; t < 300; t++) {
+    const list = UNITS[pick(['L', 'M', 'A', 'A', 'V'])], digs = pick(['2', '25', '3', '45', '5', '12', '7', '75', '8', '15', '6', '35']), m = parseInt(digs, 10);
+    const exps = list.map(u => u[1]), lo = Math.min.apply(null, exps), hi = Math.max.apply(null, exps), all = [];
+    for (let E = lo - 2; E <= hi + 1; E++) all.push(E);
+    const cards = []; let ok = true;
+    shuffle(all).slice(0, 6).forEach(E => {
+      const reps = shuffle(list).map(u => [u[0], E - u[1]]).filter(r => r[1] >= -4 && r[1] + digs.length <= 6);
+      if (reps.length < 2) { ok = false; return; }
+      reps.slice(0, 2).forEach(r => cards.push({ h: grp(fmtPow(m, r[1])) + ' ' + r[0], g: E, chk: [fmtPow(m, r[1]), r[0]] }));
+    });
+    if (ok && cards.length === 12) return cards;
+  }
+  return null;
+}
+
+const DISC = [
+  { id: 'einheiten', name: 'Einheiten-Blitz', sub: 'Längen, Flächen, Rauminhalte, Gewichte und die Zeit-Falle. Vier Antworten, eine stimmt.', gen: genKomma, medals: [70, 140, 220, 320], k: '6' },
+  { id: 'mehr', name: 'Was ist mehr?', sub: 'Zwei Größen in verschiedenen Einheiten. Entscheide: kleiner, gleich oder größer.', gen: genSizeCmp, medals: [60, 120, 190, 270], k: '6' },
+  { id: 'regeln', name: 'Regel-Blitz', sub: 'Umrechnungszahlen und Komma-Regeln, die du im Schlaf können solltest.', gen: genFacts, medals: [110, 220, 340, 480], k: '6' },
+  { id: 'passt', name: 'Welche Angabe passt?', sub: 'Wie schwer ist ein Tennisball, wie groß ein Fußballfeld? Nur eine Angabe ergibt Sinn.', gen: genReal, medals: [90, 180, 280, 400], k: '6 · 7' },
+  { id: 'mix', name: 'Großer Mix', sub: 'Alles durcheinander, wie im Test.', gen: null, medals: [70, 140, 220, 320], k: '6 · 7' }
+];
+const SCH_MEDALS = [50, 100, 160, 230];
+
+/* ---------- Komma-Schieber ---------- */
+function viewSchieber() {
+  const best = S.best.schieber || 0;
+  show('<section class="page narrow"><p class="crumb"><a href="#arena">← Arena</a></p><div class="game" id="game"><div class="g-ready"><p class="eyebrow">60 Sekunden</p><h1>Komma-Schieber</h1><p class="lead">Die Ziffern stehen schon da. Du schiebst nur das Komma an die richtige Stelle und drückst auf Fertig. Fehlende Nullen kommen von selbst.</p>' +
+    '<ul class="rules"><li>Richtig: 10 Punkte. Ab drei richtigen in Folge 15, ab sechs 20.</li><li>Falsch: Die Serie reißt und du verlierst 3 Sekunden.</li><li>Mit Tastatur: Pfeiltasten links und rechts, Enter für Fertig.</li></ul>' +
+    '<p class="disc-best">' + (best ? 'Dein Rekord: <strong>' + best + '</strong> Punkte' : 'Noch kein Rekord') + '</p><p class="medal-line">' + SCH_MEDALS.map((t, i) => '<span class="medal m' + i + '">' + MEDALS[i] + ' ab ' + t + '</span>').join(' ') + '</p><button class="btn big" type="button" id="go">Los</button></div></div></section>');
+  $('#go').addEventListener('click', runSchieber);
+}
+function runSchieber() {
+  const game = $('#game'), TOTAL = 60;
+  let left = TOTAL, score = 0, combo = 0, right = 0, wrongs = [], q = null, s = 0, locked = false, paused = false, over = false, lastTick = performance.now(), timer = null;
+  game.innerHTML = '<div class="g-hud"><div class="g-time"><div class="g-bar"><i></i></div><span class="g-sec">60</span></div><div class="g-score"><span class="lab">Punkte</span><strong id="gsc">0</strong></div><div class="g-combo" id="gco"></div></div>' +
+    '<p class="sh-task" id="shq"></p><div class="sh-strip" id="shs" aria-live="polite"></div><p class="sh-info" id="shi"></p>' +
+    '<div class="sh-btns"><button type="button" class="btn ghost big" data-a="l">◀ Komma</button><button type="button" class="btn big" data-a="ok">Fertig</button><button type="button" class="btn ghost big" data-a="r">Komma ▶</button></div><p class="g-ex" id="gex" aria-live="polite"></p>';
+  const bar = $('.g-bar i', game), sec = $('.g-sec', game), gex = $('#gex');
+  function draw() {
+    $('#shs').innerHTML = shiftHTML(q.m, q.e + s) + '<span class="sh-u">' + q.u2 + '</span>';
+    $('#shi').textContent = s === 0 ? 'Komma noch nicht bewegt' : 'Komma ' + STW[Math.abs(s)] + (s > 0 ? ' nach rechts' : ' nach links');
+  }
+  function ask() { q = genShift(); s = 0; locked = false; gex.className = 'g-ex'; gex.textContent = ''; $('#shs').classList.remove('right', 'wrongo'); $('#shq').innerHTML = '<strong>' + grp(q.src) + ' ' + q.u1 + '</strong> = ? ' + q.u2; draw(); }
+  function hud() { bar.style.width = Math.max(0, left / TOTAL * 100) + '%'; sec.textContent = Math.max(0, Math.ceil(left)); $('#gsc').textContent = score; $('#gco').innerHTML = combo >= 3 ? '<span class="combo">Serie ' + combo + '</span>' : ''; }
+  function move(d) { if (locked || over) return; if (Math.abs(s + d) > 6) return; s += d; sfx('move'); draw(); }
+  function submit() {
+    if (locked || over) return; locked = true;
+    if (s === q.D) { combo++; right++; score += combo >= 6 ? 20 : combo >= 3 ? 15 : 10; sfx('ok'); $('#shs').classList.add('right'); hud(); setTimeout(() => { if (!over) ask(); }, 320); }
+    else {
+      combo = 0; left -= 3; wrongs.push(q); sfx('no'); $('#shs').classList.add('wrongo'); gex.className = 'g-ex show'; gex.innerHTML = q.ex; paused = true; hud();
+      setTimeout(() => { paused = false; lastTick = performance.now(); if (!over) { if (left <= 0) end(); else ask(); } }, 2600);
+    }
+  }
+  function end() {
+    over = true; clearInterval(timer); document.removeEventListener('keydown', key);
+    const prev = S.best.schieber || 0, rec = score > prev; if (rec) { S.best.schieber = score; save(); }
+    let m = -1; SCH_MEDALS.forEach((t, i) => { if (score >= t) m = i; }); sfx('win'); if (m >= 0) confetti();
+    game.innerHTML = '<div class="g-end"><p class="eyebrow">Komma-Schieber</p><h1>' + score + ' Punkte</h1><p class="lead">' + right + ' richtig, ' + wrongs.length + ' falsch.' + (rec ? ' <strong>Neuer Rekord!</strong>' : prev ? ' Dein Rekord: ' + prev + '.' : '') + (m >= 0 ? ' <span class="medal m' + m + '">' + MEDALS[m] + '</span>' : '') + '</p>' +
+      (m < 3 ? '<p class="muted">Bis ' + MEDALS[m + 1] + ' fehlen ' + (SCH_MEDALS[m + 1] - score) + ' Punkte.</p>' : '') + '<div class="row"><button class="btn" type="button" id="again">Nochmal</button><a class="btn ghost" href="#arena">Anderes Spiel</a></div>' +
+      (wrongs.length ? '<h2 class="h-sm">Das schaust du dir noch einmal an</h2><ul class="wrong-list">' + wrongs.map(w => '<li><span class="wq">' + grp(w.src) + ' ' + w.u1 + ' = ? ' + w.u2 + '</span><span class="wa">' + w.ex + '</span></li>').join('') + '</ul>' : '<p>Kein einziger Fehler. Stark.</p>') + '</div>';
+    $('#again').addEventListener('click', runSchieber);
+  }
+  function key(ev) { if (ev.key === 'ArrowLeft') { ev.preventDefault(); move(-1); } else if (ev.key === 'ArrowRight') { ev.preventDefault(); move(1); } else if (ev.key === 'Enter') { ev.preventDefault(); submit(); } }
+  $('.sh-btns', game).addEventListener('click', ev => { const b = ev.target.closest('[data-a]'); if (!b) return; if (b.dataset.a === 'l') move(-1); else if (b.dataset.a === 'r') move(1); else submit(); });
+  document.addEventListener('keydown', key);
+  timer = setInterval(() => { const now = performance.now(); if (!paused) left -= (now - lastTick) / 1000; lastTick = now; hud(); if (left <= 0 && !paused && !over) end(); }, 100);
+  onLeave(() => { over = true; clearInterval(timer); document.removeEventListener('keydown', key); });
+  ask(); hud();
+}
+
+/* ---------- Paar-Jagd ---------- */
+function viewPaare() {
+  show('<section class="page narrow"><p class="crumb"><a href="#arena">← Arena</a></p><div class="game" id="game"><div class="g-ready"><p class="eyebrow">Auf Zeit</p><h1>Paar-Jagd</h1><p class="lead">Zwölf Karten, sechs Paare. Zwei Karten gehören zusammen, wenn sie genau dieselbe Größe bedeuten. Alle Karten haben dieselben Ziffern, nur Komma und Einheit sind verschieden.</p>' +
+    '<ul class="rules"><li>Tippe zwei Karten an, die gleich viel sind.</li><li>Jeder Fehlgriff kostet 3 Strafsekunden.</li></ul><p class="disc-best">' + (S.paare ? 'Deine Bestzeit: <strong>' + fmtTime(S.paare) + '</strong>' : 'Noch keine Bestzeit') + '</p><button class="btn big" type="button" id="go">Los</button></div></div></section>');
+  $('#go').addEventListener('click', runPaare);
+}
+function runPaare() {
+  const game = $('#game'); let errs = 0;
+  runRound(game, {
+    tasks: [(el, done) => mountMatch(el, { cards: genPairs(), size: 2, prompt: 'Welche zwei Karten bedeuten dasselbe?' }, (o, t, auto, e) => { errs = e; done(o, t, auto); })],
+    onEnd: r => {
+      const total = r.sec + errs * 3, prev = S.paare || 0, rec = !prev || total < prev; if (rec) { S.paare = Math.round(total * 10) / 10; save(); }
+      sfx('win'); if (errs === 0) confetti();
+      game.innerHTML = '<div class="g-end"><p class="eyebrow">Paar-Jagd</p><h1>' + fmtTime(total) + '</h1><p class="lead">' + (errs ? errs + (errs === 1 ? ' Fehlgriff' : ' Fehlgriffe') + ', das sind ' + errs * 3 + ' Strafsekunden. ' : 'Ohne einen einzigen Fehlgriff. ') + (rec ? '<strong>Neue Bestzeit!</strong>' : 'Deine Bestzeit: ' + fmtTime(prev) + '.') + '</p><div class="row"><button class="btn" type="button" id="again">Neue Karten</button><a class="btn ghost" href="#arena">Anderes Spiel</a></div></div>';
+      $('#again').addEventListener('click', runPaare);
+    }
+  });
+}
+
+/* ---------- Ansichten ---------- */
+function viewArena() {
+  const card = d => { const b = S.best[d.id] || 0, m = medalFor(d, b);
+    return '<article class="disc"><div class="disc-top"><h3>' + d.name + '</h3><span class="tag">Checkliste ' + d.k + '</span></div><p>' + d.sub + '</p><p class="disc-best">' + (b ? 'Dein Rekord: <strong>' + b + '</strong> Punkte' + (m >= 0 ? ' <span class="medal m' + m + '">' + MEDALS[m] + '</span>' : '') : 'Noch kein Rekord') + '</p><div class="row"><a class="btn small" href="#arena-' + d.id + '">Sprint 60 s</a><a class="btn ghost small" href="#duell-' + d.id + '">Duell zu zweit</a></div></article>'; };
+  show('<section class="page"><header class="page-head"><p class="eyebrow">Arena</p><h1>Schnell und sicher werden</h1><p class="lead">Zwei Spiele mit eigenen Regeln, dazu Sprints gegen deinen Rekord und Duelle zu zweit an einem Gerät.</p></header>' +
+    '<div class="two"><article class="disc feature col"><div class="disc-top"><h3>Komma-Schieber</h3><span class="tag">Checkliste 6</span></div><p>Schieb das Komma an die richtige Stelle. Kein Tippen von Zahlen, nur: wohin und wie weit?</p><p class="disc-best">' + (S.best.schieber ? 'Dein Rekord: <strong>' + S.best.schieber + '</strong> Punkte' : 'Noch kein Rekord') + '</p><a class="btn" href="#arena-schieber">Spielen</a></article>' +
+    '<article class="disc feature col"><div class="disc-top"><h3>Paar-Jagd</h3><span class="tag">Checkliste 6</span></div><p>Finde die Karten, die dieselbe Größe bedeuten. Gleiche Ziffern, andere Einheit.</p><p class="disc-best">' + (S.paare ? 'Deine Bestzeit: <strong>' + fmtTime(S.paare) + '</strong>' : 'Noch keine Bestzeit') + '</p><a class="btn" href="#arena-paare">Spielen</a></article></div>' +
+    '<div class="disc-grid">' + DISC.map(card).join('') + '</div></section>');
+}
+const LNAME = { g: 'grün: kann ich sicher', y: 'gelb: klappt teilweise', r: 'rot: kann ich noch nicht' };
+function checkTable() {
+  const mid = S.mid || {}, end = S.end || {};
+  return '<div class="tablewrap"><table class="check"><thead><tr><th>Nr.</th><th>Ich kann …</th><th>Start<small>selbst eingeschätzt</small></th><th>Mitte<small>Schnell-Check</small></th><th>Ende<small>Generalprobe</small></th></tr></thead><tbody>' +
+    SKILLS.map(k => '<tr><td><span class="num">' + k.nr + '</span></td><td>' + k.s + '.</td><td><button type="button" class="selfbtn" data-self="' + k.id + '" aria-label="Start: ' + LNAME[S.self[k.id]] + '. Antippen zum Ändern.">' + lights(S.self[k.id]) + '</button></td><td>' + lights(mid[k.id]) + '</td><td>' + lights(end[k.id]) + '</td></tr>').join('') +
+    '</tbody></table></div><p class="muted small">Die Nummer ist die Zeile auf deiner Checkliste vom Arbeitsblatt. Zeile 6 ist hier in sechs kleine Schritte zerlegt. Die Spalte Start kannst du antippen und ändern.</p>';
+}
+function bindCheckTable(root) {
+  root.addEventListener('click', ev => { const b = ev.target.closest('[data-self]'); if (!b) return; const k = b.dataset.self, o = ['g', 'y', 'r']; S.self[k] = o[(o.indexOf(S.self[k]) + 1) % 3]; save(); b.innerHTML = lights(S.self[k]); b.setAttribute('aria-label', 'Start: ' + LNAME[S.self[k]] + '. Antippen zum Ändern.'); });
+}
+function viewHome() {
+  const dc = doneCount(), recs = Object.keys(S.best).length + (S.paare ? 1 : 0);
+  const nextSt = STATIONS.filter(s => !(S.st[s.id] && S.st[s.id].done))[0] || STATIONS[0];
+  show('<section class="hero"><div class="hero-text"><p class="eyebrow">Mathe Klasse 6 · Kapitel II · Lerneinheit 4 · Dezimalschreibweise bei Größen</p><h1>Die Ziffern bleiben. Das Komma wandert.</h1>' +
+    '<p class="lead">2,5 m², 250 dm² und 0,025 a sind dieselbe Fläche. Hier findest du heraus, warum das Komma mal eine, mal zwei und mal drei Stellen springt, und wirst so schnell, dass du im Test nicht mehr nachdenken musst.</p>' +
+    '<div class="row"><a class="btn big" href="#station-' + nextSt.id + '">' + (dc ? 'Weiter mit Station ' + nextSt.n : 'Mit Station 1 starten') + '</a><a class="btn ghost big" href="#arena-schieber">Gleich spielen</a></div></div>' +
+    '<div class="hero-art"><div class="hero-ut" id="heroviz"></div></div></section>' +
+    '<section class="trio"><a class="way" href="#entdecken"><span class="way-n">1</span><h2>Entdecken</h2><p>Vier kurze Stationen: Einheiten sind Stellenwerte, und darum springt das Komma bei Flächen weiter als bei Längen.</p><p class="way-stat">' + dc + ' von ' + STATIONS.length + ' Stationen geschafft</p></a>' +
+    '<a class="way" href="#arena"><span class="way-n">2</span><h2>Arena</h2><p>Komma-Schieber, Paar-Jagd, Sprints gegen deinen Rekord und Duelle zu zweit an einem Gerät.</p><p class="way-stat">' + (recs ? recs + (recs === 1 ? ' Rekord' : ' Rekorde') + ' aufgestellt' : 'Noch kein Rekord') + '</p></a>' +
+    '<a class="way" href="#test"><span class="way-n">3</span><h2>Test-Check</h2><p>Zeile 6, 7 und 9 deiner Checkliste, mit Ampel wie auf dem Arbeitsblatt. Jede Lösung wird erklärt.</p><p class="way-stat">' + (S.end ? 'Generalprobe gemacht' : S.mid ? 'Schnell-Check gemacht' : 'Noch nicht geprüft') + '</p></a></section>' +
+    '<section class="block"><h2>Dein Plan</h2><p class="lead">Drei Tage, jeden Tag 10 bis 15 Minuten.</p><ol class="plan three"><li><strong>Tag 1</strong><span><a href="#station-stellen">Station 1</a> und <a href="#station-hundert">Station 2</a>, danach zwei Runden <a href="#arena-schieber">Komma-Schieber</a>.</span></li>' +
+    '<li><strong>Tag 2</strong><span><a href="#station-gleich">Station 3</a> und <a href="#station-genau">Station 4</a>, danach eine <a href="#arena-paare">Paar-Jagd</a> und der <a href="#test-schnell">Schnell-Check</a>.</span></li>' +
+    '<li><strong>Tag 3</strong><span><a href="#test-general">Generalprobe</a> mit Stift und Papier, danach den <a href="#spickzettel">Spickzettel</a> einmal laut vorlesen.</span></li></ol></section>' +
+    '<section class="block" id="homecheck"><h2>Deine Checkliste</h2>' + checkTable() + '</section>' +
+    '<section class="block"><details class="parents"><summary>For parents · 给家长</summary><div class="par-grid"><div lang="en"><h3>What this is</h3><p>Review and test preparation for section 4 of chapter II: quantities written with a decimal comma and converted between units. It follows line 6 of the teacher\'s checklist (plus the parts of lines 7 and 9 that involve units).</p>' +
+    '<h3>How to use it</h3><p>10 to 15 minutes a day. <strong>Entdecken</strong> shows why the comma moves one place for lengths, two for areas and three for volumes and weights. <strong>Arena</strong> builds speed: in Komma-Schieber the child only moves the comma, in Paar-Jagd they find cards that mean the same quantity, and the duels let two people play on one device. <strong>Test-Check</strong> fills the traffic lights.</p>' +
+    '<h3>Good to know</h3><p>German schools use the units Ar (a, 100 m²) and Hektar (ha) and expect dm, dm² and dm³ throughout. A litre is 1 dm³. Time is the exception to comma shifting: 0,5 h is 30 minutes. Progress is stored only in this browser on this device. Sound can be switched off at the top.</p></div>' +
+    '<div lang="zh"><h3>这是什么</h3><p>第二章第 4 节的复习和备考：带小数点的量以及单位换算。内容对应老师清单的第 6 项（以及第 7、9 项中和单位有关的部分）。</p>' +
+    '<h3>怎么用</h3><p>每天 10 到 15 分钟。<strong>Entdecken（探索）</strong>解释为什么长度每级移一位、面积移两位、体积和重量移三位。<strong>Arena（竞技场）</strong>练速度：Komma-Schieber 里孩子只需要移动小数点，Paar-Jagd 是找出表示同一个量的两张卡片，Duell 可以两个人在同一台设备上对战。<strong>Test-Check（考前检查）</strong>会把结果填进红绿灯。</p>' +
+    '<h3>需要知道的</h3><p>德国学校常用 Ar（公亩，a = 100 m²）和 Hektar（公顷，ha），并且一直使用分米（dm、dm²、dm³），1 升 = 1 dm³。时间是例外，不能靠移动小数点：0,5 h 是 30 分钟。进度只保存在这台设备的浏览器里。页面顶部可以关闭声音。</p></div></div>' +
+    '<p class="muted small">Die Wortliste auf Deutsch, Chinesisch und Englisch steht im <a href="#spickzettel">Spickzettel</a>.</p></details></section>');
+  VIZ.units($('#heroviz'), { fam: 'A', m: 25, e: -1, unit: 'm²' });
+  bindCheckTable($('#homecheck'));
+}
+function viewTest() {
+  show('<section class="page"><header class="page-head"><p class="eyebrow">Test-Check</p><h1>Bin ich bereit?</h1><p class="lead">Nach jeder Antwort siehst du die Lösung mit Erklärung. Leg Stift und Papier bereit.</p></header>' +
+    '<div class="two"><article class="disc"><div class="disc-top"><h3>Schnell-Check</h3><span class="tag">8 Aufgaben · etwa 5 Minuten</span></div><p>Eine Aufgabe zu jedem Schritt. Füllt die Spalte Mitte.</p><a class="btn" href="#test-schnell">Schnell-Check starten</a></article>' +
+    '<article class="disc"><div class="disc-top"><h3>Generalprobe</h3><span class="tag">24 Aufgaben · etwa 15 Minuten</span></div><p>Drei Aufgaben zu jedem Schritt, jedes Mal neu gemischt. Füllt die Spalte Ende.</p><a class="btn" href="#test-general">Generalprobe starten</a></article></div>' +
+    '<section class="block" id="testcheck"><h2>Deine Checkliste</h2>' + checkTable() + '</section></section>');
+  bindCheckTable($('#testcheck'));
+}
+function buildTest(kind) {
+  const out = [];
+  SKILLS.forEach(k => { const all = CHECK.filter(c => c.k === k.id); (kind === 'schnell' ? all.filter(c => c.quick) : shuffle(all).slice(0, 3)).forEach(c => out.push(c)); });
+  return out;
+}
+function viewSpick() {
+  show('<section class="page"><header class="page-head"><p class="eyebrow">Spickzettel</p><h1>Alles auf einen Blick</h1><p class="lead">Lies ihn am Abend vor dem Test einmal laut durch.</p></header>' +
+    '<div class="ladders">' + ['L', 'A', 'V', 'M'].map(f => '<div class="sp lad" data-f="' + f + '"></div>').join('') + '</div>' +
+    '<div class="spick">' + SPICK.map(s => '<article class="sp"><h3><span class="num">' + s.k + '</span>' + s.h + '</h3><ul>' + s.p.map(p => '<li>' + T(p) + '</li>').join('') + '</ul></article>').join('') + '</div>' +
+    '<section class="block"><h2>Wortliste</h2><div class="tablewrap"><table class="words"><thead><tr><th>Deutsch</th><th>中文</th><th>English</th></tr></thead><tbody>' + WORDS.map(w => '<tr><td>' + w[0] + '</td><td lang="zh">' + w[1] + '</td><td lang="en">' + w[2] + '</td></tr>').join('') + '</tbody></table></div></section></section>');
+  $$('.lad').forEach(d => VIZ.ladder(d, { fam: d.dataset.f }));
+}
+function route() {
+  const h = (location.hash || '#start').slice(1); let tab = 'start';
+  if (h === 'entdecken') { tab = 'entdecken'; viewDiscover(); }
+  else if (h.indexOf('station-') === 0) { tab = 'entdecken'; viewStation(h.slice(8)); }
+  else if (h === 'arena') { tab = 'arena'; viewArena(); }
+  else if (h === 'arena-schieber') { tab = 'arena'; viewSchieber(); }
+  else if (h === 'arena-paare') { tab = 'arena'; viewPaare(); }
+  else if (h.indexOf('arena-') === 0) { tab = 'arena'; viewSprint(h.slice(6)); }
+  else if (h.indexOf('duell-') === 0) { tab = 'arena'; viewDuel(h.slice(6)); }
+  else if (h === 'test') { tab = 'test'; viewTest(); }
+  else if (h === 'test-schnell') { tab = 'test'; viewTestRun('schnell'); }
+  else if (h === 'test-general') { tab = 'test'; viewTestRun('general'); }
+  else if (h === 'spickzettel') { tab = 'spickzettel'; viewSpick(); }
+  else viewHome();
+  $$('.nav a').forEach(a => { const on = a.dataset.tab === tab; a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+}
+function boot() { main = document.getElementById('main'); load(); bindMute(); window.addEventListener('hashchange', route); route(); }
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+
+</script>
+</body>
+</html>

@@ -141,6 +141,14 @@
 
 # ---------- More fun: Learning Math ----------
 
+- title: Basis-Blitz
+  subtitle: "Math, grade 6 · decimal basics"
+  group: fun-math
+  link: learn-with-ai/apps/basis-blitz/
+  image: images/learn_basis_blitz.png
+  icon: fa-solid fa-bolt
+  description: A ten-minute refresher in seven quick rounds. Place value, decimal fractions, percent, comparing, and rounding, with counters, a number line, and a ball on a hill. In German.
+
 - title: Komma-Labor
   subtitle: "Math, grade 6 · fractions as decimals"
   group: fun-math
@@ -149,10 +157,13 @@
   icon: fa-solid fa-calculator
   description: What happens behind the decimal point? Find out why some divisions stop and others go on forever, race 60-second sprints against your own record, and check whether you are ready for the test. In German.
 
-- title: Coming soon
+- title: Größen-Labor
+  subtitle: "Math, grade 6 · quantities and units"
   group: fun-math
-  icon: fa-solid fa-square-root-variable
-  description: An interactive app on this topic is in the making.
+  link: learn-with-ai/apps/groessen-labor/
+  image: images/learn_groessen_labor.png
+  icon: fa-solid fa-ruler-combined
+  description: The digits stay, the decimal point moves. Find out why it jumps one, two, or three places when you convert lengths, weights, areas, and volumes, then practice until you no longer have to think about it. In German.
 
 # ---------- More fun: Learning tech skills ----------
 
