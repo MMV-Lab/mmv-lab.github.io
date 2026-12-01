@@ -19,71 +19,102 @@
 
 # ---------- Learn about AI ----------
 
-- title: Coming soon
+- title: Neutrophil lab
+  subtitle: Cell Fieldbook · Graduate research practicum
   group: ai
-  icon: fa-solid fa-brain
-  description: An interactive app on this topic is in the making.
+  link: learn-with-ai/apps/cell-fieldbook/neutrophil/
+  image: learn-with-ai/apps/cell-fieldbook/neutrophil/cover.jpg
+  description: Inspect real ComplexEye cell tracks, connect motility to immune biology, and design an imaging study that could predict a molecular phenotype in new donors.
 
-- title: Coming soon
+- title: "Split it right"
+  subtitle: Bench Primers · 10 minutes
   group: ai
-  icon: fa-solid fa-brain
-  description: An interactive app on this topic is in the making.
+  link: learn-with-ai/apps/primers/leakage/
+  image: images/learn_primer_leakage.png
+  description: A live simulation of the most common mistake in biomedical machine learning. Split image tiles at random and accuracy looks superb. Split by patient and the truth appears.
 
-- title: Coming soon
+- title: "Metric bench"
+  subtitle: Bench Primers · 10 minutes
   group: ai
-  icon: fa-solid fa-brain
-  description: An interactive app on this topic is in the making.
+  link: learn-with-ai/apps/primers/seg-metrics/
+  image: images/learn_primer_seg_metrics.png
+  description: Break a cell segmentation in five ways and watch which metric notices. Dice can stay at 1.00 while the cell count is badly off.
+
+- title: "What is a token?"
+  subtitle: Bench Primers · for biologists who use Claude · 12 minutes
+  group: ai
+  link: learn-with-ai/apps/primers/tokens/
+  image: images/learn_primer_tokens.png
+  description: Claude reads, remembers and bills in tokens. Cut text and sequences into tokens, see what 100 000 of them hold and cost, and find out why a long chat with an attached paper gets expensive.
 
 # ---------- Learn about Microscopy ----------
 
-- title: Coming soon
+- title: Smear detective
+  subtitle: Cell Fieldbook · 5 slides
   group: microscopy
-  icon: fa-solid fa-microscope
-  description: An interactive app on this topic is in the making.
+  link: learn-with-ai/apps/cell-fieldbook/smear/
+  image: learn-with-ai/apps/cell-fieldbook/images/cover-smear.jpg
+  description: Inspect ten human blood-smear images. Trace a nucleus, spot hidden boundaries, and decide how precisely you can label a cell.
 
-- title: Coming soon
+- title: "Which microscope?"
+  subtitle: Bench Primers · 10 minutes
   group: microscopy
-  icon: fa-solid fa-microscope
-  description: An interactive app on this topic is in the making.
+  link: learn-with-ai/apps/primers/scopes/
+  image: images/learn_primer_scopes.png
+  description: Nine kinds of light microscope, from brightfield to light-sheet and super-resolution. See where each one puts its light and what that means for the images your model gets.
 
-- title: Coming soon
+- title: "Fluorescence 101"
+  subtitle: Bench Primers · 10 minutes
   group: microscopy
-  icon: fa-solid fa-microscope
-  description: An interactive app on this topic is in the making.
+  link: learn-with-ai/apps/primers/fluorescence/
+  image: images/learn_primer_fluorescence.png
+  description: Excitation, emission, filters and bleed-through. Build four channels, read the mixing matrix, and find out why two markers can overlap for purely optical reasons.
 
 # ---------- Learn about Multi-omics ----------
 
-- title: Coming soon
+- title: Marker match
+  subtitle: Cell Fieldbook · 4 RNA puzzles
   group: multi-omics
-  icon: fa-solid fa-dna
-  description: An interactive app on this topic is in the making.
+  link: learn-with-ai/apps/cell-fieldbook/markers/
+  image: learn-with-ai/apps/cell-fieldbook/images/cover-markers.jpg
+  description: Compare mystery RNA profiles with reference cells. Find the measurement that separates two lookalike immune cell populations.
 
-- title: Coming soon
+- title: "Omics stack"
+  subtitle: Bench Primers · 10 minutes
   group: multi-omics
-  icon: fa-solid fa-dna
-  description: An interactive app on this topic is in the making.
+  link: learn-with-ai/apps/primers/omics/
+  image: images/learn_primer_omics.png
+  description: Genome, epigenome, transcriptome, proteome, metabolome. What each layer measures, how fast it changes, and what its data matrix looks like.
 
-- title: Coming soon
+- title: "Mass spec 101"
+  subtitle: Bench Primers · 12 minutes
   group: multi-omics
-  icon: fa-solid fa-dna
-  description: An interactive app on this topic is in the making.
+  link: learn-with-ai/apps/primers/mass-spec/
+  image: images/learn_primer_mass_spec.png
+  description: Mass-to-charge ratio, isotope patterns and resolving power, then a tissue section with a full spectrum behind every pixel.
 
 # ---------- Learn about Biology and Medicine ----------
 
-- title: Coming soon
+- title: Lineage explorer
+  subtitle: Cell Fieldbook · 4 routes
   group: bio-med
-  icon: fa-solid fa-heart-pulse
-  description: An interactive app on this topic is in the making.
+  link: learn-with-ai/apps/cell-fieldbook/lineage/
+  image: learn-with-ai/apps/cell-fieldbook/images/cover-lineage.jpg
+  description: Follow a blood stem cell to its descendants. Explore short cell profiles and trace four routes from a biological clue.
 
-- title: Coming soon
+- title: "Stain builder"
+  subtitle: Bench Primers · 12 minutes
   group: bio-med
-  icon: fa-solid fa-heart-pulse
-  description: An interactive app on this topic is in the making.
+  link: learn-with-ai/apps/primers/staining/
+  image: images/learn_primer_staining.png
+  description: Protein markers, primary and secondary antibodies, and controls. Design a three-colour staining panel, break it on purpose, and see what the microscope would show.
 
-- title: Coming soon
+- title: "CD decoder"
+  subtitle: Bench Primers · 10 minutes
   group: bio-med
-  icon: fa-solid fa-heart-pulse
-  description: An interactive app on this topic is in the making.
+  link: learn-with-ai/apps/primers/cd-markers/
+  image: images/learn_primer_cd_markers.png
+  description: CD3, CD4, CD8, CD19 and friends. Read immune-cell marker codes, isolate a population with as few gates as possible, and map protein names to gene names.
 
 # ---------- More fun: Learning Chinese ----------
 

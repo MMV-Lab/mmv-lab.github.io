@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Protein markers, primary and secondary antibodies, and the mistakes that put the wrong colour on the wrong cell.">
+<title>Stain builder · Bench Primers · MMV Lab</title>
+<link rel="stylesheet" href="../primer.css">
+<script src="../primer.js"></script>
+</head>
+<body class="bio">
+<main class="wrap" id="main">
+  <div class="intro">
+    <p class="kicker">Biology and medicine · 12 minutes</p>
+    <h1>Stain builder</h1>
+    <p class="dek">Most "ground truth" in bioimaging is an antibody that somebody chose, bought and trusted. Design a three-colour staining panel, break it on purpose, and see what the microscope would show.</p>
+  </div>
+
+  <section class="panel start">
+    <h2>Start here <small>what staining is for</small></h2>
+    <p>All cells of a body carry the same DNA, but each kind of cell makes its own set of proteins. So if you can show where one particular protein is, you can tell which cells are which, and what they are doing. The standard tool for that is the antibody.</p>
+    <dl class="terms">
+      <dt>Antibody</dt><dd>A Y-shaped protein from the immune system that sticks tightly to one specific target and ignores nearly everything else. Companies produce antibodies against thousands of proteins, usually by immunising an animal and harvesting what its immune system makes.</dd>
+      <dt>Fluorophore</dt><dd>A dye that glows in one colour when lit with another. An antibody carrying a fluorophore turns "this protein is here" into a spot of coloured light.</dd>
+      <dt>Staining</dt><dd>Soaking the sample in antibodies, washing away what did not stick, and imaging what is left. Each colour channel of the image then shows one protein.</dd>
+    </dl>
+    <p style="margin-top:10px">The catch: antibodies are biological reagents, not perfect detectors. They can stick to the wrong thing, fail to reach their target, or be confused with one another. The panel builder below lets you make each of those mistakes safely.</p>
+  </section>
+
+  <section class="panel">
+    <h2>1. The vocabulary</h2>
+    <div class="scroll"><table class="t">
+      <tr><th>Term</th><th>What it means</th></tr>
+      <tr><td><b>Marker</b></td><td>A protein whose presence is used as a stand-in for something else: a cell type (CD3 for T cells), a state (Ki-67 for cells in the division cycle) or a structure (cytokeratin for epithelium).</td></tr>
+      <tr><td><b>Primary antibody</b></td><td>Binds the marker. It is made in a host animal (mouse, rabbit, rat, goat), and that host species is printed on the tube for a reason.</td></tr>
+      <tr><td><b>Secondary antibody</b></td><td>Binds every antibody from one host species, for example "anti-rabbit", and carries the fluorophore. Several secondaries sit on one primary, which amplifies the signal.</td></tr>
+      <tr><td><b>Direct conjugate</b></td><td>A primary antibody with the fluorophore attached. No secondary needed, no species conflict, but less signal.</td></tr>
+      <tr><td><b>Fixation, permeabilisation</b></td><td>Fixation freezes the cell chemically. Antibodies are large and cannot cross an intact membrane, so targets inside the cell also need the membrane opened with a detergent.</td></tr>
+      <tr><td><b>Counterstain</b></td><td>A dye that shows general structure next to the specific markers. DAPI binds DNA and marks every nucleus.</td></tr>
+    </table></div>
+  </section>
+
+  <section class="panel">
+    <h2>2. Design a panel</h2>
+    <p>The sample: cells from a human tonsil, an immune organ in the throat, fixed whole on a slide. Four kinds of cell are in the mix: T cells and B cells (two kinds of white blood cell, some of the B cells dividing), macrophages (large cells that eat debris) and epithelial cells (the lining of the tonsil surface). DAPI already marks every nucleus in blue. Choose which three proteins to stain, and how.</p>
+    <div class="grid2">
+      <div>
+        <div class="stage"><canvas id="img" aria-label="Simulated fluorescence image of the stained cells"></canvas>
+          <p class="cap" id="legend"></p></div>
+      </div>
+      <div>
+        <div id="slots"></div>
+        <label class="tog"><input type="checkbox" id="perm" checked> <span>Permeabilise the cells before staining</span></label>
+        <div id="issues"></div>
+        <div class="chips"><button class="chip" id="break1">Break it: two mouse primaries</button><button class="chip" id="break2">Break it: skip permeabilisation</button><button class="chip" id="fix">Reset to a clean panel</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>3. Controls: how a wet lab debugs</h2>
+    <div class="scroll"><table class="t">
+      <tr><th>Control</th><th>What you leave out or swap</th><th>What it catches</th></tr>
+      <tr><td>Secondary only</td><td>No primary antibody</td><td>Secondary sticking to the tissue by itself, and autofluorescence</td></tr>
+      <tr><td>Isotype control</td><td>A primary of the same type that recognises nothing in the sample</td><td>Non-specific sticking of the primary, for example to Fc receptors on immune cells</td></tr>
+      <tr><td>Single stains</td><td>One antibody per sample</td><td>Bleed-through between channels</td></tr>
+      <tr><td>Biological controls</td><td>Tissue known to have, or to lack, the target (knockout is the gold standard)</td><td>An antibody that binds the wrong protein</td></tr>
+    </table></div>
+  </section>
+
+  <section class="panel">
+    <h2>4. And beyond</h2>
+    <ul>
+      <li><b>Immunohistochemistry (IHC):</b> the antibody carries an enzyme that deposits a brown precipitate (DAB), read in brightfield next to a blue haematoxylin counterstain. One or two markers per slide, permanent, and the standard in clinical pathology.</li>
+      <li><b>Immunofluorescence (IF):</b> what you built above. Three to five markers at once, limited by spectral overlap.</li>
+      <li><b>Highly multiplexed imaging:</b> stain, image, strip, repeat (cyclic IF), or tag antibodies with DNA barcodes (CODEX) or metal isotopes (imaging mass cytometry) to reach 40 or more markers on one section.</li>
+      <li><b>No antibody at all:</b> fluorescent proteins fused to the target by genetic engineering, RNA probes (FISH), and virtual staining, where a network predicts the stain from a label-free image.</li>
+    </ul>
+    <div class="note"><b>For your model:</b> a stain is a measurement with its own error model. Antibody clone, lot, dilution, fixation and exposure time all shift intensities, so "marker-positive" thresholds do not transfer between experiments. A marker is evidence for a cell type, not its definition.</div>
+  </section>
+
+  <section class="panel">
+    <h2>5. Check yourself</h2>
+    <div id="quiz"></div>
+  </section>
+
+  <details class="src"><summary>Notes and caveats</summary><div>
+    <p>The simulation is deliberately simple. Real protocols can combine two primaries from the same host by using isotype-specific secondaries (mouse IgG1 and IgG2a), sequential staining with blocking steps, or direct conjugates. In cut tissue sections many cells are already open, so permeabilisation matters most for whole cells. Marker biology is simplified: CD68 is mostly in lysosomes, Ki-67 is absent only from resting (G0) cells, and no marker is perfectly specific.</p>
+  </div></details>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

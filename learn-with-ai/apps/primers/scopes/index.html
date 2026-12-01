@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Nine kinds of light microscope, how each one lights the sample, and what that means for the images your model will see.">
+<title>Which microscope? · Bench Primers · MMV Lab</title>
+<link rel="stylesheet" href="../primer.css">
+<script src="../primer.js"></script>
+</head>
+<body class="micro">
+<main class="wrap" id="main">
+  <div class="intro">
+    <p class="kicker">Microscopy · 10 minutes</p>
+    <h1>Which microscope?</h1>
+    <p class="dek">Every light microscope answers the same two questions differently: which part of the sample gets light, and which of the returning light is kept. Those two choices decide the blur, the noise, and the artifacts your model will have to live with.</p>
+  </div>
+
+  <section class="panel start">
+    <h2>Start here <small>five terms, then play</small></h2>
+    <p>Cells are small (about a hundredth of a millimetre) and almost transparent. A microscope has to do two things: magnify, and create contrast so that there is something to see. Contrast comes from one of two sources.</p>
+    <dl class="terms">
+      <dt>Stains</dt><dd>Dyes that absorb light and colour the tissue. The classic pair is haematoxylin and eosin (H&amp;E): nuclei turn blue-purple, most other material pink. You look at the light that passes through.</dd>
+      <dt>Fluorescence</dt><dd>A fluorophore is a molecule that glows in one colour when lit with another. Attach it to one kind of molecule and only that molecule lights up, on a black background.</dd>
+      <dt>Objective, focal plane</dt><dd>The objective is the lens next to the sample. It is sharp for one thin layer only, the focal plane. Everything above and below is blurred.</dd>
+      <dt>Optical sectioning</dt><dd>Getting a clean image of one thin layer inside a thick sample without cutting it. Stack many such layers and you have a 3D image.</dd>
+      <dt>Light dose</dt><dd>Light is not free. It bleaches fluorophores (they stop glowing) and it harms living cells. Gentle microscopes use as little as possible.</dd>
+    </dl>
+  </section>
+
+  <section class="panel">
+    <h2>1. Pick an instrument and watch where the light goes</h2>
+    <div class="chips" id="modes" role="group" aria-label="Microscope type"></div>
+    <div class="grid2">
+      <div class="stage"><svg id="scheme" viewBox="0 0 400 270" role="img" aria-label="Schematic of illumination and detection"></svg>
+        <p class="cap">Side view. Green: fluorophores that end up in the image. Haze: lit but out of focus. Orange ring: lit, then thrown away. Grey: never lit.</p></div>
+      <div>
+        <h3 id="m-name"></h3>
+        <p id="m-how"></p>
+        <div class="bars" id="m-bars"></div>
+        <p class="small">Rough relative ratings. Real instruments vary a lot with the objective, the camera and the sample.</p>
+        <div class="note"><b>For your model:</b> <span id="m-ml"></span></div>
+        <p class="small" id="m-use"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>2. How small can it see?</h2>
+    <p>Diffraction blurs every point of light into a small spot, the point spread function. Two points closer than that spot merge into one. The limit depends on the wavelength and on the numerical aperture (NA) of the objective, a measure of how wide a cone of light it collects.</p>
+    <div class="grid2 even">
+      <div>
+        <div class="ctrl"><label for="lam">Emission wavelength</label><input id="lam" type="range" min="420" max="700" step="5" value="520"><output id="lam-o"></output></div>
+        <div class="ctrl"><label for="na">Numerical aperture</label><input id="na" type="range" min="0.1" max="1.45" step="0.05" value="0.8"><output id="na-o"></output></div>
+        <div class="ctrl"><label for="imm">Immersion medium</label><select id="imm"><option value="1">Air (n = 1.00)</option><option value="1.33">Water (n = 1.33)</option><option value="1.515" selected>Oil (n = 1.515)</option></select><span></span></div>
+        <p class="small" id="na-warn"></p>
+      </div>
+      <div>
+        <div class="readout">
+          <div class="stat"><b id="r-lat"></b><span>lateral resolution, 0.61 λ / NA</span></div>
+          <div class="stat"><b id="r-ax"></b><span>axial resolution, about 2 λ n / NA²</span></div>
+          <div class="stat"><b id="r-px"></b><span>largest useful pixel size (Nyquist)</span></div>
+        </div>
+        <p class="small">Depth is always blurrier than width, so 3D voxels are rarely isotropic. A model trained on xy slices will see a different texture in xz.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>3. Match the experiment to the instrument</h2>
+    <div id="quiz"></div>
+  </section>
+
+  <details class="src"><summary>Notes and caveats</summary><div>
+    <p>The schematic is a cartoon: real illumination profiles are smooth, and scattering in tissue broadens all of them. Super-resolution covers several unrelated techniques (SIM, STED, single-molecule localization) with very different speed and light cost. The resolution formulas are the textbook Rayleigh approximations for an ideal widefield system.</p>
+    <p>Good starting points for more depth: the free iBiology microscopy course, and the Nikon MicroscopyU and Zeiss Campus tutorials.</p>
+  </div></details>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

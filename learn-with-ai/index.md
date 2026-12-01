@@ -11,6 +11,8 @@ nav:
 
 A concept that used to take a textbook chapter and a patient teacher can now become a small interactive page: move a slider, press play, watch what happens, and build the intuition yourself. This page collects the web apps we have created together with AI to explain ideas in AI, microscopy, multi-omics, biology, and medicine, plus a few made purely for fun. Every app runs directly in your browser, with nothing to install and no account needed. Pick a topic and start exploring. And if you spot a mistake or have an idea for a new app, [let us know]({{ "/contact/" | relative_url }}).
 
+**Start with the Cell Fieldbook.** [Inspect a real blood smear]({{ "/learn-with-ai/apps/cell-fieldbook/smear/" | relative_url }}), [trace an immune cell’s family]({{ "/learn-with-ai/apps/cell-fieldbook/lineage/" | relative_url }}), or [match a mystery RNA profile]({{ "/learn-with-ai/apps/cell-fieldbook/markers/" | relative_url }}). Each activity takes a few minutes. For a deeper research challenge, [work through the Neutrophil lab]({{ "/learn-with-ai/apps/cell-fieldbook/neutrophil/" | relative_url }}).
+
 <div class="lw-jump">
   <a href="#ai"><i class="fa-solid fa-brain"></i> AI</a>
   <a href="#microscopy"><i class="fa-solid fa-microscope"></i> Microscopy</a>

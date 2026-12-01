@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="What a token is, why a DNA sequence costs more than a sentence, and what you actually get when you pay for 100 000 tokens of Claude.">
+<title>What is a token? · Bench Primers · MMV Lab</title>
+<link rel="stylesheet" href="../primer.css">
+<script src="../primer.js"></script>
+<style>
+#text{width:100%;min-height:96px;border:1px solid #c5c9cf;border-radius:10px;padding:10px 12px;font:.95rem/1.5 var(--mono);resize:vertical;background:#fff}
+#pieces{display:flex;flex-wrap:wrap;gap:3px 0;margin:12px 0;font:.95rem/1.9 var(--mono);word-break:break-all}
+#pieces span{padding:2px 1px;border-radius:4px;white-space:pre-wrap}
+#pieces span:nth-child(4n+1){background:#f8ecd6}
+#pieces span:nth-child(4n+2){background:#dff1f1}
+#pieces span:nth-child(4n+3){background:#e4e7fa}
+#pieces span:nth-child(4n){background:#f8e3e9}
+.num{display:grid;grid-template-columns:minmax(150px,1fr) 120px;gap:6px 12px;align-items:center;margin:7px 0;font-size:.95rem}
+.num input,.num select{width:100%;border:1px solid #c5c9cf;border-radius:8px;padding:5px 8px;background:#fff;font-family:var(--mono);font-size:.9rem}
+pre{background:var(--dark);color:#f3ead9;border-radius:10px;padding:14px 16px;overflow-x:auto;font:.86rem/1.5 var(--mono);margin:12px 0}
+td.r,th.r{text-align:right;font-family:var(--mono)}
+</style>
+</head>
+<body class="ai">
+<main class="wrap" id="main">
+  <div class="intro">
+    <p class="kicker">AI · for biologists who use Claude · 12 minutes</p>
+    <h1>What is a token?</h1>
+    <p class="dek">Claude does not read letters or words. It reads tokens, and tokens are also the unit on the bill, the unit of its memory, and the unit of its usage limits. Here is what one is, and what 100 000 of them get you.</p>
+  </div>
+
+  <section class="panel start">
+    <h2>Start here <small>the idea in bench terms</small></h2>
+    <p>Before Claude sees your text, a program called a tokenizer cuts it into pieces taken from a large, fixed dictionary of text fragments. Frequent words are one piece. Rare words are assembled from several smaller pieces. Each piece is a <b>token</b>, and from then on the model works with tokens only.</p>
+    <p style="margin-top:10px">A useful picture: a restriction digest with a very large set of enzymes, chosen so that ordinary language falls into long fragments and unusual strings fall into short ones. English prose is ordinary. A gene accession number, a DNA sequence or a column of p-values is not.</p>
+    <dl class="terms">
+      <dt>Input tokens</dt><dd>Everything Claude reads for one reply: your message, the instructions, attached files, and the whole conversation so far.</dd>
+      <dt>Output tokens</dt><dd>Everything Claude writes, including reasoning it does before answering. Output costs five times as much as input.</dd>
+      <dt>Context window</dt><dd>The most tokens Claude can hold in view at once, input and output together. Think of it as bench space. Current models have room for a million tokens.</dd>
+      <dt>API</dt><dd>The way to call Claude from a script or a program instead of the chat window. API use is billed per token.</dd>
+    </dl>
+  </section>
+
+  <section class="panel">
+    <h2>1. Cut some text into tokens</h2>
+    <p>Type or paste anything, or pick an example. Compare an English sentence with a sequence.</p>
+    <div class="chips" id="presets" role="group" aria-label="Example texts"></div>
+    <textarea id="text" aria-label="Text to cut into tokens" spellcheck="false"></textarea>
+    <div id="pieces" aria-label="Text cut into token-like pieces"></div>
+    <div class="readout">
+      <div class="stat"><b id="t-chars"></b><span>characters</span></div>
+      <div class="stat"><b id="t-tok"></b><span>tokens, roughly</span></div>
+      <div class="stat"><b id="t-ratio"></b><span>characters per token</span></div>
+      <div class="stat"><b id="t-fit"></b><span>characters of text like this in 100 000 tokens</span></div>
+    </div>
+    <div class="note"><b>This is a sketch, not Claude's tokenizer.</b> The cuts follow simple rules that imitate how real tokenizers behave: common words stay whole, long and rare words split, sequences and numbers shatter. Real counts differ, and they differ between models. For a real number, use the free token counter in section 6.</div>
+  </section>
+
+  <section class="panel">
+    <h2>2. What do 100 000 tokens hold, and what do they cost?</h2>
+    <div class="ctrl"><label for="amt">Number of tokens</label><input id="amt" type="range" min="3" max="6" step="0.01" value="5"><output id="amt-o"></output></div>
+    <div class="grid2 even">
+      <div>
+        <h3>As text</h3>
+        <div class="readout">
+          <div class="stat"><b id="e-words"></b><span>English words, roughly</span></div>
+          <div class="stat"><b id="e-pages"></b><span>pages of plain text</span></div>
+          <div class="stat"><b id="e-papers"></b><span>research papers, text only</span></div>
+          <div class="stat"><b id="e-img"></b><span>full-size images</span></div>
+        </div>
+        <p class="small">Assumes about 2.7 characters per token for English on current Claude models, 6 characters per word including the space, 500 words per page and 7 500 words per paper. Other languages, code, tables and sequences need more tokens for the same length.</p>
+      </div>
+      <div>
+        <h3>As money (API list prices, US dollars)</h3>
+        <div class="scroll"><table class="t" id="cost"></table></div>
+        <p class="small">Prices per million tokens as listed on 1 December 2026. They change, so check the pricing page before you budget.</p>
+      </div>
+    </div>
+    <div class="note"><b>So "100 000 tokens" is not one price.</b> It is about a cent if a small model reads them and about four dollars if the largest model writes them. Which model, and whether the tokens go in or come out, matters far more than the count.</div>
+  </section>
+
+  <section class="panel">
+    <h2>3. Why a long chat gets expensive</h2>
+    <p>Claude has no memory between messages. Every time you send a message, the whole conversation so far is sent again, together with any file you attached at the start. You type one new question. Claude re-reads everything.</p>
+    <div class="grid2">
+      <div>
+        <canvas id="chat" class="light" aria-label="Input tokens per turn of a conversation"></canvas>
+        <p class="small">One bar per message you send. Dark: material Claude has already read in earlier turns and reads again. Light: what is new in this turn.</p>
+      </div>
+      <div>
+        <div class="num"><label for="c-model">Model</label><select id="c-model"></select></div>
+        <div class="num"><label for="c-doc">Attached paper (tokens)</label><input id="c-doc" type="number" min="0" step="1000" value="30000"></div>
+        <div class="num"><label for="c-q">Your question (tokens)</label><input id="c-q" type="number" min="1" step="10" value="150"></div>
+        <div class="num"><label for="c-a">Claude's answer (tokens)</label><input id="c-a" type="number" min="1" step="50" value="600"></div>
+        <div class="ctrl"><label for="c-n">Messages you send</label><input id="c-n" type="range" min="1" max="40" step="1" value="15"><output id="c-n-o"></output></div>
+        <label class="tog"><input type="checkbox" id="c-cache"> <span>Prompt caching on (API feature: material read again within a few minutes is billed at a small fraction of the price)</span></label>
+        <div class="readout">
+          <div class="stat"><b id="c-typed"></b><span>tokens you typed</span></div>
+          <div class="stat warn"><b id="c-in"></b><span>input tokens billed</span></div>
+          <div class="stat"><b id="c-out"></b><span>output tokens billed</span></div>
+          <div class="stat"><b id="c-cost"></b><span>total cost</span></div>
+        </div>
+        <p class="small" id="c-note"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>4. What counts as a token</h2>
+    <div class="scroll"><table class="t">
+      <tr><th>Item</th><th>Counted as</th><th>Good to know</th></tr>
+      <tr><td>Your message</td><td>Input</td><td>Usually the smallest item on the bill.</td></tr>
+      <tr><td>Instructions (system prompt, project instructions)</td><td>Input, on every turn</td><td>A two-page instruction block is read again with each message.</td></tr>
+      <tr><td>Earlier turns of the conversation</td><td>Input, on every turn</td><td>The reason long chats cost more per message than short ones.</td></tr>
+      <tr><td>Attached text, pasted tables, FASTA files</td><td>Input, on every turn</td><td>A 500 kB research paper is in the region of 125 000 tokens.</td></tr>
+      <tr><td>Images</td><td>Input</td><td>Priced by size, not by content: one token per 28 × 28 pixel patch. Large images are shrunk first. Try it below.</td></tr>
+      <tr><td>PDF pages</td><td>Input</td><td>Each page counts twice: as its text, and as an image of the page (at most 1 568 tokens).</td></tr>
+      <tr><td>Tools and web search</td><td>Input</td><td>Tool descriptions and everything a tool returns are read by Claude. On the API, web search also costs $10 per 1 000 searches.</td></tr>
+      <tr><td>Thinking</td><td>Output</td><td>Reasoning before the answer is billed as output, even when the reasoning text is not shown to you.</td></tr>
+      <tr><td>Claude's answer</td><td>Output</td><td>Five times the input price. A single reply can run to 128 000 tokens.</td></tr>
+    </table></div>
+    <h3 style="margin-top:18px">How many tokens is my micrograph?</h3>
+    <div class="grid2 even">
+      <div>
+        <div class="num"><label for="i-w">Width (pixels)</label><input id="i-w" type="number" min="28" step="1" value="2048"></div>
+        <div class="num"><label for="i-h">Height (pixels)</label><input id="i-h" type="number" min="28" step="1" value="2048"></div>
+        <div class="num"><label for="i-tier">Model resolution</label><select id="i-tier"><option value="2576,4784">High (up to 2 576 px)</option><option value="1568,1568">Standard (up to 1 568 px)</option></select></div>
+      </div>
+      <div>
+        <div class="readout">
+          <div class="stat"><b id="i-tok"></b><span>tokens for this image</span></div>
+          <div class="stat" id="i-seen-box"><b id="i-seen"></b><span>size Claude actually sees</span></div>
+        </div>
+        <p class="small" id="i-note"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>5. Subscription or API: two ways to pay for the same tokens</h2>
+    <div class="scroll"><table class="t">
+      <tr><th></th><th>Claude apps (chat, desktop, Claude Code on a plan)</th><th>Claude API</th></tr>
+      <tr><td><b>You pay</b></td><td>A flat monthly fee</td><td>Per token, from prepaid credits. There is no free tier, and the smallest purchase is $5.</td></tr>
+      <tr><td><b>The limit</b></td><td>A usage allowance that refills: a five-hour window that starts with your first message, plus a weekly limit</td><td>Your budget, and rate limits per minute</td></tr>
+      <tr><td><b>What uses it up</b></td><td colspan="2">The same things in both: long conversations, large attachments, tools and connected apps, more thinking, and larger models.</td></tr>
+      <tr><td><b>Where to look</b></td><td>Settings, then Usage</td><td>The usage page of the Claude Console, and the <span class="mono">usage</span> block in every API response</td></tr>
+    </table></div>
+    <p style="margin-top:10px">On a subscription nobody shows you a token count, but the allowance is drained by the same mechanics as in section 3. If you hit a limit halfway through the afternoon, a very long chat with a large file attached is the usual reason.</p>
+  </section>
+
+  <section class="panel">
+    <h2>6. Plan a job before you run it</h2>
+    <div class="grid2 even">
+      <div>
+        <div class="chips" id="jobs" role="group" aria-label="Example jobs"></div>
+        <div class="num"><label for="j-model">Model</label><select id="j-model"></select></div>
+        <div class="num"><label for="j-in">Input tokens per call</label><input id="j-in" type="number" min="0" step="100"></div>
+        <div class="num"><label for="j-out">Output tokens per call</label><input id="j-out" type="number" min="0" step="50"></div>
+        <div class="num"><label for="j-n">Number of calls</label><input id="j-n" type="number" min="1" step="1"></div>
+        <label class="tog"><input type="checkbox" id="j-batch"> <span>Batch API: you collect the results later instead of waiting for each reply, at half price</span></label>
+      </div>
+      <div>
+        <div class="readout">
+          <div class="stat"><b id="j-tin"></b><span>input tokens in total</span></div>
+          <div class="stat"><b id="j-tout"></b><span>output tokens in total</span></div>
+          <div class="stat ok"><b id="j-cost"></b><span>estimated cost</span></div>
+        </div>
+        <p class="small" id="j-note"></p>
+        <p>Do not guess the input size. Counting is free and takes three lines:</p>
+<pre>import anthropic
+
+client = anthropic.Anthropic()
+n = client.messages.count_tokens(
+    model="claude-opus-5-5",
+    messages=[{"role": "user", "content": open("abstract.txt").read()}],
+)
+print(n.input_tokens)</pre>
+        <p class="small">The count is an estimate and depends on the model, so count with the model you plan to use.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>7. Seven habits that save tokens</h2>
+    <ul>
+      <li><b>New topic, new chat.</b> Yesterday's 40 messages about figure legends are re-read every time you ask about statistics.</li>
+      <li><b>Do not paste raw data into the chat.</b> A FASTA file or a 50 000-row table costs a great many tokens, and long raw data is not what a language model reads best. Let Claude write and run code on the file, or paste a small sample and the column names.</li>
+      <li><b>Crop and downscale images.</b> A micrograph larger than the model's limit is shrunk before Claude sees it, so fine detail is lost and you still pay the maximum. Send the region that matters.</li>
+      <li><b>Ask for the length you need.</b> Output is the expensive side. "Answer in five bullet points" is a cost control.</li>
+      <li><b>Match the model to the task.</b> Pulling gene names out of 10 000 abstracts does not need the largest model. Between the smallest and the largest, the price differs by a factor of 80.</li>
+      <li><b>Batch what can wait.</b> Overnight jobs on the API cost half.</li>
+      <li><b>Cache what repeats.</b> If every call starts with the same protocol or the same paper, prompt caching makes the repeated part far cheaper.</li>
+    </ul>
+  </section>
+
+  <section class="panel">
+    <h2>8. Check yourself</h2>
+    <div id="quiz"></div>
+  </section>
+
+  <details class="src" open><summary>Sources, date and caveats</summary><div>
+    <p>Facts and prices were taken from Anthropic's public documentation on 1 December 2026: <a href="https://platform.claude.com/docs/en/about-claude/pricing">pricing</a>, <a href="https://platform.claude.com/docs/en/about-claude/glossary">glossary (tokens)</a>, <a href="https://platform.claude.com/docs/en/build-with-claude/token-counting">token counting</a>, <a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">context windows</a>, <a href="https://platform.claude.com/docs/en/build-with-claude/vision">vision (image tokens)</a>, <a href="https://platform.claude.com/docs/en/build-with-claude/pdf-support">PDF support</a>, and the help article <a href="https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work">How do usage and length limits work?</a></p>
+    <p>The documentation states that current Claude models produce about 30 % more tokens for the same text than earlier models, on which a token was about 3.5 English characters. The figure of 2.7 characters per token used here is derived from that, and is an average for English only. The token cutter in section 1 is an illustration with invented rules. The chat simulation ignores thinking and tools, and treats caching in a simplified way (a 5-minute cache, written at 1.25 times and read at a model-specific fraction of the input price). Prices are list prices in US dollars for the Claude API. Plans, limits and prices change often.</p>
+    <p>This page is an independent teaching aid from the MMV Lab and is not an Anthropic publication.</p>
+  </div></details>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

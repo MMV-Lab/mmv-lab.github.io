@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Genome, epigenome, transcriptome, proteome, metabolome: what each layer measures, how fast it changes, and what its data matrix looks like.">
+<title>Omics stack · Bench Primers · MMV Lab</title>
+<link rel="stylesheet" href="../primer.css">
+<script src="../primer.js"></script>
+<style>
+.stack{display:grid;gap:6px}
+.layer{display:grid;grid-template-columns:1fr auto;gap:2px 12px;text-align:left;border:1px solid var(--line);border-radius:10px;background:#fff;padding:10px 14px}
+.layer b{font:700 1.08rem var(--display)}
+.layer span{font-size:.85rem;color:var(--muted)}
+.layer em{font:normal .76rem var(--mono);color:var(--muted);grid-row:span 2;align-self:center}
+.layer[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.layer[aria-pressed=true] span,.layer[aria-pressed=true] em{color:#fff;opacity:.9}
+.arrow{text-align:center;color:var(--muted);font-size:.8rem;line-height:1}
+dl.facts{display:grid;grid-template-columns:auto 1fr;gap:5px 14px;margin:10px 0;font-size:.95rem}
+dl.facts dt{font:600 .74rem/1.9 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+dl.facts dd{margin:0}
+</style>
+</head>
+<body class="omics">
+<main class="wrap" id="main">
+  <div class="intro">
+    <p class="kicker">Multi-omics · 10 minutes</p>
+    <h1>Omics stack</h1>
+    <p class="dek">"Omics" means measuring all molecules of one kind at once. There are several kinds, stacked from the DNA blueprint to the chemistry that is happening right now. Each layer answers a different question and produces a differently shaped dataset.</p>
+  </div>
+
+  <section class="panel start">
+    <h2>Start here <small>biology in four sentences</small></h2>
+    <p><b>DNA</b> is the stored instruction set, the same in nearly every cell of a person. A <b>gene</b> is one instruction, and when the cell needs it, the gene is copied into a short-lived message made of <b>RNA</b>. The message is translated into a <b>protein</b>, and proteins do the actual work: they build structures, carry signals, and act as enzymes. Enzymes convert small molecules such as sugars and fats into each other, and those small molecules are called <b>metabolites</b>.</p>
+    <p style="margin-top:10px">An "-omics" experiment measures all molecules of one of these kinds at once, in one sample. Two instrument families do nearly all of the measuring: <b>sequencers</b>, which read DNA and RNA letter by letter, and <b>mass spectrometers</b>, which weigh proteins and metabolites.</p>
+  </section>
+
+  <section class="panel">
+    <h2>1. Walk down the stack</h2>
+    <div class="grid2">
+      <div>
+        <div class="stack" id="stack"></div>
+        <p class="small" style="margin-top:10px">The arrows are loose. More RNA does not reliably mean more protein, and metabolite levels depend on enzyme activity, diet and the neighbouring cells.</p>
+      </div>
+      <div>
+        <h3 id="l-name"></h3>
+        <p id="l-what"></p>
+        <dl class="facts" id="l-facts"></dl>
+        <div class="chips" id="modes" role="group" aria-label="Resolution"></div>
+        <canvas id="mat" class="light" aria-label="Sketch of the data matrix for this layer"></canvas>
+        <p class="small" id="l-mat"></p>
+        <div class="note"><b>For your model:</b> <span id="l-ml"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>2. Bulk, single-cell, spatial</h2>
+    <div class="scroll"><table class="t">
+      <tr><th>Resolution</th><th>What you get</th><th>What you lose</th></tr>
+      <tr><td><b>Bulk</b></td><td>One profile per sample, deep and comparatively cheap. Thousands of patients are feasible.</td><td>Cell identity. A change can mean that cells changed, or that the mix of cell types changed.</td></tr>
+      <tr><td><b>Single-cell</b></td><td>One profile per cell, tens of thousands of cells per sample.</td><td>Depth (most entries are zero), position in the tissue, and usually the number of donors.</td></tr>
+      <tr><td><b>Spatial</b></td><td>Profiles with coordinates, as spots, cells or pixels on a tissue section. This is where omics meets microscopy.</td><td>Either resolution, or the number of molecules measured, or throughput. Pick two.</td></tr>
+    </table></div>
+  </section>
+
+  <section class="panel">
+    <h2>3. Putting layers together</h2>
+    <ul>
+      <li><b>Matched or not?</b> If two layers were measured on the same cells or the same section, integration is a paired problem. If they come from different samples of the same tissue, you are aligning distributions, and the result is a hypothesis.</li>
+      <li><b>Different noise per layer.</b> Sequencing gives counts. Mass spectrometry gives intensities with missing values that are not random: low-abundance molecules drop out first.</li>
+      <li><b>Far more features than samples.</b> Twenty thousand genes, forty patients. Regularise hard, and validate on new donors.</li>
+      <li><b>Batch effects exist in every layer</b> and are different in each. Processing day, instrument and operator can explain more variance than disease.</li>
+    </ul>
+  </section>
+
+  <section class="panel">
+    <h2>4. Which layer answers the question?</h2>
+    <div id="quiz"></div>
+  </section>
+
+  <details class="src"><summary>Notes and caveats</summary><div>
+    <p>Numbers are orders of magnitude for human samples and move with every technology generation. The matrix sketches are random patterns that illustrate typical density and shape; they are not real data. Other layers exist and are left out here, among them the microbiome, glycome and lipidome (treated as part of metabolomics).</p>
+  </div></details>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
