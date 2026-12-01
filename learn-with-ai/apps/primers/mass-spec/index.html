@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Mass-to-charge ratio, isotope patterns, resolving power, and how a mass spectrometer turns a tissue section into an image with a spectrum in every pixel.">
+<title>Mass spec 101 · Bench Primers · MMV Lab</title>
+<link rel="stylesheet" href="../primer.css">
+<script src="../primer.js"></script>
+</head>
+<body class="omics">
+<main class="wrap" id="main">
+  <div class="intro">
+    <p class="kicker">Multi-omics · 12 minutes</p>
+    <h1>Mass spec 101</h1>
+    <p class="dek">Proteomics, metabolomics and lipidomics all run on one instrument: the mass spectrometer. It weighs molecules. More exactly, it gives them an electric charge, sorts them by mass divided by charge, and counts them.</p>
+  </div>
+
+  <section class="panel start">
+    <h2>Start here <small>four terms</small></h2>
+    <dl class="terms">
+      <dt>Dalton (Da)</dt><dd>The unit of molecular mass. One hydrogen atom weighs about 1 Da, a water molecule 18 Da, a typical lipid around 800 Da, a whole protein tens of thousands.</dd>
+      <dt>Peptide</dt><dd>A short piece of a protein. Whole proteins are too large and too varied to measure well, so they are first cut into peptides of roughly 800 to 3 000 Da with an enzyme.</dd>
+      <dt>Lipid, metabolite</dt><dd>Lipids are fat-like molecules that make up cell membranes. Metabolites are the small molecules of the cell's chemistry, such as sugars and amino acids.</dd>
+      <dt>Isotope</dt><dd>A heavier version of the same atom. Most carbon weighs 12 Da, but about one carbon atom in a hundred weighs 13.</dd>
+    </dl>
+    <p style="margin-top:10px">Why weigh molecules at all? Because mass is a fingerprint that needs no label. Measure a mass precisely enough and only a handful of molecules can have it.</p>
+  </section>
+
+  <section class="panel">
+    <h2>1. Three steps</h2>
+    <ul>
+      <li><b>Ionise.</b> Neutral molecules cannot be steered, so each one gets a charge, typically by picking up one or more protons. Electrospray (ESI) produces several charges per peptide. MALDI, used for imaging, mostly produces one.</li>
+      <li><b>Separate.</b> An analyser (time-of-flight, Orbitrap, quadrupole) sorts the ions by their mass-to-charge ratio, written <span class="mono">m/z</span>.</li>
+      <li><b>Detect.</b> The result is a spectrum: intensity against m/z. A molecule is never one peak. It is a small group of peaks, and the pattern carries information.</li>
+    </ul>
+  </section>
+
+  <section class="panel">
+    <h2>2. One molecule, several peaks</h2>
+    <p>About 1.1 % of carbon atoms are the heavier isotope carbon-13. A molecule with many carbons therefore comes in versions that are one, two or three neutrons heavier. With charge <span class="mono">z</span>, neighbouring isotope peaks sit <span class="mono">1/z</span> apart on the m/z axis.</p>
+    <div class="grid2">
+      <canvas id="spec" class="light" aria-label="Simulated isotope pattern"></canvas>
+      <div>
+        <div class="ctrl"><label for="mass">Neutral mass</label><input id="mass" type="range" min="400" max="4000" step="10" value="1500"><output id="mass-o"></output></div>
+        <div class="ctrl"><label for="z">Charge z</label><input id="z" type="range" min="1" max="4" step="1" value="2"><output id="z-o"></output></div>
+        <div class="ctrl"><label for="res">Resolving power</label><input id="res" type="range" min="3" max="5" step="0.05" value="4.3"><output id="res-o"></output></div>
+        <div class="readout">
+          <div class="stat"><b id="r-mz"></b><span>first peak, (M + z × 1.00728) / z</span></div>
+          <div class="stat"><b id="r-sp"></b><span>spacing between isotope peaks</span></div>
+          <div class="stat"><b id="r-fw"></b><span>peak width at this resolving power</span></div>
+        </div>
+        <p class="small">Turn the resolving power down until the peaks of a 4+ ion merge. From then on the charge, and with it the mass, can no longer be read off.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>3. Mystery ion</h2>
+    <p>Read the peak spacing, name the charge, and you have the mass of the molecule.</p>
+    <div class="grid2">
+      <canvas id="myst" class="light" aria-label="Isotope pattern of an unknown ion"></canvas>
+      <div>
+        <p><b>What is the charge of this ion?</b></p>
+        <div class="chips" id="guess"><button class="chip" data-z="1">1+</button><button class="chip" data-z="2">2+</button><button class="chip" data-z="3">3+</button><button class="chip" data-z="4">4+</button></div>
+        <p class="fb" id="myst-fb" role="status"></p>
+        <button class="secondary" id="again">New mystery ion</button>
+        <p class="score" id="myst-score" style="margin-top:10px"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>4. A spectrum in every pixel</h2>
+    <p>In mass spectrometry imaging a laser steps across a tissue section and records one spectrum per position. Picking one m/z value and plotting its intensity at every position gives an ion image: a molecular map with no antibody and no label.</p>
+    <div class="grid2">
+      <div class="stage"><canvas id="msi" aria-label="Ion image of a simulated tissue section"></canvas>
+        <p class="cap" id="msi-cap"></p></div>
+      <div>
+        <div class="chips" id="ions" role="group" aria-label="Ion to display"></div>
+        <canvas id="pix" class="light" aria-label="Spectrum of the selected pixel"></canvas>
+        <p class="small">Click any pixel of the section to see its spectrum. The data cube is x × y × m/z: here 48 × 32 pixels and three peaks, in real experiments a million pixels and tens of thousands of m/z bins.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>5. Why this matters for your model</h2>
+    <ul>
+      <li><b>A spectrum is a sparse list,</b> not an image row: pairs of (m/z, intensity) at irregular positions. Binning it onto a grid is a modelling decision that trades resolution for convenience.</li>
+      <li><b>Mass accuracy is relative.</b> It is quoted in parts per million: 5 ppm at m/z 1000 is 0.005. Matching tolerances should scale with m/z.</li>
+      <li><b>Intensity is not concentration.</b> Molecules ionise with very different efficiency, and neighbours compete for charge (ion suppression). Compare one molecule across samples, never two molecules within a sample.</li>
+      <li><b>A peak is not an identity.</b> Different molecules can share a mass. Identification needs fragment spectra (MS/MS) or a second dimension such as retention time, and comes with a false discovery rate.</li>
+      <li><b>Pairing with microscopy needs registration.</b> The ion image and the stained image of the same section differ in resolution by an order of magnitude or more.</li>
+    </ul>
+  </section>
+
+  <section class="panel">
+    <h2>6. Check yourself</h2>
+    <div id="quiz"></div>
+  </section>
+
+  <details class="src"><summary>Notes and caveats</summary><div>
+    <p>Isotope patterns are approximated with a Poisson distribution whose mean grows with mass (about 0.58 extra neutrons per 1 000 Da, close to an average peptide). Peak positions use the proton mass 1.00728 Da and an isotope spacing of 1.00335 Da. The tissue section and its three ions are invented for illustration.</p>
+  </div></details>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

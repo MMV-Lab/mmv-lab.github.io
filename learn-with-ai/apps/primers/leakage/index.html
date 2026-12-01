@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A live simulation of the most common mistake in biomedical machine learning: splitting images at random when they come from the same patients.">
+<title>Split it right · Bench Primers · MMV Lab</title>
+<link rel="stylesheet" href="../primer.css">
+<script src="../primer.js"></script>
+</head>
+<body class="ai">
+<main class="wrap" id="main">
+  <div class="intro">
+    <p class="kicker">AI · 10 minutes</p>
+    <h1>Split it right</h1>
+    <p class="dek">Biomedical data come in groups: many image tiles per slide, many slides per patient, many patients per hospital. Split them at random and your test set is full of near-duplicates of the training set. This simulation shows how large the illusion can get.</p>
+  </div>
+
+  <section class="panel start">
+    <h2>Start here <small>for readers new to machine learning</small></h2>
+    <dl class="terms">
+      <dt>Slide, tile</dt><dd>A tissue sample on glass is scanned into one enormous image, far too large for a model. It is cut into thousands of small square tiles, and the model looks at one tile at a time.</dd>
+      <dt>Training and test set</dt><dd>A model learns from one part of the data (training) and is then scored on a part it has never seen (test). The test score is the only evidence that it will work on new cases, so the test data must be truly new.</dd>
+      <dt>Accuracy</dt><dd>The share of test examples the model gets right. With two equally common classes, 50 % is a coin flip.</dd>
+      <dt>Nearest-neighbour classifier</dt><dd>The simplest model there is: for a new example, find the most similar training example and copy its label.</dd>
+    </dl>
+  </section>
+
+  <section class="panel">
+    <h2>1. Run the experiment</h2>
+    <p>Each simulated patient contributes several image tiles. Every tile carries a personal signature of its patient (staining, scanner, anatomy) and, for diseased patients, a disease signal. A nearest-neighbour classifier predicts disease from a tile.</p>
+    <div class="grid2">
+      <div>
+        <canvas id="scat" class="light" aria-label="Scatter plot of tiles, coloured by patient"></canvas>
+        <p class="small">Two of twelve feature dimensions. One colour per patient. Filled: diseased. Hollow: healthy. The disease signal acts along the horizontal axis.</p>
+      </div>
+      <div>
+        <div class="ctrl"><label for="a">Patient signature</label><input id="a" type="range" min="0" max="3" step="0.1" value="2"><output id="a-o"></output></div>
+        <div class="ctrl"><label for="b">Disease signal</label><input id="b" type="range" min="0" max="3" step="0.1" value="0.5"><output id="b-o"></output></div>
+        <div class="ctrl"><label for="p">Patients</label><input id="p" type="range" min="10" max="40" step="2" value="20"><output id="p-o"></output></div>
+        <div class="ctrl"><label for="t">Tiles per patient</label><input id="t" type="range" min="2" max="40" step="1" value="20"><output id="t-o"></output></div>
+        <div class="chips">
+          <button class="chip" data-preset="0,2">No disease signal at all</button>
+          <button class="chip" data-preset="3,0">No patient signature</button>
+          <button class="chip" data-preset="0.5,2">Typical: weak signal, strong signature</button>
+        </div>
+        <div class="readout">
+          <div class="stat" id="s-tile"><b></b><span>test accuracy, random split of tiles</span></div>
+          <div class="stat" id="s-pat"><b></b><span>test accuracy, split by patient</span></div>
+          <div class="stat" id="s-new"><b></b><span>actual accuracy on 40 new patients</span></div>
+        </div>
+        <p id="verdict" class="note"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>2. What just happened</h2>
+    <ul>
+      <li>With a random split, almost every test tile has a sibling from the same patient in the training set. The classifier finds that sibling and copies its label. It has learned to recognise patients, which is useless for the next patient.</li>
+      <li>Splitting by patient removes the shortcut. The estimate drops, and it now agrees with what happens on patients the model has never seen.</li>
+      <li>Set the disease signal to zero. The random split still reports high accuracy on data that contain nothing to learn. Deep networks are even better at memorising signatures than this simple classifier.</li>
+    </ul>
+    <div class="note"><b>The rule:</b> split at the level you want to generalise to. If the claim is "works on new patients", no patient may appear on both sides. If the claim is "works at new hospitals", hold out whole hospitals.</div>
+  </section>
+
+  <section class="panel">
+    <h2>3. Where leakage hides</h2>
+    <div class="scroll"><table class="t">
+      <tr><th>Situation</th><th>Why it leaks</th><th>Fix</th></tr>
+      <tr><td>Tiles or fields of view from one slide in both sets</td><td>Shared staining, focus and tissue</td><td>Group by slide, better by patient</td></tr>
+      <tr><td>Frames of one time-lapse movie in both sets</td><td>Neighbouring frames are nearly identical</td><td>Group by movie or by experiment day</td></tr>
+      <tr><td>Augmenting before splitting</td><td>Rotated copies of a training image land in the test set</td><td>Split first, augment the training part only</td></tr>
+      <tr><td>Normalising or selecting features on all data</td><td>Test statistics shape the training input</td><td>Fit every preprocessing step on the training part only</td></tr>
+      <tr><td>Tuning on the test set</td><td>Each look at the test score leaks a little information</td><td>Keep a validation set for tuning and touch the test set once</td></tr>
+      <tr><td>All diseased samples from site A, all healthy from site B</td><td>The model learns the site, not the disease</td><td>Balance sites across classes, or hold out a site</td></tr>
+    </table></div>
+  </section>
+
+  <section class="panel">
+    <h2>4. Check yourself</h2>
+    <div id="quiz"></div>
+  </section>
+
+  <details class="src"><summary>Notes and caveats</summary><div>
+    <p>The simulation draws Gaussian features in twelve dimensions. Each patient has a random offset (the signature), diseased patients are shifted along one axis (the signal), and each tile adds unit noise. The classifier is 1-nearest-neighbour, chosen because it makes memorisation visible. Accuracies are averaged over several random splits and still fluctuate by a few points. Real data are messier, but the effect is the same and is well documented in the medical imaging literature.</p>
+  </div></details>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

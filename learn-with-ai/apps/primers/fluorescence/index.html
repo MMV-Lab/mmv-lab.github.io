@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Excitation, emission, filters and bleed-through: why a fluorescence channel is a linear mixture, and how to keep it clean.">
+<title>Fluorescence 101 · Bench Primers · MMV Lab</title>
+<link rel="stylesheet" href="../primer.css">
+<script src="../primer.js"></script>
+</head>
+<body class="micro">
+<main class="wrap" id="main">
+  <div class="intro">
+    <p class="kicker">Microscopy · 10 minutes</p>
+    <h1>Fluorescence 101</h1>
+    <p class="dek">A fluorophore absorbs light of one colour and gives back light of a longer wavelength. A channel is a laser plus a filter that tries to catch one fluorophore and nothing else. It rarely succeeds completely.</p>
+  </div>
+
+  <section class="panel start">
+    <h2>Start here <small>what the names mean</small></h2>
+    <p>Cells are nearly transparent, and the thousands of different molecules inside them all look the same. Fluorescence solves both problems. You attach a glowing label, a <b>fluorophore</b>, to the one molecule you care about, and under the microscope only that molecule lights up. Use labels of different colours and you can see several molecules in the same cell.</p>
+    <p style="margin-top:10px">Light colour is given as a wavelength in nanometres (nm): about 450 is blue, 520 green, 580 orange, 650 red. The fluorophores in this app are standard ones:</p>
+    <dl class="terms">
+      <dt>DAPI</dt><dd>A dye that sticks to DNA. It marks every cell nucleus in blue and is in almost every experiment.</dd>
+      <dt>Alexa 488, Cy3, Alexa 647</dt><dd>Synthetic dyes (green, orange, far-red). They are usually attached to an antibody that carries them to the target protein. The number in the Alexa names is roughly the wavelength that excites them.</dd>
+      <dt>mCherry</dt><dd>A red fluorescent protein. The cell is genetically engineered to make it, fused to the protein of interest, so living cells can be imaged without any staining.</dd>
+    </dl>
+  </section>
+
+  <section class="panel">
+    <h2>1. The idea in three sentences</h2>
+    <ul>
+      <li><b>Excitation:</b> each fluorophore absorbs over a range of wavelengths, with a peak. A laser line far from that range does nothing.</li>
+      <li><b>Emission:</b> the light that comes back is shifted to longer wavelengths (the Stokes shift) and spread over a broad curve with a long red tail.</li>
+      <li><b>Detection:</b> an emission filter passes one band of wavelengths to the detector. Whatever falls inside the band is counted, whichever fluorophore it came from.</li>
+    </ul>
+  </section>
+
+  <section class="panel">
+    <h2>2. Build four channels and look for bleed-through</h2>
+    <p>Choose the fluorophores in your sample, then tune the emission filter of each channel. The table shows how much of each fluorophore lands in each channel.</p>
+    <div class="chips" id="fluors" role="group" aria-label="Fluorophores in the sample"></div>
+    <div class="grid2">
+      <div>
+        <canvas id="plot" class="light" aria-label="Excitation and emission spectra with laser lines and the selected filter band"></canvas>
+        <p class="small">Dashed: excitation. Filled: emission. Vertical lines: lasers. Shaded box: the emission filter of the selected channel. Curves are stylised shapes around the published peak wavelengths.</p>
+      </div>
+      <div>
+        <div class="chips" id="chans" role="group" aria-label="Channel to edit"></div>
+        <div class="ctrl"><label for="ctr">Filter centre</label><input id="ctr" type="range" min="420" max="760" step="5"><output id="ctr-o"></output></div>
+        <div class="ctrl"><label for="wid">Filter width</label><input id="wid" type="range" min="20" max="120" step="5"><output id="wid-o"></output></div>
+        <label class="tog"><input type="checkbox" id="simul"> <span>Fire all lasers at once (simultaneous acquisition). Unticked: one laser per channel, one after the other.</span></label>
+        <div class="scroll"><table class="t" id="mix"></table></div>
+        <p class="small">Each cell: percent of the fluorophore's best possible signal that reaches the channel. Purity: share of the channel that comes from its strongest fluorophore, if all were equally abundant.</p>
+      </div>
+    </div>
+    <div class="note"><b>Try this:</b> add mCherry next to Cy3 and try to separate them with the filter sliders. Then tick "all lasers at once" and watch DAPI appear in the green channel.</div>
+  </section>
+
+  <section class="panel">
+    <h2>3. Why this matters for your model</h2>
+    <ul>
+      <li><b>A multichannel image is a linear mixture.</b> The table above is a mixing matrix M: measured = M × true abundances, plus noise. Spectral unmixing inverts it. A nearly singular M (two similar columns) cannot be inverted reliably.</li>
+      <li><b>Bleed-through creates fake co-localisation.</b> If a network "discovers" that two markers always overlap, check the filter set before the biology.</li>
+      <li><b>Intensity is a photon count.</b> Noise is roughly Poisson: the variance grows with the signal. Dim channels are not just darker, they are noisier.</li>
+      <li><b>Fluorophores bleach.</b> Each one emits a limited number of photons before it is destroyed, so later frames and deeper slices are dimmer for reasons unrelated to biology.</li>
+      <li><b>Tissue glows on its own.</b> Autofluorescence is broad and strongest in the blue-green range, which is why far-red dyes are popular for dim targets.</li>
+    </ul>
+  </section>
+
+  <section class="panel">
+    <h2>4. Check yourself</h2>
+    <div id="quiz"></div>
+  </section>
+
+  <details class="src"><summary>Notes and caveats</summary><div>
+    <p>Peak wavelengths used here (excitation / emission, nm): DAPI 358 / 461, Alexa Fluor 488 495 / 519, Cy3 550 / 570, mCherry 587 / 610, Alexa Fluor 647 650 / 668. The curve shapes are smooth asymmetric approximations, not measured spectra, and brightness differences between dyes are ignored. For a real panel, use a spectra viewer with measured data, such as FPbase.</p>
+  </div></details>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

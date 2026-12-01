@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="CD3, CD4, CD8, CD19 and friends: read immune-cell marker codes and isolate a population with as few gates as possible.">
+<title>CD decoder · Bench Primers · MMV Lab</title>
+<link rel="stylesheet" href="../primer.css">
+<script src="../primer.js"></script>
+<style>
+.cells{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:12px 0}
+.cell{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:#fff;font-size:.9rem;transition:opacity .2s}
+.cell b{display:block;font-family:var(--display);font-size:1rem}
+.cell.out{opacity:.28}
+.cell.maybe{border-style:dashed;border-color:#b98200;background:#fff7e2}
+.cell.target{box-shadow:inset 0 0 0 2px var(--accent)}
+.cell .code{display:block;font:.74rem/1.5 var(--mono);color:var(--muted)}
+.cell .job{display:block;font-size:.8rem;line-height:1.35;color:var(--muted);margin:2px 0 4px}
+.gate{min-width:86px;text-align:center}
+.gate[data-v="1"]{background:var(--good);border-color:var(--good);color:#fff;font-weight:700}
+.gate[data-v="-1"]{background:var(--bad);border-color:var(--bad);color:#fff;font-weight:700}
+</style>
+</head>
+<body class="bio">
+<main class="wrap" id="main">
+  <div class="intro">
+    <p class="kicker">Biology and medicine · 10 minutes</p>
+    <h1>CD decoder</h1>
+    <p class="dek">Immunologists describe cells in code: "CD3+ CD4+ CD25+ CD127−". Each CD number names a protein on the cell surface, + means the cell has it, − means it does not. A cell type is a logical expression over these proteins, and you already know how to work with those.</p>
+  </div>
+
+  <section class="panel start">
+    <h2>Start here <small>no biology needed</small></h2>
+    <p>Blood carries red cells (oxygen), platelets (clotting) and white blood cells. The white cells are the immune system on patrol, and they come in types with very different jobs. Under a microscope several of these types look almost identical, so immunologists tell them apart by something else: the proteins each type carries on its surface.</p>
+    <h3 style="margin-top:16px">The cast</h3>
+    <dl class="terms">
+      <dt>T cells</dt><dd>Each one recognises a single specific target, such as a piece of a virus. <b>Helper</b> T cells direct the other immune cells, <b>cytotoxic</b> T cells kill infected or cancerous cells, and <b>regulatory</b> T cells are the brake that stops the response from damaging healthy tissue.</dd>
+      <dt>B cells</dt><dd>Produce antibodies, the proteins that stick to an invader and flag it for destruction.</dd>
+      <dt>Natural killer cells</dt><dd>Kill abnormal cells on sight, without having to learn a specific target first.</dd>
+      <dt>Monocytes</dt><dd>Circulate in blood and move into tissue, where they become macrophages that eat microbes and debris. Most are the <b>classical</b> kind. A smaller <b>non-classical</b> group patrols the walls of blood vessels.</dd>
+      <dt>Neutrophils, eosinophils</dt><dd>Granulocytes, cells packed with granules of toxic proteins. Neutrophils are the most numerous white cell and the first to arrive at an infection. Eosinophils deal with parasites and take part in allergies.</dd>
+      <dt>Stem and progenitor cells</dt><dd>Rare, immature cells that still have to decide what to become. All the others descend from them.</dd>
+    </dl>
+    <h3 style="margin-top:18px">The measurement</h3>
+    <div class="grid2 even">
+      <div>
+        <p>To test for one surface protein, you add an antibody that sticks only to that protein and carries a fluorescent dye. A flow cytometer then sends the cells through a laser beam one at a time and records how brightly each cell glows.</p>
+        <p style="margin-top:10px">Do that for twelve proteins at once and every cell becomes a row of twelve numbers. In your terms: a cell is a feature vector, a cell type is a rule over the features, and the immunologist is fitting a small decision tree by hand. Each threshold in that tree is called a <b>gate</b>.</p>
+      </div>
+      <figure>
+        <svg viewBox="0 0 360 170" role="img" aria-label="Histogram of brightness for one marker with a gate threshold" style="width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:10px">
+          <path d="M20 140 C60 140 62 40 95 40 C128 40 130 132 160 134 C185 136 200 128 215 120 C235 108 240 60 270 60 C300 60 305 140 340 140 Z" fill="#f8e3e9" stroke="#a2304f" stroke-width="2"/>
+          <line x1="20" y1="140" x2="345" y2="140" stroke="#555b6b"/>
+          <line x1="190" y1="18" x2="190" y2="146" stroke="#1d2230" stroke-width="2" stroke-dasharray="5 4"/>
+          <text x="190" y="13" font-size="11" text-anchor="middle" fill="#1d2230">gate</text>
+          <text x="95" y="30" font-size="11" text-anchor="middle" fill="#a2304f">CD3− cells</text>
+          <text x="270" y="50" font-size="11" text-anchor="middle" fill="#a2304f">CD3+ cells</text>
+          <text x="190" y="162" font-size="10" text-anchor="middle" fill="#555b6b">dim: cells near the threshold</text>
+          <text x="340" y="155" font-size="10" text-anchor="end" fill="#555b6b">brightness →</text>
+        </svg>
+        <figcaption class="small">Brightness of one marker across many cells. Everything right of the gate is called positive (+), everything left negative (−).</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>1. What the code means</h2>
+    <ul>
+      <li><b>CD</b> stands for cluster of differentiation. The numbers were handed out in the order the proteins were characterised, so CD4 and CD5 have nothing in common, and the number tells you nothing about function.</li>
+      <li><b>+ and −</b> mean the protein is detected or not, usually with a fluorescent antibody in flow cytometry or imaging. <b>dim, low, bright, high</b> describe how much.</li>
+      <li><b>No single marker defines a cell type.</b> Populations are isolated by gating: a sequence of thresholds, each one a cut through a continuous intensity distribution.</li>
+    </ul>
+  </section>
+
+  <section class="panel">
+    <h2>2. Gate a population</h2>
+    <p>Below are eleven kinds of blood cell, each with the markers it carries. Your job is to write the rule that keeps one kind and removes all others. Pick a mission, then click markers to require them (+) or exclude them (−). The first mission needs a single click.</p>
+    <div class="chips" id="missions" role="group" aria-label="Mission"></div>
+    <p id="goal" style="font-weight:700;margin-top:6px"></p>
+    <div class="chips" id="gates" role="group" aria-label="Marker gates"></div>
+    <p class="small">One click: must be positive. Two clicks: must be negative. Three clicks: no gate.</p>
+    <div class="cells" id="cells"></div>
+    <p class="small">Solid: passes every gate. Dashed amber: borderline, the cell has dim or variable expression of a gated marker, so the outcome depends on where the threshold sits. Faded: excluded. Outlined: the population you want.</p>
+    <div id="status" role="status"></div>
+    <p><button class="secondary" id="hint">Give me a hint</button> <span id="hint-text" class="small" role="status"></span></p>
+  </section>
+
+  <section class="panel">
+    <h2>3. Decoder table</h2>
+    <p>The protein name on the antibody tube and the gene name in an RNA dataset are often different. This table is the join key.</p>
+    <div class="scroll"><table class="t" id="decoder"></table></div>
+  </section>
+
+  <section class="panel">
+    <h2>4. Why this matters for your model</h2>
+    <ul>
+      <li><b>Labels are thresholds.</b> "CD4+" was decided by someone drawing a gate on a histogram. Two labs gate differently, and so do two operators in one lab. That is label noise with structure.</li>
+      <li><b>Protein and RNA disagree.</b> A cell can carry plenty of CD4 protein with almost no CD4 transcript captured in single-cell RNA data. Do not expect marker genes to behave like marker proteins.</li>
+      <li><b>Species matter.</b> Mouse and human markers differ. Mouse neutrophils are usually found with Ly6G, which humans do not have.</li>
+      <li><b>State changes markers.</b> Activation, disease and treatment move expression. CD25 rises on any activated T cell, which is why regulatory T cells need a second marker.</li>
+    </ul>
+  </section>
+
+  <section class="panel">
+    <h2>5. Check yourself</h2>
+    <div id="quiz"></div>
+  </section>
+
+  <details class="src"><summary>Notes and caveats</summary><div>
+    <p>The table shows typical patterns for healthy adult human blood, reduced to three levels. Real populations are continuous and contain subsets and exceptions: natural killer T cells, CD56-bright natural killer cells, intermediate monocytes and many others are left out. Regulatory T cells are defined most reliably by the transcription factor FOXP3, which sits inside the cell and is not a CD marker.</p>
+  </div></details>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

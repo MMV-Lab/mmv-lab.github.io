@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Break a cell segmentation in five different ways and watch which metric notices. Dice can stay at 1.00 while the cell count is badly off.">
+<title>Metric bench · Bench Primers · MMV Lab</title>
+<link rel="stylesheet" href="../primer.css">
+<script src="../primer.js"></script>
+</head>
+<body class="ai">
+<main class="wrap" id="main">
+  <div class="intro">
+    <p class="kicker">AI · 10 minutes</p>
+    <h1>Metric bench</h1>
+    <p class="dek">A biologist rarely asks "which pixels are cell?". The questions are "how many cells?", "how big?", "where did each one go?". Break a segmentation in five ways and see which metric notices.</p>
+  </div>
+
+  <section class="panel start">
+    <h2>Start here <small>for readers new to image analysis</small></h2>
+    <dl class="terms">
+      <dt>Segmentation</dt><dd>Deciding for every pixel of an image whether it belongs to a cell or to the background. <b>Instance</b> segmentation goes one step further and says which cell: every cell gets its own label.</dd>
+      <dt>Ground truth, prediction</dt><dd>Ground truth is the reference, usually outlines drawn by a person. The prediction is what the model produced. A metric is a number that says how well the two agree.</dd>
+      <dt>IoU</dt><dd>Intersection over union: the area two shapes share, divided by the area they cover together. Identical shapes score 1, shapes that do not touch score 0.</dd>
+      <dt>Hit, false alarm, miss</dt><dd>A predicted cell that matches a true cell is a hit. A predicted cell with no match is a false alarm. A true cell that nothing matched is a miss.</dd>
+    </dl>
+  </section>
+
+  <section class="panel">
+    <h2>1. Break the prediction</h2>
+    <div class="grid2">
+      <div>
+        <div class="stage"><canvas id="view" aria-label="Predicted cell masks with ground-truth outlines"></canvas>
+          <p class="cap">Colours: predicted instances, one colour per predicted cell. White lines: ground-truth outlines.</p></div>
+      </div>
+      <div>
+        <div class="ctrl"><label for="grow">Boundary error</label><input id="grow" type="range" min="-4" max="4" step="1" value="0"><output id="grow-o"></output></div>
+        <div class="ctrl"><label for="shift">Shift</label><input id="shift" type="range" min="0" max="8" step="1" value="0"><output id="shift-o"></output></div>
+        <label class="tog"><input type="checkbox" id="merge"> <span>Merge touching cells into one object</span></label>
+        <label class="tog"><input type="checkbox" id="miss"> <span>Miss the three smallest cells</span></label>
+        <label class="tog"><input type="checkbox" id="split"> <span>Split the three largest cells in two</span></label>
+        <div class="readout">
+          <div class="stat" id="m-dice"><b></b><span>pixel Dice</span></div>
+          <div class="stat" id="m-f1"><b></b><span>instance F1 at IoU 0.5</span></div>
+          <div class="stat" id="m-pq"><b></b><span>panoptic quality</span></div>
+          <div class="stat" id="m-n"><b></b><span>cells found / true cells</span></div>
+        </div>
+        <p class="note" id="verdict"></p>
+        <button class="secondary" id="reset">Reset</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>2. What the numbers measure</h2>
+    <div class="scroll"><table class="t">
+      <tr><th>Metric</th><th>Definition</th><th>Blind to</th></tr>
+      <tr><td><b>Pixel Dice</b> (and IoU)</td><td>Overlap of all foreground pixels: 2 |A ∩ B| / (|A| + |B|)</td><td>Which pixel belongs to which cell. Merges and splits cost nothing. Small cells barely count.</td></tr>
+      <tr><td><b>Instance F1</b> at IoU 0.5</td><td>A predicted cell is a hit if it overlaps one true cell with IoU above 0.5. F1 combines hits, false alarms and misses.</td><td>How good the outline of a hit is. An IoU of 0.51 and 0.99 count the same.</td></tr>
+      <tr><td><b>Panoptic quality</b></td><td>Sum of the IoU of all hits, divided by hits + ½ false alarms + ½ misses</td><td>Little. It mixes detection and outline quality into one number, which also makes it harder to interpret.</td></tr>
+      <tr><td><b>Count</b></td><td>Predicted objects against true objects</td><td>Everything else. A merge and a split cancel out.</td></tr>
+    </table></div>
+  </section>
+
+  <section class="panel">
+    <h2>3. Choose the metric from the question</h2>
+    <ul>
+      <li><b>"What fraction of the tissue is tumour?"</b> Pixel overlap is the right tool.</li>
+      <li><b>"How many cells per field?"</b> Detection metrics. A model with Dice 0.95 can still be off by a factor of two in dense regions.</li>
+      <li><b>"Do treated cells get larger?"</b> Outline quality on matched cells. A systematic one-pixel boundary bias changes the area of a small cell by 20 % or more.</li>
+      <li><b>"Where does each cell go?"</b> Tracking multiplies segmentation errors: one merge in one frame breaks two tracks.</li>
+    </ul>
+    <div class="note"><b>Report more than one number,</b> state the matching threshold, and average per image or per patient before averaging over the dataset. A single mean over all cells lets one dense image dominate.</div>
+  </section>
+
+  <section class="panel">
+    <h2>4. Check yourself</h2>
+    <div id="quiz"></div>
+  </section>
+
+  <details class="src"><summary>Notes and caveats</summary><div>
+    <p>The cells are circles on a 240 × 160 pixel grid, and errors are applied uniformly, which real models never do. Matching uses the common rule that an IoU above 0.5 makes a match unique. Community benchmarks often average F1 or precision over several thresholds from 0.5 to 0.95. For a thorough treatment, see the "Metrics Reloaded" recommendations (Maier-Hein, Reinke and colleagues).</p>
+  </div></details>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
