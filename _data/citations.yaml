@@ -1,5 +1,20 @@
 # DO NOT EDIT, GENERATED AUTOMATICALLY
 
+- id: doi:10.1007/978-3-032-37174-4_9
+  title: "MiNQVIS: Mitigating Noisy Queries for\_Robust Online Video Instance Segmentation"
+  authors:
+  - Jie Qiao
+  - Jianxu Chen
+  - Xiaowei Xu
+  publisher: Lecture Notes in Computer Science
+  date: '2026-01-01'
+  link: https://doi.org/hcvbq8
+  image: ../images/noisy_query.png
+  tags:
+  - computer vison
+  - instance segmentation
+  plugin: sources.py
+  file: sources.yaml
 - id: doi:10.1109/CBMS69103.2026.00211
   title: 'Toward Auditable Neuro-Symbolic Reasoning in Pathology: SQL as an Explicit
     Trace of Evidence'
