@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Flow cytometry and imaging flow cytometry for machine-learning researchers: gate a blood sample by hand, fix spillover, and see what a doublet does to your labels.">
+<title>Flow lab · Bench Primers · MMV Lab</title>
+<link rel="stylesheet" href="../primer.css">
+<script src="../primer.js"></script>
+<style>
+.plots{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:700px){.plots{grid-template-columns:1fr}}
+.plots canvas{touch-action:none;cursor:crosshair}
+.plots figure figcaption{font-size:.86rem;color:var(--muted);margin-top:4px}
+#events td,#events th{text-align:center}
+#events canvas{width:56px;height:56px;border-radius:6px;background:#111;display:block;margin:auto}
+#events .hid{visibility:hidden}
+</style>
+</head>
+<body class="bio">
+<main class="wrap" id="main">
+  <div class="intro">
+    <p class="kicker">Biology and medicine · 12 minutes</p>
+    <h1>Flow lab</h1>
+    <p class="dek">A flow cytometer measures tens of thousands of single cells per second and turns each one into a row of numbers. Most immune-cell labels you will ever train on were made this way, by a person drawing boxes on scatter plots. Draw some yourself.</p>
+  </div>
+
+  <section class="panel start">
+    <h2>Start here <small>how the machine works</small></h2>
+    <p>Cells are suspended in liquid and squeezed into a thin stream, so that they pass a laser beam in single file. Each cell takes a few microseconds to cross the beam. During that moment detectors record two kinds of light, and the result is one row of numbers per cell, called an <b>event</b>.</p>
+    <dl class="terms">
+      <dt>Forward scatter (FSC)</dt><dd>Laser light deflected slightly by the cell. Larger cells give more of it, so FSC is read as a rough measure of size.</dd>
+      <dt>Side scatter (SSC)</dt><dd>Laser light thrown off sideways by structures inside the cell. Cells packed with granules give a lot of it, so SSC is read as internal complexity.</dd>
+      <dt>Fluorescence channels</dt><dd>Before the run, the cells are stained with antibodies that each stick to one protein and carry a dye. The brightness in each colour says how much of that protein the cell has. Typical experiments measure 10 to 30 proteins per cell.</dd>
+      <dt>Gate</dt><dd>A region drawn on a plot. Cells inside are kept for the next step, cells outside are dropped. A chain of gates is the classic way to define a cell population.</dd>
+    </dl>
+    <p style="margin-top:10px">Scatter needs no staining at all, so it is always the first look. In blood, it already separates three groups: small smooth <b>lymphocytes</b> (T cells, B cells and natural killer cells), larger <b>monocytes</b>, and granule-filled <b>neutrophils</b>. Telling a T cell from a B cell takes fluorescence.</p>
+  </section>
+
+  <section class="panel">
+    <h2>1. Gate a blood sample</h2>
+    <p><b>Step 1:</b> on the left plot, drag a rectangle around the lymphocytes: the tight cluster with low side scatter, just right of the debris in the corner. <b>Step 2:</b> the right plot then shows only those cells, split by two markers: CD3 (on T cells) and CD19 (on B cells).</p>
+    <div class="plots">
+      <figure><canvas id="scat" class="light" aria-label="Scatter plot, forward scatter against side scatter. Drag to draw a gate."></canvas><figcaption>All 2 500 events. Drag to draw your gate.</figcaption></figure>
+      <figure><canvas id="fluo" class="light" aria-label="Fluorescence plot of gated cells, CD3 against CD19"></canvas><figcaption id="fluo-cap">Cells inside your gate.</figcaption></figure>
+    </div>
+    <div class="chips">
+      <button class="chip" id="g-demo">Show me a lymphocyte gate</button>
+      <button class="chip" id="g-clear">Remove the gate</button>
+      <button class="chip" id="g-truth" aria-pressed="false">Colour by true cell type</button>
+      <button class="chip" id="g-comp" aria-pressed="true">Compensation on</button>
+      <button class="chip" id="g-log" aria-pressed="true">Log scale</button>
+    </div>
+    <div class="readout">
+      <div class="stat"><b id="r-n"></b><span>events in the gate</span></div>
+      <div class="stat" id="r-pur-box"><b id="r-pur"></b><span>of the gate are lymphocytes (purity)</span></div>
+      <div class="stat" id="r-rec-box"><b id="r-rec"></b><span>of all lymphocytes are in the gate (recovery)</span></div>
+      <div class="stat"><b id="r-t"></b><span>T cells: CD3+ CD19−</span></div>
+      <div class="stat"><b id="r-b"></b><span>B cells: CD3− CD19+</span></div>
+      <div class="stat" id="r-dp-box"><b id="r-dp"></b><span>"double positive": CD3+ CD19+</span></div>
+    </div>
+    <p class="note" id="g-note"></p>
+    <ul>
+      <li><b>Move the gate a little</b> and watch purity and recovery trade against each other. Nobody can tell you where the right edge is. Two experts will draw two boxes.</li>
+      <li><b>Switch compensation off.</b> The CD3 dye leaks into the CD19 detector, so every T cell also looks a bit CD19-positive and a diagonal smear of fake double-positive cells appears. Compensation subtracts the leak, using a measured spillover matrix.</li>
+      <li><b>Switch the log scale off.</b> Fluorescence spans four orders of magnitude. On a linear axis the negative cells collapse into a line at the edge.</li>
+    </ul>
+  </section>
+
+  <section class="panel">
+    <h2>2. What the numbers cannot see: imaging flow cytometry</h2>
+    <p>An imaging flow cytometer adds a camera. Every cell is photographed as it flies past, in brightfield and in each fluorescence colour, at up to a few thousand cells per second. You keep the statistics of flow and gain what a microscope gives: shape, texture, and where inside the cell the signal sits.</p>
+    <p style="margin-top:10px">Here are six events from the sample above. Read the numbers first and decide what each one is. Then reveal the images.</p>
+    <div class="scroll"><table class="t" id="events"></table></div>
+    <p><button class="primary" id="reveal">Reveal the images</button></p>
+    <p class="note" id="reveal-note" hidden><b>Event 3 is the lesson.</b> A T cell and a B cell stuck together cross the laser as one event that is positive for both markers. In the table it looks like a new cell type. In the image it is plainly two cells. Conventional flow catches most such doublets with a trick: a doublet has nearly the height of one cell but about twice the area of its signal pulse, so a plot of area against height exposes it. The camera removes the guesswork, and also shows things no pulse can, such as whether a protein sits on the membrane or in the nucleus.</p>
+  </section>
+
+  <section class="panel">
+    <h2>3. The family of instruments</h2>
+    <div class="scroll"><table class="t">
+      <tr><th>Instrument</th><th>One cell becomes</th><th>Speed</th><th>Strength</th><th>Limit</th></tr>
+      <tr><td><b>Flow cytometer</b></td><td>10 to 30 numbers</td><td>Tens of thousands of cells per second</td><td>Statistics, rare cells, clinical routine</td><td>No picture. Dyes overlap spectrally.</td></tr>
+      <tr><td><b>Spectral flow cytometer</b></td><td>A full emission spectrum, unmixed into 30 to 40 markers</td><td>Similar</td><td>More markers per tube</td><td>Depends on good unmixing references</td></tr>
+      <tr><td><b>Cell sorter (FACS)</b></td><td>The same numbers, plus a decision</td><td>Thousands per second</td><td>Physically collects the gated cells, alive, for later experiments</td><td>Slower, stressful for cells</td></tr>
+      <tr><td><b>Mass cytometer (CyTOF)</b></td><td>40 or more numbers</td><td>Hundreds per second</td><td>Antibodies carry metal isotopes, read by mass spectrometry, so channels barely overlap</td><td>Cells are destroyed. No scatter, no sorting.</td></tr>
+      <tr><td><b>Imaging flow cytometer</b></td><td>A small multi-channel image</td><td>Hundreds to thousands per second</td><td>Morphology and location of signal at flow-like numbers</td><td>Small images, fewer colours, large files</td></tr>
+    </table></div>
+  </section>
+
+  <section class="panel">
+    <h2>4. Why this matters for your model</h2>
+    <ul>
+      <li><b>The data are a table.</b> A sample is a matrix of events × channels, stored in an FCS file, often with a million rows. Order of rows carries no meaning (apart from time drift), so a sample is a set, not a sequence.</li>
+      <li><b>Transform before you model.</b> Raw fluorescence is roughly log-normal with a noisy region around zero, and compensation produces negative values. The standard choices are arcsinh or "logicle" transforms, which are linear near zero and logarithmic above.</li>
+      <li><b>Labels come from manual gates.</b> They are subjective, hierarchical, and differ between operators and labs. Automated alternatives exist (clustering such as FlowSOM, embedding with UMAP), and they disagree with each other too.</li>
+      <li><b>Rare populations are the interesting ones.</b> A population at 0.01 % means 100 cells in a million events. Class imbalance is extreme, and a handful of doublets or debris events can outnumber the real cells.</li>
+      <li><b>The patient is the unit, not the cell.</b> A million cells from one donor are one sample. Split by donor, and compute statistics per donor.</li>
+      <li><b>Batch effects are large.</b> Laser power, detector voltage, antibody lot and staining day all shift the distributions. Clinical studies use reference beads and control samples to align runs.</li>
+      <li><b>Imaging flow gives you images at scale.</b> Hundreds of thousands of roughly 60 × 60 pixel multi-channel cell images per sample. Popular tasks: classifying cells from brightfield alone (label-free), finding doublets and out-of-focus cells, and reading the cell-cycle phase from shape.</li>
+    </ul>
+  </section>
+
+  <section class="panel">
+    <h2>5. Check yourself</h2>
+    <div id="quiz"></div>
+  </section>
+
+  <details class="src"><summary>Notes and caveats</summary><div>
+    <p>All data are simulated. Cluster positions and proportions follow the typical picture for human blood after the red cells have been removed, but real scatter plots are messier and differ between instruments. Spillover is shown for a single pair of dyes with one coefficient; real experiments compensate a full matrix. Speeds and marker counts are orders of magnitude and vary by instrument.</p>
+  </div></details>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

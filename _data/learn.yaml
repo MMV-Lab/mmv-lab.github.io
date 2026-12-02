@@ -93,6 +93,27 @@
   image: images/learn_primer_mass_spec.png
   description: Mass-to-charge ratio, isotope patterns and resolving power, then a tissue section with a full spectrum behind every pixel.
 
+- title: "MALDI imaging"
+  subtitle: Bench Primers · 12 minutes
+  group: multi-omics
+  link: learn-with-ai/apps/primers/maldi/
+  image: images/learn_primer_maldi.png
+  description: How a laser turns a tissue section into an image with a mass spectrum in every pixel. Choose the pixel size, read ion images, and spot the matrix, isotope and overlap traps.
+
+- title: "Metabolomics 101"
+  subtitle: Bench Primers · 12 minutes
+  group: multi-omics
+  link: learn-with-ai/apps/primers/metabolomics/
+  image: images/learn_primer_metabolomics.png
+  description: What a feature is, why one molecule shows up as several signals, and how run order and batches can fake a biomarker. With a simulated LC-MS run.
+
+- title: "Lipidomics 101"
+  subtitle: Bench Primers · 12 minutes
+  group: multi-omics
+  link: learn-with-ai/apps/primers/lipidomics/
+  image: images/learn_primer_lipidomics.png
+  description: Build a lipid from its parts and read names like PC 34:1. See why one name hides several molecules, why different lipids share a mass, and why signal is not amount.
+
 # ---------- Learn about Biology and Medicine ----------
 
 - title: Lineage explorer
@@ -115,6 +136,13 @@
   link: learn-with-ai/apps/primers/cd-markers/
   image: images/learn_primer_cd_markers.png
   description: CD3, CD4, CD8, CD19 and friends. Read immune-cell marker codes, isolate a population with as few gates as possible, and map protein names to gene names.
+
+- title: "Flow lab"
+  subtitle: Bench Primers · 12 minutes
+  group: bio-med
+  link: learn-with-ai/apps/primers/flow/
+  image: images/learn_primer_flow.png
+  description: Flow cytometry and imaging flow cytometry. Gate a blood sample by hand, switch off compensation, and see how two cells stuck together become a fake cell type.
 
 # ---------- More fun: Learning Chinese ----------
 
