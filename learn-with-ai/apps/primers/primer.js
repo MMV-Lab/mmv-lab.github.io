@@ -4,7 +4,8 @@ const Primer = (() => {
     ['scopes', 'Which microscope?'], ['fluorescence', 'Fluorescence 101'],
     ['staining', 'Stain builder'], ['cd-markers', 'CD decoder'],
     ['omics', 'Omics stack'], ['mass-spec', 'Mass spec 101'],
-    ['leakage', 'Split it right'], ['seg-metrics', 'Metric bench'], ['tokens', 'What is a token?']
+    ['leakage', 'Split it right'], ['seg-metrics', 'Metric bench'], ['tokens', 'What is a token?'],
+    ['flow', 'Flow lab'], ['maldi', 'MALDI imaging'], ['metabolomics', 'Metabolomics 101'], ['lipidomics', 'Lipidomics 101']
   ];
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));

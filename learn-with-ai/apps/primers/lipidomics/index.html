@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Lipidomics for machine-learning researchers: how lipid names encode structure, why one name hides many molecules, and why signal is not amount.">
+<title>Lipidomics 101 · Bench Primers · MMV Lab</title>
+<link rel="stylesheet" href="../primer.css">
+<script src="../primer.js"></script>
+<style>
+.pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px 12px;margin:10px 0}
+.pick label{font-size:.9rem}
+.pick select{width:100%;border:1px solid #c5c9cf;border-radius:8px;padding:5px 8px;background:#fff;font-family:var(--mono)}
+#name{font:700 clamp(1.5rem,3.4vw,2.2rem) var(--display);letter-spacing:-.03em;margin:4px 0}
+.amt{display:grid;grid-template-columns:minmax(120px,200px) 1fr 64px;gap:6px 10px;align-items:center;font-size:.9rem;margin:5px 0}
+.amt .track{background:#e6e8ea;border-radius:6px}
+.amt i{display:block;height:13px;border-radius:6px;background:var(--accent);min-width:2px;transition:width .25s}
+.amt span:last-child{font-family:var(--mono);text-align:right}
+</style>
+</head>
+<body class="omics">
+<main class="wrap" id="main">
+  <div class="intro">
+    <p class="kicker">Multi-omics · 12 minutes</p>
+    <h1>Lipidomics 101</h1>
+    <p class="dek">Lipids are the fats and fat-like molecules of the body. A blood test reports four of them. A lipidomics experiment reports several hundred, with names like PC 34:1 that look cryptic and turn out to be a compact code. Learn to read it, and to see what it leaves out.</p>
+  </div>
+
+  <section class="panel start">
+    <h2>Start here <small>what a lipid is</small></h2>
+    <p>Lipids are molecules that do not dissolve in water. That one property is why they matter: they form the membranes that separate a cell from its surroundings, they store energy as fat, and some of them act as signals. Unlike proteins, lipids are not written in the genome. Enzymes assemble them from parts, so the set of lipids in a cell reflects diet, metabolism and disease.</p>
+    <p style="margin-top:10px">Nearly all lipids are built like a kit:</p>
+    <dl class="terms">
+      <dt>Fatty acid chain ("tail")</dt><dd>A chain of carbon atoms. It is described by two numbers, such as <span class="mono">18:1</span>: 18 carbons, 1 double bond. A chain without double bonds is saturated and straight. Each double bond puts a kink in it. Common lengths are 14 to 22 carbons.</dd>
+      <dt>Backbone and head group</dt><dd>The part the tails are attached to. It decides the <b>lipid class</b>, and the class decides the job.</dd>
+      <dt>Lipid species</dt><dd>One class combined with specific tails. Class times tail combinations gives thousands of possible species, and hundreds are routinely measured.</dd>
+    </dl>
+    <div class="scroll" style="margin-top:12px"><table class="t">
+      <tr><th>Class</th><th>Short</th><th>Tails</th><th>Main job</th></tr>
+      <tr><td>Phosphatidylcholine</td><td class="mono">PC</td><td>2</td><td>The most abundant building block of cell membranes</td></tr>
+      <tr><td>Phosphatidylethanolamine</td><td class="mono">PE</td><td>2</td><td>Membranes, especially the inner side</td></tr>
+      <tr><td>Sphingomyelin, ceramide</td><td class="mono">SM, Cer</td><td>2</td><td>Membranes and nerve insulation. Ceramides are also stress signals.</td></tr>
+      <tr><td>Triglyceride (triacylglycerol)</td><td class="mono">TG</td><td>3</td><td>Energy storage: body fat, and fat droplets inside cells</td></tr>
+      <tr><td>Cholesterol and cholesteryl ester</td><td class="mono">Chol, CE</td><td>0 or 1</td><td>Stiffens membranes. The ester is the transport and storage form.</td></tr>
+      <tr><td>Lyso-lipids, free fatty acids</td><td class="mono">LPC, FA</td><td>1</td><td>Breakdown products and signals</td></tr>
+    </table></div>
+  </section>
+
+  <section class="panel">
+    <h2>1. Build a lipid and read its name</h2>
+    <p>Choose a class and its tails. The name, the chemical formula and the mass follow from the parts.</p>
+    <div class="chips" id="cls" role="group" aria-label="Lipid class"></div>
+    <div class="pick" id="tails"></div>
+    <div class="grid2">
+      <div class="stage"><svg id="mol" viewBox="0 0 520 250" role="img" aria-label="Sketch of the lipid: head group and fatty acid tails"></svg>
+        <p class="cap">Sketch. Orange: double bonds, each one a kink. Their positions along the chain are placed for illustration.</p></div>
+      <div>
+        <p class="kicker" style="margin-bottom:0">What a mass spectrometer reports</p>
+        <p id="name"></p>
+        <div class="readout">
+          <div class="stat"><b id="l-formula" style="font-size:1.05rem"></b><span>formula</span></div>
+          <div class="stat"><b id="l-mass"></b><span>mass in dalton</span></div>
+          <div class="stat"><b id="l-mz"></b><span id="l-mz-lab"></span></div>
+          <div class="stat warn"><b id="l-iso"></b><span>tail combinations of common fatty acids with this same name</span></div>
+        </div>
+        <p class="note" id="l-note"></p>
+      </div>
+    </div>
+    <h3 style="margin-top:16px">Four levels of knowing a lipid</h3>
+    <div class="scroll"><table class="t" id="levels"></table></div>
+    <p class="small">Most published lipidomics tables are at level 1 or 2. Two datasets can report the same molecule at different levels, under different names.</p>
+  </section>
+
+  <section class="panel">
+    <h2>2. Different lipids, same mass</h2>
+    <p>The instrument measures mass, and the kit produces many coincidences. These are computed from the formulas.</p>
+    <div class="scroll"><table class="t" id="twins"></table></div>
+    <p class="small">Chromatography before the mass spectrometer separates most of these pairs in time. Methods without it, such as direct infusion and mass spectrometry imaging, depend on very high mass resolution or on fragmenting the molecule.</p>
+  </section>
+
+  <section class="panel">
+    <h2>3. Signal is not amount</h2>
+    <p>Equal amounts of different lipid classes give very different signal, because some classes pick up a charge far more easily than others. The fix is to add a known amount of an artificial reference lipid for each class, an <b>internal standard</b>, to every sample before extraction.</p>
+    <div class="grid2 even">
+      <div>
+        <div class="chips" id="view" role="group" aria-label="What to show">
+          <button class="chip" data-v="raw" aria-pressed="true">Raw signal</button>
+          <button class="chip" data-v="std" aria-pressed="false">Corrected with internal standards</button>
+          <button class="chip" data-v="true" aria-pressed="false">True amounts</button>
+        </div>
+        <div id="amounts"></div>
+      </div>
+      <div><p class="note" id="amt-note"></p>
+        <p class="small">Illustrative numbers for a plasma-like sample in positive-ion mode. Real response factors depend on the instrument, the solvent and even the tail lengths within a class.</p></div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>4. A lipidome changes as a pattern</h2>
+    <p>Each square is one triglyceride species, arranged by total carbons and total double bonds. Enzymes that lengthen or desaturate fatty acids act on whole families at once, so a biological change moves a region of this grid, not a single square.</p>
+    <div class="chips" id="grp" role="group" aria-label="Group to show">
+      <button class="chip" data-g="a" aria-pressed="true">Controls</button>
+      <button class="chip" data-g="b" aria-pressed="false">Insulin-resistant group</button>
+      <button class="chip" data-g="d" aria-pressed="false">Difference</button>
+    </div>
+    <div class="grid2">
+      <canvas id="grid" class="light" aria-label="Triglyceride species by carbons and double bonds"></canvas>
+      <div>
+        <p id="grid-note" class="note"></p>
+        <ul>
+          <li>The species are not independent features. Neighbours on the grid share tails and enzymes and are strongly correlated.</li>
+          <li>Testing about 50 species one by one and correcting for 50 tests throws away the structure. Summaries such as mean chain length and mean number of double bonds per class are often more robust and easier to explain.</li>
+          <li>Lipid data are often given as a share of the total (mol %). Shares sum to 100, so when one goes up, others must go down. Treat them as compositional data.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>5. How lipids are measured</h2>
+    <div class="scroll"><table class="t">
+      <tr><th>Step</th><th>What happens</th><th>What it means for the data</th></tr>
+      <tr><td><b>Extraction</b></td><td>The sample is shaken with organic solvents. Lipids move into the solvent, and proteins and salts stay behind.</td><td>Different solvent recipes recover classes differently. Protocol is a batch variable.</td></tr>
+      <tr><td><b>LC-MS</b></td><td>A column separates lipids over time before they are weighed. Longer tails come out later, and each double bond brings a lipid out earlier.</td><td>Retention time follows a regular grid, which is used to catch wrong identifications.</td></tr>
+      <tr><td><b>Shotgun lipidomics</b></td><td>The extract is sprayed straight into the instrument, with no column.</td><td>Fast and good for quantification, but same-mass lipids overlap.</td></tr>
+      <tr><td><b>Fragmentation (MS/MS)</b></td><td>A lipid is broken apart and the pieces are weighed. The head group and each tail leave recognisable fragments.</td><td>This is what moves a name from level 1 to level 2.</td></tr>
+      <tr><td><b>Imaging (MALDI)</b></td><td>Lipids are measured directly from a tissue section, pixel by pixel.</td><td>Location is kept. Lipids are the easiest molecules to image.</td></tr>
+    </table></div>
+    <p style="margin-top:10px">The routine clinical "lipid panel" is something else: total cholesterol, LDL and HDL cholesterol, and total triglycerides. LDL and HDL are not lipids but transport particles, protein-wrapped droplets that carry lipids through the blood. Lipidomics looks inside those totals.</p>
+  </section>
+
+  <section class="panel">
+    <h2>6. Why this matters for your model</h2>
+    <ul>
+      <li><b>Harmonise names before merging datasets.</b> "PC 34:1", "PC(16:0/18:1)", "PC 16:0_18:1" and "GPCho(34:1)" can be the same measurement. Reduce everything to the coarsest level that all datasets share, and expect to lose detail.</li>
+      <li><b>The name is a feature vector.</b> Class, number of carbons and number of double bonds can be parsed from the name and used as structured input, or to group features.</li>
+      <li><b>One feature can be a mixture.</b> A level-1 name sums all species with that composition. Its biological meaning can differ between tissues.</li>
+      <li><b>Quantities are only comparable within a class</b> unless internal standards were used, and even then with caution across studies.</li>
+      <li><b>Confounders are strong.</b> The last meal changes triglycerides several-fold within hours. Lipid-lowering drugs such as statins, age, sex, body weight and alcohol all leave marks larger than many diseases do.</li>
+      <li><b>Handling leaves traces.</b> Lipids with many double bonds oxidise in air, and enzymes keep cutting lipids in a sample left at room temperature. Rising lyso-lipids can mean disease, or a tube forgotten on the bench.</li>
+      <li><b>Batch effects and missing values</b> behave as in any mass spectrometry data: randomise run order, use quality-control samples, and treat missing as "too low".</li>
+    </ul>
+  </section>
+
+  <section class="panel">
+    <h2>7. Check yourself</h2>
+    <div id="quiz"></div>
+  </section>
+
+  <details class="src"><summary>Notes and caveats</summary><div>
+    <p>Formulas and masses are computed for diacyl lipids from standard monoisotopic atomic masses. Ether lipids, oxidised lipids, and the choice of fatty acids beyond the fourteen common ones offered here are left out. Signal responses in section 3 and the triglyceride pattern in section 4 are invented for illustration. The direction of the pattern, towards shorter and more saturated triglycerides in insulin resistance, follows what large cohort studies have reported, but the numbers are not from any study. For naming rules and a reference database, see LIPID MAPS.</p>
+  </div></details>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

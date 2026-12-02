@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="MALDI mass spectrometry imaging for machine-learning researchers: how a laser turns a tissue section into an image with a spectrum in every pixel, and what can go wrong on the way.">
+<title>MALDI imaging · Bench Primers · MMV Lab</title>
+<link rel="stylesheet" href="../primer.css">
+<script src="../primer.js"></script>
+<style>
+ol.flow{counter-reset:s;list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:14px 0 0}
+ol.flow li{counter-increment:s;background:var(--tint);border-radius:10px;padding:10px 12px;font-size:.93rem;margin:0}
+ol.flow li::before{content:counter(s);display:block;font:700 1.2rem var(--display);color:var(--accent)}
+ol.flow b{display:block}
+</style>
+</head>
+<body class="omics">
+<main class="wrap" id="main">
+  <div class="intro">
+    <p class="kicker">Multi-omics · 12 minutes</p>
+    <h1>MALDI imaging</h1>
+    <p class="dek">A microscope shows where things are but needs a label to say what they are. A mass spectrometer says what is there but grinds the sample up first. MALDI imaging does both at once: hundreds of molecules, mapped across a tissue section, with no label.</p>
+  </div>
+
+  <section class="panel start">
+    <h2>Start here <small>the name, taken apart</small></h2>
+    <p><b>MALDI-MSI</b> stands for matrix-assisted laser desorption/ionisation mass spectrometry imaging. Each part of the name is one step.</p>
+    <dl class="terms">
+      <dt>Mass spectrometry</dt><dd>An instrument that gives molecules an electric charge and then sorts them by mass divided by charge, written m/z. The output is a spectrum: signal intensity at each m/z. A peak at a given m/z points to a molecule of that mass. (The Mass spec 101 primer covers this.)</dd>
+      <dt>Matrix</dt><dd>Not a matrix in your sense. Here it is a chemical: a small organic acid sprayed over the tissue as a thin layer of tiny crystals. It absorbs the laser energy and passes charge to the molecules of the tissue. Without it, the laser would only burn the sample.</dd>
+      <dt>Laser desorption / ionisation</dt><dd>A short laser pulse hits one spot. Matrix and tissue molecules from that spot fly off into the instrument (desorption), and some of them carry a charge (ionisation).</dd>
+      <dt>Imaging</dt><dd>The laser moves on by a small step and fires again, row after row. One spectrum is stored for each position. Each position is a pixel.</dd>
+    </dl>
+    <ol class="flow">
+      <li><b>Cut</b>A frozen tissue block is sliced about 10 µm thin and placed on a glass slide.</li>
+      <li><b>Coat</b>Matrix is sprayed or evaporated onto the section.</li>
+      <li><b>Scan</b>The laser rasters across it, one spectrum per pixel. Minutes to many hours.</li>
+      <li><b>Stain</b>The matrix is washed off and the same section is stained (H&amp;E) and scanned as a normal microscope image.</li>
+      <li><b>Analyse</b>Spectra are cleaned up, peaks are picked, and the two images are aligned.</li>
+    </ol>
+  </section>
+
+  <section class="panel">
+    <h2>1. Choose the pixel size</h2>
+    <p>The step between laser shots is the pixel size. Below is one molecule in a small piece of tissue that contains fine stripes and small round structures. Pick a pixel size and see what survives.</p>
+    <div class="chips" id="px" role="group" aria-label="Pixel size"></div>
+    <div class="grid2">
+      <div class="stage"><canvas id="ras" aria-label="Ion image at the chosen pixel size"></canvas>
+        <p class="cap" id="ras-cap"></p></div>
+      <div>
+        <div class="readout">
+          <div class="stat"><b id="p-n"></b><span>pixels for a 1 cm × 1 cm section</span></div>
+          <div class="stat"><b id="p-t"></b><span>scan time at 20 pixels per second</span></div>
+          <div class="stat"><b id="p-gb"></b><span>raw data, at 20 000 m/z values per pixel</span></div>
+          <div class="stat"><b id="p-s"></b><span>material per pixel, relative to 100 µm</span></div>
+        </div>
+        <div class="note"><b>The trade-off:</b> halving the pixel size gives four times the pixels, four times the scan time and data, and a quarter of the material in each pixel. Less material means fewer ions and a noisier spectrum. Small pixels show small structures only for molecules that are abundant enough to be seen at all.</div>
+        <p class="small">For scale: a typical cell is 10 to 20 µm across, and a light microscope resolves about 0.3 µm. Routine MALDI imaging runs at 10 to 50 µm, so one pixel usually averages over one to several cells.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>2. From spectrum to images</h2>
+    <p>The average of all spectra shows which peaks exist. Selecting one peak and plotting its intensity in every pixel gives its <b>ion image</b>. Click through the peaks. Three of them are traps.</p>
+    <div class="grid2">
+      <div class="stage"><canvas id="ion" aria-label="Ion image for the selected peak"></canvas>
+        <p class="cap" id="ion-cap"></p></div>
+      <div>
+        <canvas id="spec" class="light" aria-label="Average mass spectrum with the selected peak highlighted"></canvas>
+        <div class="chips" id="peaks" role="group" aria-label="Peak to display"></div>
+        <label class="tog"><input type="checkbox" id="norm"> <span>Normalise each pixel by its total signal (TIC normalisation)</span></label>
+        <label class="tog"><input type="checkbox" id="wide"> <span>Use a wide m/z window (low mass resolution)</span></label>
+        <label class="tog"><input type="checkbox" id="outline" checked> <span>Show the tissue outline from the stained image</span></label>
+        <p class="note" id="ion-note"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>3. What it can and cannot measure</h2>
+    <div class="scroll"><table class="t">
+      <tr><th>Question</th><th>Answer</th></tr>
+      <tr><td>Which molecules?</td><td>Lipids are the easiest and dominate most datasets. Small metabolites, drugs and their breakdown products work well. Peptides and sugar chains (glycans) need an enzyme sprayed on the tissue first. Intact large proteins are hard. The choice of matrix and of polarity (positive or negative ions) decides which classes show up, so one run never sees everything.</td></tr>
+      <tr><td>How many?</td><td>Hundreds to a few thousand peaks per run, of which a fraction can be given a name.</td></tr>
+      <tr><td>Is intensity concentration?</td><td>No. How well a molecule ionises depends on the molecule and on its surroundings. The same amount of a lipid can give different signal in fatty and in watery tissue (ion suppression). Compare one molecule across similar regions, with care.</td></tr>
+      <tr><td>Is a peak a molecule?</td><td>A peak is a mass. Molecules with the same atoms arranged differently (isomers) have exactly the same mass and cannot be separated this way. Names in a dataset are usually best guesses from a database, reported with a false discovery rate.</td></tr>
+      <tr><td>What else is in the image?</td><td>Matrix peaks, isotope peaks, and the same molecule with different attached ions (adducts such as H⁺, Na⁺, K⁺). Many of the features are redundant copies of each other.</td></tr>
+    </table></div>
+  </section>
+
+  <section class="panel">
+    <h2>4. Why this matters for your model</h2>
+    <ul>
+      <li><b>The data are a cube:</b> x × y × m/z. A common size is a few hundred thousand pixels by ten thousand or more m/z values, mostly zeros. The open file format is imzML. Each spectrum is a list of (m/z, intensity) pairs, and putting them on a shared m/z grid is already a modelling decision.</li>
+      <li><b>Preprocessing decides the result.</b> Typical chain: mass recalibration, baseline removal, peak picking, alignment across pixels, normalisation. Every step has parameters, and two labs rarely use the same ones. Ask for the raw data.</li>
+      <li><b>Pixels are not independent samples.</b> Neighbours share tissue, matrix coverage and acquisition time. Split by patient or at least by section, never by pixel.</li>
+      <li><b>Slides are batches.</b> Matrix application and instrument state differ between slides and days. Put cases and controls on the same slide where possible, and validate across slides.</li>
+      <li><b>Pairing with microscopy is a registration problem.</b> The stained image of the same section has 30 to 100 times finer pixels. Aligning the two lets you carry pathologist annotations over to spectra, or sharpen ion images with histology. The alignment error is often larger than a cell.</li>
+      <li><b>Common tasks:</b> clustering spectra into tissue regions, classifying tumour against normal, finding ions that follow an annotated region, removing redundant features, predicting ion images from histology and the reverse.</li>
+    </ul>
+  </section>
+
+  <section class="panel">
+    <h2>5. Check yourself</h2>
+    <div id="quiz"></div>
+  </section>
+
+  <details class="src"><summary>Notes and caveats</summary><div>
+    <p>The tissue, the peaks and all m/z values are invented for illustration. Scan time and data size are rough: instruments range from a few to several hundred pixels per second, and stored files are usually far smaller than the dense estimate because spectra are sparse. Spatial resolution of 5 µm and below is possible on recent instruments. MALDI is the most common but not the only imaging ion source: DESI and SIMS follow the same pixel-by-pixel idea. Tools you will meet: imzML (file format) and METASPACE (annotation with a false discovery rate).</p>
+  </div></details>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
