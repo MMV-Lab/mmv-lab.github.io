@@ -1,3 +1,10 @@
+- id: doi:10.1007/978-3-032-37174-4_9
+  image: ../images/noisy_query.png
+  tags:
+    - computer vison
+    - instance segmentation
+
+
 - id: doi:10.1109/CBMS69103.2026.00211
   image: ../images/sql.png
   tags:
