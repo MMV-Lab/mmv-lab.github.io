@@ -223,3 +223,40 @@ a.lw-card:hover {
     gap: 14px;
   }
 }
+
+// "where to start" routes on the main page
+
+.lw-paths {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
+  margin: 26px 0 30px;
+  text-align: left;
+}
+
+.lw-paths > div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 16px;
+  border: 1px solid var(--light-gray);
+  border-top: 4px solid var(--primary);
+  border-radius: var(--rounded);
+  background: var(--background);
+  line-height: 1.6;
+}
+
+.lw-paths b {
+  font-family: var(--heading);
+  font-weight: var(--bold);
+}
+
+.lw-paths span {
+  font-size: 0.95rem;
+  color: var(--dark-gray);
+}
+
+.lw-jump b {
+  color: var(--primary);
+  font-weight: var(--bold);
+}
